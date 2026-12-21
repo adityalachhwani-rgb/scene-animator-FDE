@@ -4,7 +4,9 @@ The program's documents and the weekly unit folders for its animated learning vi
 
 ## Status
 
-Phase 3, Week 1 research reconciliation and video planning, is complete and ready for academic review (18 December 2026). The package holds the consolidated research brief, the reconciliation, the source register, seven video plans, the draft narration review, the coverage matrix and the QC tracker. Gate 1 has not been recorded: the academic owner reviews `week1/week1-consolidated-narration-review.md` and `week1/animated-video/plan/open-decisions.md`, and a person records the decision with `gate.py record`. No slide, animation, voice or video has been produced, and Week 2 has not been started.
+Phase 4, Week 1 Draft 1 (21 December 2026): all seven videos are built as voiced internal review drafts (`--ignore-gates`, uncommitted), with seven presenter intro scripts and seven outro scripts awaiting one consolidated script approval. The review package is `week1/draft-1-review/index.html`. Gate 1 (Nishchay and Vishnu), pilot acceptance, Gate 2 and release are all pending; no approval is recorded, no MP4 or SRT is exported, and W1-23 stays open.
+
+Earlier: Phase 3, Week 1 research reconciliation and video planning, is complete and ready for academic review (18 December 2026). The package holds the consolidated research brief, the reconciliation, the source register, seven video plans, the draft narration review, the coverage matrix and the QC tracker. Gate 1 has not been recorded: the academic owner reviews `week1/week1-consolidated-narration-review.md` and `week1/animated-video/plan/open-decisions.md`, and a person records the decision with `gate.py record`. No slide, animation, voice or video has been produced, and Week 2 has not been started.
 
 ## Where to put the three research briefs
 

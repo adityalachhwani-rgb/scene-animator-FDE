@@ -1,0 +1,944 @@
+{
+  "title": "Prompting, Discovery and Evaluations: Finding the Real Problem Behind a Vague Request",
+  "module": "Prompting, Discovery and Evaluations",
+  "segment": 3,
+  "profile": "fde",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Finding the Real Problem Behind a Vague Request",
+      "tagline": "Four statements, and none of them says what to fix",
+      "bg": "bg-fde.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "Written out in full, the chief operating officer’s request",
+          "dur": 4.1,
+          "beat": "COO figure appears; the request sheet frame appears on 'request'"
+        },
+        {
+          "id": "s01c2",
+          "text": "makes four statements.",
+          "dur": 1.6,
+          "beat": "Four empty statement slots fade in on 'four statements'"
+        },
+        {
+          "id": "s01c3",
+          "text": "Claims are too slow.",
+          "dur": 2.0,
+          "beat": "Statement 1 fills: 'Claims are too slow.'"
+        },
+        {
+          "id": "s01c4",
+          "text": "Complaints are rising.",
+          "dur": 1.6,
+          "beat": "Statement 2 fills: 'Complaints are rising.'"
+        },
+        {
+          "id": "s01c5",
+          "text": "The regulator has started asking questions.",
+          "dur": 2.8,
+          "beat": "Statement 3 fills on 'regulator'"
+        },
+        {
+          "id": "s01c6",
+          "text": "And the board wants an AI solution within the quarter.",
+          "dur": 4.5,
+          "beat": "Statement 4 fills on 'board'"
+        },
+        {
+          "id": "s01c7",
+          "text": "Each one sounds like a fact,",
+          "dur": 2.8,
+          "beat": "Grey label 'Sounds like a fact' appears over the sheet on 'fact'"
+        },
+        {
+          "id": "s01c8",
+          "text": "and none of them yet tells us what to fix.",
+          "dur": 4.5,
+          "beat": "A blue question marker lands on each statement on 'what to fix'"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What we will cover",
+      "tagline": "From the gaps in the request to the questions that fill them",
+      "bg": "bg-fde.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "Seeing those gaps clearly takes a few steps,",
+          "dur": 3.7,
+          "beat": "Intro line 'In this segment we will:' fades in on 'gaps'"
+        },
+        {
+          "id": "s02c2",
+          "text": "and they follow the order a client conversation needs.",
+          "dur": 4.1,
+          "beat": "Number chips 1 to 4 appear down the left on 'order'"
+        },
+        {
+          "id": "s02c3",
+          "text": "Three words come first: discovery, stakeholder and executive sponsor.",
+          "dur": 4.1,
+          "beat": "Item 1 on 'three words'; term pills on each term as it is said"
+        },
+        {
+          "id": "s02c4",
+          "text": "Then each gap in the request becomes a question,",
+          "dur": 4.1,
+          "beat": "Item 2 on 'each gap'"
+        },
+        {
+          "id": "s02c5",
+          "text": "and we separate the result the client wants",
+          "dur": 3.7,
+          "beat": "Item 3 on 'separate'"
+        },
+        {
+          "id": "s02c6",
+          "text": "from the method it has named.",
+          "dur": 2.8,
+          "beat": "Two pills under item 3, 'Result' and 'Method', on 'method'"
+        },
+        {
+          "id": "s02c7",
+          "text": "Last, we prepare the sponsor interview",
+          "dur": 2.8,
+          "beat": "Item 4 on 'sponsor interview'"
+        },
+        {
+          "id": "s02c8",
+          "text": "and the four kinds of question we’ll ask in it.",
+          "dur": 4.5,
+          "beat": "A connector draws down through chips 1 to 4 on 'four kinds'"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Three words from client work",
+      "tagline": "Discovery comes first, and everyone it touches has a stake",
+      "bg": "bg-fde.png",
+      "layout": "three_column",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "Those three words give the whole team one vocabulary,",
+          "dur": 4.1,
+          "beat": "Three term pills, Discovery, Stakeholder and Executive sponsor, on 'three words'"
+        },
+        {
+          "id": "s03c2",
+          "text": "and a team that means different things by sponsor",
+          "dur": 4.1,
+          "beat": "Two figures with chips 'Sponsor means funder.' and 'Sponsor means owner.' on 'different things'"
+        },
+        {
+          "id": "s03c3",
+          "text": "ends up arguing about the wrong thing.",
+          "dur": 3.3,
+          "beat": "Warning badge between the two chips on 'arguing'"
+        },
+        {
+          "id": "s03c4",
+          "text": "Discovery is the work of finding out what problem a client really has",
+          "dur": 5.8,
+          "beat": "Phase 1 fades; three column frames, then column 1 head 'Discovery' and its sentence on 'discovery'"
+        },
+        {
+          "id": "s03c5",
+          "text": "before anyone proposes a solution, and it comes first.",
+          "dur": 4.1,
+          "beat": "Pill 'Comes first' under column 1 on 'comes first'"
+        },
+        {
+          "id": "s03c6",
+          "text": "A stakeholder is anyone affected by the problem or by what we build.",
+          "dur": 5.8,
+          "beat": "Column 2 head 'Stakeholder' and its sentence on 'stakeholder'"
+        },
+        {
+          "id": "s03c7",
+          "text": "For the insurer that includes the chief operating officer, the board,",
+          "dur": 4.9,
+          "beat": "Chips 'Chief operating officer' and 'Board' in column 2 on their words"
+        },
+        {
+          "id": "s03c8",
+          "text": "the regulator, the people who handle claims",
+          "dur": 3.3,
+          "beat": "Chips 'Regulator' and 'Claims handlers' on their words"
+        },
+        {
+          "id": "s03c9",
+          "text": "and the policyholders who make them.",
+          "dur": 2.8,
+          "beat": "Chip 'Policyholders' on 'policyholders'"
+        },
+        {
+          "id": "s03c10",
+          "text": "The executive sponsor is the stakeholder who owns the outcome",
+          "dur": 4.5,
+          "beat": "Column 3 head 'Executive sponsor' and 'Owns the outcome.' on 'executive sponsor'"
+        },
+        {
+          "id": "s03c11",
+          "text": "and usually funds the work.",
+          "dur": 2.4,
+          "beat": "'Usually funds the work.' on 'funds'"
+        },
+        {
+          "id": "s03c12",
+          "text": "Here the chief operating officer is the closest we have to one,",
+          "dur": 5.3,
+          "beat": "Chip 'Chief operating officer: closest so far' in column 3 on 'closest'"
+        },
+        {
+          "id": "s03c13",
+          "text": "and we say closest because the request names no owner.",
+          "dur": 4.5,
+          "beat": "Dashed tag 'No owner named' with a warning badge on 'no owner'"
+        },
+        {
+          "id": "s03c14",
+          "text": "Finding out who truly owns the problem is part of discovery.",
+          "dur": 4.9,
+          "beat": "Dotted link from the tag back to column 1 on 'part of discovery'"
+        },
+        {
+          "id": "s03c15",
+          "text": "These words shift a little between organisations,",
+          "dur": 3.3,
+          "beat": "Bottom tile 'Meanings vary between organisations.' on 'shift'"
+        },
+        {
+          "id": "s03c16",
+          "text": "so early on we ask each person what they mean by them.",
+          "dur": 5.3,
+          "beat": "Tile second sentence 'So we ask what each person means.' with a tick on 'ask'"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "What the request leaves open",
+      "tagline": "Each statement leaves a question we write down and leave open",
+      "bg": "bg-fde.png",
+      "layout": "artifact",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "So each of the four statements leaves open a question",
+          "dur": 4.5,
+          "beat": "Four statement chips appear down the left on 'four statements'"
+        },
+        {
+          "id": "s04c2",
+          "text": "that a careful engineer asks first, so we write each one down.",
+          "dur": 5.3,
+          "beat": "Arrows draw from each statement to an empty question field on 'write'"
+        },
+        {
+          "id": "s04c3",
+          "text": "Too slow compared with what, and for which claims?",
+          "dur": 4.1,
+          "beat": "Question 1 fills on 'compared with what'"
+        },
+        {
+          "id": "s04c4",
+          "text": "Rising complaints about what: the delay, or something else?",
+          "dur": 4.1,
+          "beat": "Question 2 fills on 'complaints'"
+        },
+        {
+          "id": "s04c5",
+          "text": "What exactly has the regulator asked?",
+          "dur": 2.8,
+          "beat": "Question 3 fills on 'regulator'"
+        },
+        {
+          "id": "s04c6",
+          "text": "And is an AI solution the answer, or only the first idea someone had?",
+          "dur": 6.2,
+          "beat": "Question 4 fills on 'AI solution'"
+        },
+        {
+          "id": "s04c7",
+          "text": "Three things are missing altogether:",
+          "dur": 2.4,
+          "beat": "Phase 1 fades out; three dashed empty boxes appear on 'missing'"
+        },
+        {
+          "id": "s04c8",
+          "text": "there are no numbers, no description of the process,",
+          "dur": 4.1,
+          "beat": "Box labels 'No numbers' and 'No process description' on their words"
+        },
+        {
+          "id": "s04c9",
+          "text": "and no named owner.",
+          "dur": 2.0,
+          "beat": "Box label 'No named owner' on 'owner'"
+        },
+        {
+          "id": "s04c10",
+          "text": "We write every gap as an open question and leave its answer blank.",
+          "dur": 5.8,
+          "beat": "Each box gets 'Answer left blank.' on 'blank'"
+        },
+        {
+          "id": "s04c11",
+          "text": "Any number or cause we supplied now would be ours and no one else’s,",
+          "dur": 6.2,
+          "beat": "A grey 'Our guess' chip with a red stop badge on 'supplied'"
+        },
+        {
+          "id": "s04c12",
+          "text": "and the client would hear it back as if it were theirs.",
+          "dur": 5.3,
+          "beat": "Takeaway tile 'Every gap is written as a question and answered later by evidence.' on 'hear it back'"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "A request is a starting point",
+      "tagline": "Practitioners name a misunderstood problem as a leading cause",
+      "bg": "bg-fde.png",
+      "layout": "stat_hero",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "Requests like this one arrive vague all the time,",
+          "dur": 4.1,
+          "beat": "A small request card 'Claims are too slow.' appears on 'requests'"
+        },
+        {
+          "id": "s05c2",
+          "text": "and practitioners have described what leaving them vague costs.",
+          "dur": 4.1,
+          "beat": "A warning badge lands on the request card on 'costs'"
+        },
+        {
+          "id": "s05c3",
+          "text": "In August twenty twenty-four, RAND Corporation published interviews",
+          "dur": 3.7,
+          "beat": "Source chip 'RAND Corporation, August 2024' on 'RAND'"
+        },
+        {
+          "id": "s05c4",
+          "text": "with sixty-five experienced AI engineers and researchers,",
+          "dur": 3.3,
+          "beat": "The number counts up to 65 on 'sixty-five'"
+        },
+        {
+          "id": "s05c5",
+          "text": "fifty from industry and fifteen from academia,",
+          "dur": 3.3,
+          "beat": "Split bar: 50 industry on 'fifty', 15 academia on 'fifteen', one scale"
+        },
+        {
+          "id": "s05c6",
+          "text": "each with at least five years building AI models,",
+          "dur": 4.1,
+          "beat": "Chip 'At least five years each' on 'five years'"
+        },
+        {
+          "id": "s05c7",
+          "text": "about why AI projects fail.",
+          "dur": 2.4,
+          "beat": "Caption sentence under the number on 'fail'"
+        },
+        {
+          "id": "s05c8",
+          "text": "The first of the root causes they named was business leaders",
+          "dur": 4.9,
+          "beat": "Phase 1 fades; tile 'First root cause named' on 'first'"
+        },
+        {
+          "id": "s05c9",
+          "text": "misunderstanding or miscommunicating the problem",
+          "dur": 2.4,
+          "beat": "Tile sentence 'Leaders misunderstand or miscommunicate the problem.' on 'misunderstanding'"
+        },
+        {
+          "id": "s05c10",
+          "text": "the AI is meant to solve.",
+          "dur": 2.8,
+          "beat": "The sentence gets a blue underline on 'solve'"
+        },
+        {
+          "id": "s05c11",
+          "text": "They described models optimised for the wrong measure,",
+          "dur": 3.7,
+          "beat": "Consequence 1 with a warning badge on 'wrong measure'"
+        },
+        {
+          "id": "s05c12",
+          "text": "and tools that didn’t fit the real workflow.",
+          "dur": 3.7,
+          "beat": "Consequence 2 with a warning badge on 'workflow'"
+        },
+        {
+          "id": "s05c13",
+          "text": "These are practitioners’ accounts of what they’ve seen,",
+          "dur": 3.7,
+          "beat": "Note tile 'Interviews describe experience.' on 'accounts'"
+        },
+        {
+          "id": "s05c14",
+          "text": "so the finding tells us what practitioners associate with failure,",
+          "dur": 4.5,
+          "beat": "Note tile second line 'Associated with failure, as reported.' on 'associate'"
+        },
+        {
+          "id": "s05c15",
+          "text": "and it doesn’t measure how often projects fail.",
+          "dur": 3.7,
+          "beat": "Note tile third line 'They do not measure how often projects fail.' on 'how often'"
+        },
+        {
+          "id": "s05c16",
+          "text": "For the insurer it settles one point:",
+          "dur": 3.3,
+          "beat": "Phase 2 fades; the insurer's request card returns on 'insurer'"
+        },
+        {
+          "id": "s05c17",
+          "text": "a confident request from a senior person is still a starting point,",
+          "dur": 5.3,
+          "beat": "Tag 'Starting point' on 'starting point'"
+        },
+        {
+          "id": "s05c18",
+          "text": "and our first job is to understand the problem it tries to describe.",
+          "dur": 5.8,
+          "beat": "Green tick and tile 'Understand the problem first.' on 'understand'"
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Result wanted, method proposed",
+      "tagline": "The board named a method and a deadline, and no result",
+      "bg": "bg-fde.png",
+      "layout": "two_card",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "Even a well-understood problem carries more than one expectation,",
+          "dur": 4.1,
+          "beat": "Two empty panels fade in on 'expectation'"
+        },
+        {
+          "id": "s06c2",
+          "text": "and each stakeholder wants something different from the work.",
+          "dur": 4.1,
+          "beat": "Three small figures fade in along the second panel on 'each stakeholder'"
+        },
+        {
+          "id": "s06c3",
+          "text": "The board’s sentence asks for an AI solution within the quarter.",
+          "dur": 4.9,
+          "beat": "First panel head 'Method already named' and the quote on 'board's sentence'"
+        },
+        {
+          "id": "s06c4",
+          "text": "That names a method and a deadline,",
+          "dur": 3.3,
+          "beat": "Tags 'Method' and 'Deadline' under the quote on their words"
+        },
+        {
+          "id": "s06c5",
+          "text": "and it says nothing about the result.",
+          "dur": 3.3,
+          "beat": "A dashed empty 'Result' tag with '?' on 'result'"
+        },
+        {
+          "id": "s06c6",
+          "text": "So we ask what would have to be true",
+          "dur": 4.1,
+          "beat": "Second panel head 'Results stakeholders may want' on 'ask'"
+        },
+        {
+          "id": "s06c7",
+          "text": "for each stakeholder to call this a success.",
+          "dur": 3.7,
+          "beat": "Line 'Success for whom?' on 'success'"
+        },
+        {
+          "id": "s06c8",
+          "text": "Picture three possible answers, as examples only.",
+          "dur": 3.3,
+          "beat": "Grey pill 'Illustrative' on 'examples'"
+        },
+        {
+          "id": "s06c9",
+          "text": "The chief operating officer may want claims settled faster.",
+          "dur": 4.1,
+          "beat": "Row 1: 'Chief operating officer' and 'Claims settled faster.' on 'faster'"
+        },
+        {
+          "id": "s06c10",
+          "text": "The regulator may want evidence that complaints are handled properly.",
+          "dur": 4.5,
+          "beat": "Row 2: 'Regulator' and 'Complaints handled properly.' on 'evidence'"
+        },
+        {
+          "id": "s06c11",
+          "text": "The people who handle claims may want less rework.",
+          "dur": 4.1,
+          "beat": "Row 3: 'Claims handlers' and 'Less rework.' on 'rework'"
+        },
+        {
+          "id": "s06c12",
+          "text": "Those are three different results,",
+          "dur": 2.4,
+          "beat": "The three rows get a blue outline in turn on 'three different'"
+        },
+        {
+          "id": "s06c13",
+          "text": "and one tool can serve one of them well and the others badly.",
+          "dur": 5.8,
+          "beat": "Tool chip 'AI solution' links to row 1 with a tick, rows 2 and 3 with warnings on 'badly'"
+        },
+        {
+          "id": "s06c14",
+          "text": "We write each expectation down in the stakeholder’s own words,",
+          "dur": 4.5,
+          "beat": "Tool chip and links fade; quote marks frame each result on 'own words'"
+        },
+        {
+          "id": "s06c15",
+          "text": "with their name, and mark which ones we heard directly",
+          "dur": 4.5,
+          "beat": "A 'Heard' tag outline appears on each row on 'heard'"
+        },
+        {
+          "id": "s06c16",
+          "text": "and which ones we’re still guessing.",
+          "dur": 2.8,
+          "beat": "Each tag reads 'Guessed' on 'guessing'"
+        },
+        {
+          "id": "s06c17",
+          "text": "At this stage, every one of them is a guess.",
+          "dur": 4.5,
+          "beat": "The three 'Guessed' tags take a yellow warning outline on 'guess'"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Preparing the sponsor interview",
+      "tagline": "Prepare, ask, listen, write up, and go round again",
+      "bg": "bg-fde.png",
+      "layout": "flow",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "Turning those guesses into things we’ve heard starts with",
+          "dur": 4.1,
+          "beat": "Small sponsor figure appears on 'turning'"
+        },
+        {
+          "id": "s07c2",
+          "text": "the executive sponsor interview,",
+          "dur": 2.0,
+          "beat": "Label 'Executive sponsor interview' on 'interview'"
+        },
+        {
+          "id": "s07c3",
+          "text": "our first and most valuable conversation, and it needs preparation.",
+          "dur": 4.5,
+          "beat": "Node 1 'Prepare' on 'preparation'"
+        },
+        {
+          "id": "s07c4",
+          "text": "We read what is public about the insurer,",
+          "dur": 3.7,
+          "beat": "'Read what is public.' under Prepare on 'public'"
+        },
+        {
+          "id": "s07c5",
+          "text": "so we don’t spend the sponsor’s time on basics,",
+          "dur": 4.1,
+          "beat": "'Save the sponsor's time.' under it on 'sponsor's time'"
+        },
+        {
+          "id": "s07c6",
+          "text": "and we list what we most need to learn: the process, the measures,",
+          "dur": 5.8,
+          "beat": "Band chips 'Process' and 'Measures' on their words"
+        },
+        {
+          "id": "s07c7",
+          "text": "the owner, what has been tried,",
+          "dur": 2.8,
+          "beat": "Band chips 'Owner' and 'Tried before' on their words"
+        },
+        {
+          "id": "s07c8",
+          "text": "and what a good outcome would look like.",
+          "dur": 3.7,
+          "beat": "Band chip 'Good outcome' on 'good outcome'"
+        },
+        {
+          "id": "s07c9",
+          "text": "When we ask for the meeting, we agree how long we have",
+          "dur": 5.3,
+          "beat": "Band fades; arrow to node 2 'Ask' and 'Agree the time.' on 'ask'"
+        },
+        {
+          "id": "s07c10",
+          "text": "and say what we’ll do with what we hear.",
+          "dur": 4.1,
+          "beat": "'Say how we use it.' under Ask on 'what we'll do'"
+        },
+        {
+          "id": "s07c11",
+          "text": "During the conversation we listen for words",
+          "dur": 3.3,
+          "beat": "Arrow to node 3 'Listen' on 'listen'"
+        },
+        {
+          "id": "s07c12",
+          "text": "that carry unexamined weight, like slow,",
+          "dur": 2.8,
+          "beat": "Chip 'Loaded words: slow' under Listen on 'slow'"
+        },
+        {
+          "id": "s07c13",
+          "text": "and for the names of people who can show us the process.",
+          "dur": 5.3,
+          "beat": "Chip 'Names to follow up' on 'names'"
+        },
+        {
+          "id": "s07c14",
+          "text": "Within the day we write up what we heard,",
+          "dur": 4.1,
+          "beat": "Arrow to node 4 'Write up' on 'write up'"
+        },
+        {
+          "id": "s07c15",
+          "text": "marking facts, opinions and guesses apart,",
+          "dur": 2.8,
+          "beat": "Tags 'Fact', 'Opinion', 'Guess' on their words"
+        },
+        {
+          "id": "s07c16",
+          "text": "and send the sponsor a short summary to correct.",
+          "dur": 4.1,
+          "beat": "A small page with an arrow back to the sponsor figure on 'summary'"
+        },
+        {
+          "id": "s07c17",
+          "text": "Their corrections and the names they gave us",
+          "dur": 3.7,
+          "beat": "Write up node outline pulses on 'corrections'"
+        },
+        {
+          "id": "s07c18",
+          "text": "shape the next conversation, so the routine goes round again.",
+          "dur": 4.5,
+          "beat": "Loop arrow draws from Write up back to Prepare on 'next conversation'; a dot travels it once on 'round again'"
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "Four kinds of question",
+      "tagline": "Each kind of question answers a different gap in the request",
+      "bg": "bg-fde.png",
+      "layout": "grid_2x2",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "The list of what we need to learn becomes questions,",
+          "dur": 4.5,
+          "beat": "Four empty cells fade in on 'questions'"
+        },
+        {
+          "id": "s08c2",
+          "text": "and four kinds carry most of an interview, each one suited",
+          "dur": 4.9,
+          "beat": "The cells lift in turn on 'four kinds'"
+        },
+        {
+          "id": "s08c3",
+          "text": "to a different gap in the request.",
+          "dur": 3.3,
+          "beat": "A dashed empty gap slot appears in each cell on 'gap'"
+        },
+        {
+          "id": "s08c4",
+          "text": "The request has no description of the process,",
+          "dur": 3.7,
+          "beat": "Cell 1 gap chip 'No process description' on 'process'"
+        },
+        {
+          "id": "s08c5",
+          "text": "so it calls for an open question,",
+          "dur": 3.3,
+          "beat": "Arrow and head 'Open' in cell 1 on 'open'"
+        },
+        {
+          "id": "s08c6",
+          "text": "which invites the client to tell the story in their own words.",
+          "dur": 5.3,
+          "beat": "Cell 1 sentence on 'story'"
+        },
+        {
+          "id": "s08c7",
+          "text": "The request leans on the word slow,",
+          "dur": 3.3,
+          "beat": "Cell 2 gap chip 'The word slow' on 'slow'"
+        },
+        {
+          "id": "s08c8",
+          "text": "so it calls for a probing question, which follows something just said",
+          "dur": 5.3,
+          "beat": "Arrow and head 'Probing' on 'probing'"
+        },
+        {
+          "id": "s08c9",
+          "text": "and goes one level deeper.",
+          "dur": 2.4,
+          "beat": "Cell 2 sentence on 'deeper'"
+        },
+        {
+          "id": "s08c10",
+          "text": "The request has no numbers,",
+          "dur": 2.4,
+          "beat": "Cell 3 gap chip 'No numbers' on 'numbers'"
+        },
+        {
+          "id": "s08c11",
+          "text": "so it calls for a quantifying question,",
+          "dur": 3.3,
+          "beat": "Arrow and head 'Quantifying' on 'quantifying'"
+        },
+        {
+          "id": "s08c12",
+          "text": "which turns a word into a number: how many, how long, how often.",
+          "dur": 5.8,
+          "beat": "Cell 3 sentence on 'number'; chips 'How many', 'How long', 'How often' on their words"
+        },
+        {
+          "id": "s08c13",
+          "text": "And the request names no owner,",
+          "dur": 2.8,
+          "beat": "Cell 4 gap chip 'No named owner' on 'owner'"
+        },
+        {
+          "id": "s08c14",
+          "text": "so it calls for a confirming question,",
+          "dur": 3.3,
+          "beat": "Arrow and head 'Confirming' on 'confirming'"
+        },
+        {
+          "id": "s08c15",
+          "text": "which says back what we understood and asks whether it’s right,",
+          "dur": 4.9,
+          "beat": "Cell 4 sentence on 'says back'"
+        },
+        {
+          "id": "s08c16",
+          "text": "catching our misreading while the person is still in the room.",
+          "dur": 4.9,
+          "beat": "Green tick in cell 4 on 'catching'"
+        },
+        {
+          "id": "s08c17",
+          "text": "These four are a working set, and none of them assumes the answer.",
+          "dur": 5.8,
+          "beat": "Takeaway tile 'None of the four kinds of question assumes the answer.' on 'none of them'"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "A first conversation with the sponsor",
+      "tagline": "An illustrative exchange, then the question set we take in",
+      "bg": "bg-fde.png",
+      "layout": "artifact",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "It helps to rehearse the first minutes of that interview,",
+          "dur": 4.5,
+          "beat": "Speaker labels 'We' and 'Chief operating officer' appear on 'rehearse'"
+        },
+        {
+          "id": "s09c2",
+          "text": "told as an illustration.",
+          "dur": 2.0,
+          "beat": "Pill 'Illustrative exchange' on 'illustration'"
+        },
+        {
+          "id": "s09c3",
+          "text": "None of the answers in it is a fact about the insurer.",
+          "dur": 5.3,
+          "beat": "Caption 'Illustrative exchange. None of the answers is a fact about the insurer.' on 'none of the answers'"
+        },
+        {
+          "id": "s09c4",
+          "text": "We open by asking the chief operating officer to walk us through",
+          "dur": 5.3,
+          "beat": "Our bubble 1 with tag 'Open', first line, on 'walk us through'"
+        },
+        {
+          "id": "s09c5",
+          "text": "what happens from the moment a claim arrives",
+          "dur": 3.7,
+          "beat": "Bubble 1 second line on 'claim arrives'"
+        },
+        {
+          "id": "s09c6",
+          "text": "to the moment the policyholder hears back.",
+          "dur": 3.3,
+          "beat": "Bubble 1 third line on 'hears back'"
+        },
+        {
+          "id": "s09c7",
+          "text": "The answer is that it’s slow everywhere,",
+          "dur": 3.3,
+          "beat": "Reply bubble 1 'It's slow everywhere, honestly.' on 'slow everywhere'"
+        },
+        {
+          "id": "s09c8",
+          "text": "which is a feeling, so we probe it:",
+          "dur": 3.7,
+          "beat": "Tag 'Opinion' on reply 1 on 'feeling'"
+        },
+        {
+          "id": "s09c9",
+          "text": "which claims feel slowest, and slow compared with what?",
+          "dur": 4.1,
+          "beat": "Our bubble 2 with tag 'Probing' on 'which claims'"
+        },
+        {
+          "id": "s09c10",
+          "text": "Slower than customers expect, we hear, and complaints are up.",
+          "dur": 4.5,
+          "beat": "Reply bubble 2 'Slower than customers expect. Complaints are up.' on 'slower'"
+        },
+        {
+          "id": "s09c11",
+          "text": "That’s still a word without a number, so we quantify:",
+          "dur": 4.5,
+          "beat": "Phase 1 fades on 'so we quantify'"
+        },
+        {
+          "id": "s09c12",
+          "text": "how many claims arrived last month,",
+          "dur": 2.8,
+          "beat": "Our bubble 3 with tag 'Quantifying', first line, on 'how many'"
+        },
+        {
+          "id": "s09c13",
+          "text": "and how long did a typical one take?",
+          "dur": 3.7,
+          "beat": "Bubble 3 second line on 'how long'"
+        },
+        {
+          "id": "s09c14",
+          "text": "The answer is that they’d have to find out,",
+          "dur": 4.1,
+          "beat": "Reply bubble 3 'I'd have to find out.' on 'find out'"
+        },
+        {
+          "id": "s09c15",
+          "text": "and that goes down as an open question, never as a guess.",
+          "dur": 5.3,
+          "beat": "Dashed tag 'Open question' on reply 3 on 'open question'"
+        },
+        {
+          "id": "s09c16",
+          "text": "Then we say back what we think we’ve understood:",
+          "dur": 4.1,
+          "beat": "Our bubble 4 with tag 'Confirming' on 'say back'"
+        },
+        {
+          "id": "s09c17",
+          "text": "the deadline comes from the board and the request from the sponsor,",
+          "dur": 5.3,
+          "beat": "Bubble 4 first line on 'deadline'"
+        },
+        {
+          "id": "s09c18",
+          "text": "so is that right, and who owns the result?",
+          "dur": 4.1,
+          "beat": "Bubble 4 second line on 'who owns'"
+        },
+        {
+          "id": "s09c19",
+          "text": "Partly, comes the answer, and the owner needs more thought,",
+          "dur": 4.5,
+          "beat": "Reply bubble 4 'Partly. The owner needs more thought.' on 'partly'"
+        },
+        {
+          "id": "s09c20",
+          "text": "so the owner gap stays open.",
+          "dur": 2.8,
+          "beat": "Dashed tag 'Open question' on reply 4 on 'stays open'"
+        },
+        {
+          "id": "s09c21",
+          "text": "That rehearsal gives us the question set",
+          "dur": 3.3,
+          "beat": "Phase 2 fades; heading 'Question set for the sponsor interview' on 'question set'"
+        },
+        {
+          "id": "s09c22",
+          "text": "we take into the real interview with the sponsor.",
+          "dur": 4.1,
+          "beat": "Four empty rows fade in on 'real interview'"
+        },
+        {
+          "id": "s09c23",
+          "text": "It runs from open to probing, to quantifying, to confirming,",
+          "dur": 4.5,
+          "beat": "Rows fill with type pill and question on 'open', 'probing', 'quantifying', 'confirming'"
+        },
+        {
+          "id": "s09c24",
+          "text": "so the sponsor tells the story in their own words before we narrow it,",
+          "dur": 6.2,
+          "beat": "A narrowing bracket draws down the rows on 'narrow'"
+        },
+        {
+          "id": "s09c25",
+          "text": "and every question asks for information and assumes none.",
+          "dur": 4.1,
+          "beat": "Empty answer fields appear on each row on 'assumes none'"
+        },
+        {
+          "id": "s09c26",
+          "text": "Each answer goes on the page as heard, marked fact, opinion or guess,",
+          "dur": 5.8,
+          "beat": "Field header tags 'Fact', 'Opinion', 'Guess' on their words"
+        },
+        {
+          "id": "s09c27",
+          "text": "and the blanks stay blank until someone can show us the number.",
+          "dur": 5.3,
+          "beat": "The quantifying field gets a question marker and holds on 'show us the number'"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Conversational pace, an experienced Forward Deployed Engineer talking a colleague through a first client meeting. Plain sentences, no rush; let the illustrative exchange breathe.",
+    "RAND is read as the word rand, then Corporation. Chief operating officer is always spoken in full. Numbers in words; dates as August twenty twenty-four."
+  ],
+  "pronounce": {
+    "RAND": "Rand"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "-10%"
+}

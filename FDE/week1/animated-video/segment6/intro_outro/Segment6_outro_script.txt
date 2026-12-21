@@ -1,0 +1,30 @@
+Week 1, Video 6: Why a Fluent Answer Can Still Be Wrong
+OUTRO SCRIPT (Key principles)
+Status: DRAFT 1, awaiting script approval. Not built. Not approved.
+
+ON-SCREEN TEXT
+Title: Key principles
+Tagline: Why a Fluent Answer Can Still Be Wrong
+
+Card 1: Fluent is still a guess  |  A fluent answer stays a guess until someone checks it.
+Card 2: Split, then sort  |  We break an answer into facts and sort each as correct, wrong or made up.
+Card 3: Check against a gold set  |  Verified facts come from the client's files and a person who knows them.
+Card 4: Test and evaluate  |  A feature needs software tests and a check of what it says.
+
+Known: The insurer's summary
+Unknown: Any answer to a client
+Output: green check on the stack
+
+VOICE-OVER (87 words, about 30 s)
+
+[p1] A fluent answer stays a guess until we check it.
+[p2] So we break it into small facts
+      and sort each one as correct, wrong or made up.
+[p3] We hold those facts against a gold set from the client's own files,
+      checked by someone who knows the work.
+[p4] And a feature needs software tests and this check of its answers.
+[known] We did this with the insurer's claims summary,
+[unknown] and it works on any answer we hand a client.
+[output] A polished answer earns trust once it passes the check.
+
+Presenter-in-picture area: bottom right, x 1340 to 1836, y 740 to 1020, kept empty.

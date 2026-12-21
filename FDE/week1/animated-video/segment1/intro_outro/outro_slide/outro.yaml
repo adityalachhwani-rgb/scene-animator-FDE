@@ -1,0 +1,37 @@
+# Outro for Week 1, Video 1. DRAFT 1, awaiting script approval (not built).
+profile: fde
+module: Prompting, Discovery and Evaluations
+segment: 1
+video_title: Tokens, Windows and Long Documents
+
+points:
+  - head: Count in tokens
+    body: Limits and charges are counted in tokens, never in pages.
+  - head: Budget before sending
+    body: Input plus the reserved answer must fit inside the window.
+  - head: Track actual usage
+    body: Each call is charged for the tokens it actually uses.
+  - head: Test the middle
+    body: Put key facts in the middle when we test a long prompt.
+
+known: The insurer's claims
+unknown: Any long document
+
+pronounce: {}
+
+cues:
+  - text: Everything a model receives is counted in tokens,
+    show: p1
+  - text: so we plan the input and a reserve for the answer inside the window.
+    show: p2
+  - text: Each call is charged for the tokens it uses, so we track usage.
+    show: p3
+  - text: And a fact in the middle of a long file can be missed,
+    show: p4
+  - text: so we test with key facts placed there.
+  - text: We worked this through on the insurer's claim files,
+    show: known
+  - text: and it holds for any long document.
+    show: unknown
+  - text: Now we can size a request and judge when documents belong in it.
+    show: output

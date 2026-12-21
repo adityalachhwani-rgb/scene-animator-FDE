@@ -8,6 +8,12 @@ check   Samples the whole video every --step seconds (default 0.1) and reports, 
           OUT OF AREA    a visible shape or text outside GL.AREA (x 84-1836, y 190-1020)
           TEXT OVERLAP   two visible texts whose boxes overlap (e.g. a label sliding across another label)
           SCENE ERROR    an exception thrown by a scene's build()/update()
+        --strict adds three checks (used for FDE from Week 1, Draft 1):
+          SUBTITLE BAND  a visible shape or text inside the subtitle preview box (y 918-981, x 120-1800), where a
+                         learner's player shows captions; source captions belong below it (y about 1000)
+          NEGATIVE SIZE  a rect whose width or height is negative (an animated bar computed past zero)
+          GLYPH          on-screen text with a character outside Latin-1 and common typographic punctuation (for
+                         example the not-equal sign), which the embedded Montserrat cannot draw
         Exit code 1 if anything is found. Run it after every change to scenes.js.
 sheets  Writes one contact sheet per scene (the middle and the end of every line, 2 columns) so you can LOOK at them.
 at      Grabs chosen moments, e.g. numbers:5:0.35 = scene "numbers", line 5, 0.35 s after that line starts.
@@ -25,7 +31,8 @@ from pathlib import Path
 PAD_BEFORE, PAD_AFTER, GAP, WPS = 0.8, 1.5, 0.3, 2.4
 
 CHECK_JS = """() => {
-  const A = {x: 84, y: 190, w: 1752, h: 830}, res = {out: [], ov: []};
+  const A = {x: 84, y: 190, w: 1752, h: 830}, res = {out: [], ov: [], band: [], neg: [], glyph: []};
+  const BAND = {l: 120, r: 1800, t: 918, b: 981}, SAFE = /^[\u0020-\u00FF\u2018-\u201D\u2022\u2026\u2009\u202F]*$/;
   const g = [...document.querySelectorAll('#svg > g')].find(e => e.style.display !== 'none');
   if (!g) return res;
   const op = el => { let o = 1; for (let n = el; n && n !== g.parentNode; n = n.parentNode) { if (n.nodeType !== 1) break; const v = parseFloat(getComputedStyle(n).opacity); if (!isNaN(v)) o *= v; } return o; };
@@ -33,10 +40,15 @@ CHECK_JS = """() => {
   for (const el of g.querySelectorAll('rect,circle,ellipse,path,line,text,polygon')) {
     const o = op(el); if (o < 0.15) continue;
     const cs = getComputedStyle(el);
+    if (el.tagName === 'rect' && (parseFloat(el.getAttribute('width')) < 0 || parseFloat(el.getAttribute('height')) < 0))
+      res.neg.push('rect [' + el.getAttribute('x') + ',' + el.getAttribute('y') + '] width ' + el.getAttribute('width') + ' height ' + el.getAttribute('height'));
     if (cs.fill === 'none' && (cs.stroke === 'none' || parseFloat(cs.strokeWidth) === 0)) continue;
     const r = el.getBoundingClientRect(); if (!r.width && !r.height) continue;
     if (r.left < A.x - 3 || r.right > A.x + A.w + 3 || r.top < A.y - 3 || r.bottom > A.y + A.h + 3)
       res.out.push(el.tagName + ' ' + (el.textContent || '').slice(0, 20) + ' [' + [r.left, r.top, r.right, r.bottom].map(Math.round) + ']');
+    if (r.right > BAND.l && r.left < BAND.r && r.bottom > BAND.t && r.top < BAND.b)
+      res.band.push(el.tagName + ' ' + (el.textContent || '').slice(0, 24) + ' [' + [r.left, r.top, r.right, r.bottom].map(Math.round) + ']');
+    if (el.tagName === 'text' && !SAFE.test(el.textContent || '')) res.glyph.push('"' + (el.textContent || '').slice(0, 40) + '"');
     if (el.tagName === 'text' && o > 0.3 && (el.textContent || '').trim())
       texts.push({t: el.textContent, l: r.left, r: r.right, tp: r.top + r.height * 0.2, b: r.bottom - r.height * 0.2});
   }
@@ -101,7 +113,7 @@ async def page_timeline(page, script_path):
              "cues": [(c["start"] - s["start"], c["end"] - s["start"]) for c in s["cues"]]} for s in tl["scenes"]]
 
 
-async def cmd_check(html, script_path, step):
+async def cmd_check(html, script_path, step, strict=False):
     async_playwright, _, _ = _deps()
     seen, frames = {}, 0
     async with async_playwright() as p:
@@ -114,6 +126,9 @@ async def cmd_check(html, script_path, step):
                 r = await page.evaluate(CHECK_JS)
                 frames += 1
                 found = [("OUT OF AREA", x) for x in r["out"]] + [("TEXT OVERLAP", x) for x in r["ov"]]
+                if strict:
+                    found += ([("SUBTITLE BAND", x) for x in r["band"]] + [("NEGATIVE SIZE", x) for x in r["neg"]]
+                              + [("GLYPH", x) for x in r["glyph"]])
                 err = await page.evaluate(ERR_JS)
                 if err:
                     found.append(("SCENE ERROR", err[:200]))
@@ -121,13 +136,18 @@ async def cmd_check(html, script_path, step):
                     seen.setdefault((sc["id"], kind, item), round(t, 2))
                 t += step
         await browser.close()
+    try:
+        sys.stdout.reconfigure(errors="backslashreplace")   # a GLYPH finding may not print on a cp1252 console
+    except Exception:
+        pass
     print(f"frames checked: {frames}")
     for (sid, kind, item), t in seen.items():
         print(f"{kind:12s} scene {sid}, first at {t}s: {item}")
     for e in errs[:3]:
         print("PAGE ERROR", e)
     if not seen and not errs:
-        print("no overlaps, nothing outside GL.AREA, no scene errors")
+        print("no overlaps, nothing outside GL.AREA, no scene errors" + (
+            "; strict: subtitle band clear, no negative sizes, no unsupported glyphs" if strict else ""))
     return 1 if (seen or errs) else 0
 
 
@@ -195,11 +215,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check"); c.add_argument("html"); c.add_argument("script"); c.add_argument("--step", type=float, default=0.1)
+    c.add_argument("--strict", action="store_true", help="also check the subtitle band, negative sizes and glyphs")
     s = sub.add_parser("sheets"); s.add_argument("html"); s.add_argument("script"); s.add_argument("outdir"); s.add_argument("scenes", nargs="*")
     a = sub.add_parser("at"); a.add_argument("html"); a.add_argument("script"); a.add_argument("out"); a.add_argument("specs", nargs="+")
     args = ap.parse_args()
     if args.cmd == "check":
-        sys.exit(asyncio.run(cmd_check(args.html, args.script, args.step)))
+        sys.exit(asyncio.run(cmd_check(args.html, args.script, args.step, args.strict)))
     if args.cmd == "sheets":
         sys.exit(asyncio.run(cmd_sheets(args.html, args.script, args.outdir, set(args.scenes))))
     sys.exit(asyncio.run(cmd_at(args.html, args.script, args.out, args.specs)))

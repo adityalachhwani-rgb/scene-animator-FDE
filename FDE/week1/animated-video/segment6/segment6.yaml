@@ -1,0 +1,551 @@
+profile: fde
+module: Prompting, Discovery and Evaluations
+segment: 6
+title: Why a Fluent Answer Can Still Be Wrong
+topic: >-
+  Scope additions (proposal P1, Area D concepts): why plausible is not correct; gold sets: purpose and limits; fact-level
+  evaluation (splitting into atomic facts); the four categories; evaluation next to software testing
+learning_outcomes:
+- >-
+  Outcome 4: evaluate LLM outputs against a gold set at the level of facts, and identify hallucinations before outputs are
+  shared (concepts only; precision and recall arithmetic is out of scope here)
+description: >-
+  Why a fluent answer is no evidence of accuracy, what unchecked output has cost, and how an answer is split into atomic
+  facts and sorted against a gold set as correct, wrong, made up or not found.
+voice_notes:
+- >-
+  Conversational pace, an experienced Forward Deployed Engineer thinking aloud with a colleague. Plain sentences, no rush;
+  let the sorting scene breathe.
+- >-
+  "Amarsingh" is read "Amar Singh" (open decision W1-20, to confirm). "FActScore" is read "fact score". "Deloitte" and "Frontier
+  Airlines" as usually spoken.
+- >-
+  Numbers in words. Dates in spoken form, "February twenty twenty-six", "October twenty twenty-five". Percentages in words.
+pronounce:
+  Chroma: Kroma
+  Amarsingh: Amar Singh
+  FActScore: fact score
+slides:
+- layout: cover
+  title: Why a Fluent Answer Can Still Be Wrong
+  subtitle: Four statements, and nothing says which are true.
+  tagline: Four statements, and nothing says which are true.
+  narration: >-
+    The model's summary of how the insurer handles a claim is illustrative, and every sentence in it sounds settled. It
+    makes four statements in three sentences. Before the claims team acts on any of them, we want to know which are correct,
+    which are wrong, and which the model made up.
+  sources:
+  - &id001
+    claim: >-
+      Illustrative only: the insurer's claims summary, its four atomic facts and the four-fact gold set are hypothetical;
+      the sheet gives no description of the insurer's process
+    refs:
+    - research-brief-chatgpt
+  cues:
+  - text: The model's summary of how the insurer handles a claim
+    beat: The summary card fades in with its tag 'Model answer, hypothetical' on 'summary'
+  - text: is illustrative, and every sentence in it sounds settled.
+    beat: >-
+      Grey 'Illustrative' pill on 'illustrative'; the three sentences settle in on 'every sentence'
+  - text: It makes four statements in three sentences.
+    beat: Four thin underlines draw under the four statements on 'four statements'
+  - text: Before the claims team acts on any of them,
+    beat: The pill 'Which parts are true?' rises under the card on 'acts'
+  - text: we want to know which are correct, which are wrong,
+    beat: Chips 'Correct?' on 'correct' and 'Wrong?' on 'wrong'
+  - text: and which the model made up.
+    beat: Chip 'Made up?' on 'made up'
+- layout: agenda
+  title: What we will cover
+  tagline: Words first, then cases, then the summary itself
+  bullets:
+  - Define hallucination, gold set and atomic fact.
+  - Examine two documented cases of unchecked output.
+  - Sort the summary's facts as correct, wrong, made up or not found.
+  - Weigh a gold set's limits and set evaluation beside software testing.
+  narration: >-
+    Answering that takes three words of vocabulary and a look at what unchecked answers have already cost. Then we split
+    this summary into small facts, sort each one against facts the insurer has verified, weigh the limits of that standard,
+    and set the checking beside the software testing we already do.
+  cues:
+  - text: Answering that takes three words of vocabulary
+    beat: Intro line; chip 1 and item 1 on 'three words'
+  - text: and a look at what unchecked answers have already cost.
+    beat: Chip 2 and item 2 on 'unchecked'
+  - text: Then we split this summary into small facts,
+    beat: Chip 3 and item 3 on 'split'
+  - text: sort each one against facts the insurer has verified,
+    beat: Pill 'Against verified facts' under item 3 on 'verified'
+  - text: weigh the limits of that standard,
+    beat: Chip 4 and item 4 on 'limits'
+  - text: and set the checking beside the software testing we already do.
+    beat: A spine draws down through the four chips on 'software testing'
+- layout: three_column
+  title: Three words for checking output
+  tagline: Hallucination, gold set and atomic fact
+  columns:
+  - head: Hallucination
+    body: A fluent statement that is wrong or unsupported.
+  - head: Gold set
+    body: Verified facts about the client, kept as the standard for answers.
+  - head: Atomic fact
+    body: One small statement that can be checked on its own.
+  note: >-
+    Huang et al., A Survey on Hallucination in Large Language Models, ACM TOIS; arXiv 2311.05232, November 2023.
+  narration: >-
+    A hallucination is a statement a model produces that reads fluently and is wrong, or reads fluently and has nothing
+    behind it. A survey published in twenty twenty-three by researchers at the Harbin Institute of Technology and Huawei
+    separates two kinds: answers that conflict with facts about the world, and answers that drift from the instructions
+    or the material we supplied. The second kind matters most on client work, because we hand the model the client's files
+    and expect it to stay inside them. A gold set is a collection of facts about the client, each checked by someone who
+    knows the client's files, and kept as the standard we measure answers against. An atomic fact is one small statement
+    that we can check on its own, such as who approves a payment. Those three words let us say exactly how an answer went
+    wrong.
+  sources:
+  - &id002
+    claim: >-
+      Two kinds of hallucination: factuality (conflict with verifiable real-world facts) and faithfulness (divergence from
+      user input, instructions or supplied context)
+    refs:
+    - research-brief-claude
+    url: https://arxiv.org/html/2311.05232v2
+    date: '2024-11-19'
+  cues:
+  - text: A hallucination is a statement a model produces that reads fluently
+    beat: Column 1 head 'Hallucination' on 'hallucination'
+  - text: and is wrong, or reads fluently and has nothing behind it.
+    beat: Body 'A fluent statement that is wrong or unsupported.' on 'wrong'
+  - text: A survey published in twenty twenty-three by researchers
+    beat: Source chip 'Survey, November 2023' on 'survey'
+  - text: 'at the Harbin Institute of Technology and Huawei separates two kinds:'
+    beat: Two empty kind slots on 'two kinds'
+  - text: answers that conflict with facts about the world,
+    beat: Kind 1 'Conflicts with world facts' on 'conflict'
+  - text: and answers that drift from the instructions
+    beat: Kind 2 'Drifts from what we supplied' on 'drift'
+  - text: or the material we supplied.
+    beat: A small page icon joins kind 2 on 'material'
+  - text: The second kind matters most on client work, because we hand the model
+    beat: Kind 2 takes a navy outline on 'second kind'
+  - text: the client's files and expect it to stay inside them.
+    beat: Caption under kind 2, 'Our usual risk.', on 'stay inside'
+  - text: A gold set is a collection of facts about the client,
+    beat: Column 2 head 'Gold set' on 'gold set'; four fact lines on 'facts'
+  - text: each checked by someone who knows the client's files,
+    beat: Ticks land on the four fact lines on 'checked'
+  - text: and kept as the standard we measure answers against.
+    beat: Body 'Verified facts, kept as the standard.' on 'standard'
+  - text: An atomic fact is one small statement that we can check on its own,
+    beat: Column 3 head 'Atomic fact' on 'atomic fact'; body on 'one small'
+  - text: such as who approves a payment.
+    beat: Example tag 'Who approves a payment' on 'who approves'
+  - text: Those three words let us say exactly how an answer went wrong.
+    beat: The three heads take a blue outline on 'three words'
+- layout: two_card
+  title: Likely words and true statements
+  tagline: A sentence can fit the pattern and still be false
+  left:
+    head: Likely words
+    body: A model writes the likeliest next words, which fit what usually comes next.
+  right:
+    head: True for this insurer
+    body: Only the insurer's files and its people can settle what is true.
+  takeaway: A fluent answer is a guess until someone checks it against something known.
+  narration: >-
+    Why would a model write a fraud panel into the summary when the insurer's files never mention one? A model writes the
+    likeliest next words, and likelihood measures how well words fit what usually comes next in text like this. The sentence
+    sounds like claims handling in general, so it fits. Truth for this insurer is a separate matter, and only the insurer's
+    files and its people can settle it. The gap widens when the files are silent, and the model fills the silence with something
+    plausible unless our prompt allowed it to say the answer was not found. So a confident tone tells us nothing about accuracy,
+    and a fluent answer stays a guess until someone checks it against something known.
+  sources:
+  - *id001
+  cues:
+  - text: Why would a model write a fraud panel into the summary
+    beat: >-
+      Card 1: the sentence 'Every claim is also reviewed by a fraud panel.' on 'fraud panel'
+  - text: when the insurer's files never mention one?
+    beat: >-
+      Card 2 shell with the insurer's files on 'files'; 'No fraud panel in the files.' on 'never mention'
+  - text: A model writes the likeliest next words,
+    beat: Card 1 head 'Likely words' on 'likeliest'
+  - text: and likelihood measures how well words fit
+    beat: A fit meter fills on 'fit'
+  - text: what usually comes next in text like this.
+    beat: Label 'Fits the usual pattern.' on 'usually'
+  - text: The sentence sounds like claims handling in general, so it fits.
+    beat: Green tick on the meter on 'fits'
+  - text: Truth for this insurer is a separate matter,
+    beat: Card 2 head 'True for this insurer' on 'truth'
+  - text: and only the insurer's files and its people can settle it.
+    beat: A person joins the files on 'people'
+  - text: The gap widens when the files are silent,
+    beat: The files fade to grey; 'The files are silent.' on 'silent'
+  - text: and the model fills the silence with something plausible
+    beat: Chip 'Plausible filler.' drops into the gap on 'plausible'
+  - text: unless our prompt allowed it to say the answer was not found.
+    beat: Chip 'Not found is allowed.' replaces it on 'not found'
+  - text: So a confident tone tells us nothing about accuracy,
+    beat: >-
+      Cards fade; two bars, 'Confidence' full and 'Accuracy' unknown, on 'confident tone' and 'accuracy'
+  - text: and a fluent answer stays a guess until someone checks it
+    beat: Takeaway tile on 'guess'
+  - text: against something known.
+    beat: A tick joins the tile on 'known'
+- layout: two_card
+  title: What unchecked output cost
+  tagline: Two documented cases, then our narrower conclusion
+  left:
+    head: Tenth Circuit, 9 February 2026
+    body:
+    - Seven cited cases could not be found.
+    - The appellant paid Frontier 1,000 dollars.
+  right:
+    head: Deloitte Australia, October 2025
+    body:
+    - The report carried references to works that do not exist.
+    - The final instalment was repaid.
+  takeaway: A statement we cannot trace to something verified cannot be relied on.
+  note: >-
+    Amarsingh v. Frontier Airlines, No. 24-1391, 10th Cir., 9 February 2026. The Guardian, 6 October 2025; Fortune, 7 October
+    2025.
+  narration: >-
+    That gap has already cost people money and standing. In February twenty twenty-six the United States Court of Appeals
+    for the Tenth Circuit ruled in Amarsingh against Frontier Airlines. The appellant, an attorney representing herself,
+    submitted arguments that cited seven cases the court could not find and attributed to two real cases quotations they
+    do not contain. She told the court she had used ChatGPT and had not checked the results. The court ordered her to pay
+    one thousand dollars to Frontier toward its legal costs and sent its decision to the attorney disciplinary authority
+    in Maryland. In October twenty twenty-five, Deloitte Australia agreed to repay the final instalment of a government
+    contract. Its report for the federal employment department carried references to works that do not exist and a made-up
+    quotation from a court judgment. The corrected version disclosed the use of a generative AI tool. Those are the confirmed
+    facts. Our conclusion is narrower: a statement we cannot trace to something verified cannot be relied on, whoever wrote
+    it.
+  sources:
+  - claim: >-
+      Amarsingh v. Frontier Airlines, No. 24-1391, 10th Cir., 9 February 2026: an attorney representing herself; seven fabricated
+      case citations and quotations attributed to two real cases that do not contain them; she admitted using ChatGPT and
+      not verifying; ordered to pay 1,000 dollars to Frontier to offset its fees and costs; order sent to the attorney-disciplinary
+      authority of Maryland
+    refs:
+    - research-brief-chatgpt
+    url: >-
+      https://www.govinfo.gov/content/pkg/USCOURTS-ca10-24-01391/pdf/USCOURTS-ca10-24-01391-0.pdf
+    date: '2026-02-09'
+  - claim: >-
+      October 2025: Deloitte Australia agreed to repay the final instalment of its contract for a report to the Department
+      of Employment and Workplace Relations that carried references to nonexistent works and a fabricated quotation from
+      a Federal Court judgment; the revised version disclosed the use of a generative AI tool (Azure OpenAI)
+    refs:
+    - research-brief-gemini
+    url: >-
+      https://www.theguardian.com/australia-news/2025/oct/06/deloitte-to-pay-money-back-to-albanese-government-after-using-ai-in-440000-report
+    date: '2025-10-06'
+    monitor: true
+    contradiction: >-
+      Published before the twelve-month evidence window (opens 21 December 2025). The Guardian page could not be fetched
+      on 21 December 2026; the facts used were re-confirmed in Fortune, 7 October 2025.
+    side_taken: >-
+      kept as an illustration of the cost of unchecked output; no refund figure and no causal attribution to AI are stated
+  cues:
+  - text: That gap has already cost people money and standing.
+    beat: Grey label 'What the sources confirm' on 'cost'
+  - text: In February twenty twenty-six the United States Court of Appeals
+    beat: Card 1 head 'Tenth Circuit, 9 February 2026' on 'February'
+  - text: for the Tenth Circuit ruled in Amarsingh against Frontier Airlines.
+    beat: Line 'Amarsingh v. Frontier Airlines.' on 'Amarsingh'
+  - text: The appellant, an attorney representing herself, submitted arguments
+    beat: Line 'The appellant represented herself.' on 'attorney'
+  - text: that cited seven cases the court could not find
+    beat: Line 'Seven cited cases could not be found.' on 'seven'
+  - text: and attributed to two real cases quotations they do not contain.
+    beat: Line 'Two real cases were misquoted.' on 'two real'
+  - text: She told the court she had used ChatGPT
+    beat: Line 'ChatGPT was used,' on 'had used'
+  - text: and had not checked the results.
+    beat: >-
+      The line extends: 'ChatGPT was used, and the output went unchecked.' on 'not checked'
+  - text: The court ordered her to pay one thousand dollars to Frontier
+    beat: Line 'She must pay Frontier 1,000 dollars.' on 'one thousand'
+  - text: toward its legal costs and sent its decision
+    beat: Line 'The sum offsets Frontier's legal costs.' on 'legal costs'
+  - text: to the attorney disciplinary authority in Maryland.
+    beat: Line 'Maryland's disciplinary authority was told.' on 'Maryland'
+  - text: In October twenty twenty-five, Deloitte Australia agreed to repay
+    beat: Card 2 head 'Deloitte Australia, October 2025' on 'Deloitte'
+  - text: the final instalment of a government contract.
+    beat: Line 'The final instalment was repaid.' on 'final instalment'
+  - text: Its report for the federal employment department carried references
+    beat: Line 'The report was for a federal department.' on 'federal'
+  - text: to works that do not exist
+    beat: Line 'It cited works that do not exist.' on 'do not exist'
+  - text: and a made-up quotation from a court judgment.
+    beat: Line 'It carried a made-up quotation from a court judgment.' on 'made-up'
+  - text: The corrected version disclosed the use of a generative AI tool.
+    beat: Line 'The revision disclosed the use of generative AI.' on 'disclosed'
+  - text: Those are the confirmed facts.
+    beat: Both cards take a blue outline on 'confirmed'
+  - text: 'Our conclusion is narrower: a statement we cannot trace'
+    beat: Pill 'Our conclusion' on 'conclusion'
+  - text: to something verified cannot be relied on, whoever wrote it.
+    beat: Conclusion tile on 'verified'
+- layout: artifact
+  title: Splitting an answer into facts
+  tagline: Four atomic facts in three sentences
+  callouts:
+  - The second sentence holds two facts.
+  - FActScore gives the share of atomic facts a reliable source supports.
+  - ChatGPT reached 58 percent on biographies in 2023.
+  - Our rule for splitting is written down and applied the same way.
+  note: >-
+    Min et al., FActScore, EMNLP 2023; arXiv 2305.14251. Biographies of people, models of 2023.
+  narration: >-
+    To check the summary we first split it into atomic facts, since a sentence can be half right. The first sentence holds
+    one fact: claims are logged when a loss is first reported. The second holds two, that a handler checks the policy cover
+    and that the claims manager approves every payment, and each can be right or wrong without the other. The third holds
+    one more, about a fraud panel. A twenty twenty-three paper introduced a measure called FActScore, which gives the share
+    of an answer's atomic facts that a reliable knowledge source supports. On biographies written by models of that time,
+    ChatGPT reached fifty-eight percent. That figure describes biographies and twenty twenty-three models, and tells us
+    nothing about our own model. Splitting is a judgment, and two reviewers may split a sentence differently, so we write
+    down our rule for splitting and apply it the same way every time.
+  sources:
+  - claim: >-
+      FActScore computes the percentage of atomic facts supported by a reliable knowledge source; on people biographies
+      ChatGPT only achieves 58%
+    refs:
+    - research-brief-chatgpt
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://arxiv.org/abs/2305.14251
+    date: '2023'
+  - *id001
+  cues:
+  - text: To check the summary we first split it into atomic facts,
+    beat: The summary card returns at the top on 'summary'
+  - text: since a sentence can be half right.
+    beat: Sentence 2 is highlighted on 'half right'
+  - text: 'The first sentence holds one fact:'
+    beat: Fact tag 1 slot appears under sentence 1 on 'one fact'
+  - text: claims are logged when a loss is first reported.
+    beat: Tag 1 'Claims are logged when a loss is first reported.' on 'logged'
+  - text: The second holds two, that a handler checks the policy cover
+    beat: Tag 2 'A handler checks the policy cover.' on 'handler'
+  - text: and that the claims manager approves every payment,
+    beat: Tag 3 'The claims manager approves every payment.' on 'claims manager'
+  - text: and each can be right or wrong without the other.
+    beat: A dashed cut line between tags 2 and 3 on 'without'
+  - text: The third holds one more, about a fraud panel.
+    beat: Tag 4 'Every claim is reviewed by a fraud panel.' on 'fraud panel'
+  - text: A twenty twenty-three paper introduced a measure called FActScore,
+    beat: Phase fades; head 'FActScore, EMNLP 2023' on 'FActScore'
+  - text: which gives the share of an answer's atomic facts
+    beat: Fraction 'Supported facts' over 'All atomic facts' on 'share'
+  - text: that a reliable knowledge source supports.
+    beat: Label 'Support from a reliable knowledge source.' on 'supports'
+  - text: On biographies written by models of that time,
+    beat: Bar axis 0 to 100 percent, 'Biographies, 2023 models', on 'biographies'
+  - text: ChatGPT reached fifty-eight percent.
+    beat: Bar grows to 58 percent on 'fifty-eight'
+  - text: That figure describes biographies and twenty twenty-three models,
+    beat: Note 'Biographies and 2023 models only.' on 'describes'
+  - text: and tells us nothing about our own model.
+    beat: 'Grey chip ''Our model: not measured here.'' on ''our own'''
+  - text: Splitting is a judgment,
+    beat: Phase fades; sentence 2 returns on 'judgment'
+  - text: and two reviewers may split a sentence differently,
+    beat: >-
+      Two reviewer splits: 'Reviewer A, two facts' and 'Reviewer B, one fact' on 'two reviewers'
+  - text: so we write down our rule for splitting
+    beat: Tile 'Our splitting rule, written down.' on 'write down'
+  - text: and apply it the same way every time.
+    beat: Green tick on the tile on 'same way'
+- layout: grid_2x2
+  title: Sorting facts against a gold set
+  tagline: Correct, wrong, made up, and not found
+  cells:
+  - head: Correct
+    body: The statement matches a verified fact.
+  - head: Wrong
+    body: The statement contradicts a verified fact.
+  - head: Made up
+    body: Neither the verified facts nor the files support the statement.
+  - head: Not found
+    body: A verified fact the answer never mentions.
+  narration: >-
+    Each fact then goes against the gold set, which for this illustration holds four facts the insurer's claims staff have
+    verified. A statement is correct when it matches a verified fact, and the first two match. A statement is wrong when
+    it contradicts a verified fact. The insurer's handlers approve payments up to their own limit, so a claims manager approving
+    every payment is wrong. A statement is made up when neither the verified facts nor the client's files support it, and
+    no file mentions a fraud panel. The fourth label runs the other way. A verified fact is not found when the answer never
+    mentions it, and the summary never says the handler requests missing documents. Wrong and made up are the two ways this
+    answer hallucinated, and not found is the way it fell short, which matters as much when the chief operating officer
+    needs the whole picture.
+  sources:
+  - *id002
+  - *id001
+  cues:
+  - text: Each fact then goes against the gold set, which for this illustration
+    beat: Heads 'The summary's facts' and 'Gold set' on 'gold set'
+  - text: holds four facts the insurer's claims staff have verified.
+    beat: Pill 'Four verified facts. Illustrative.' on 'four facts'
+  - text: A statement is correct when it matches a verified fact,
+    beat: 'Row 1: answer fact 1 and gold fact 1 on ''matches'''
+  - text: and the first two match.
+    beat: Correct pill on row 1 on 'first'; row 2 with its Correct pill on 'two match'
+  - text: A statement is wrong when it contradicts a verified fact.
+    beat: 'Row 3: answer fact 3 on ''wrong'''
+  - text: The insurer's handlers approve payments up to their own limit,
+    beat: Gold fact 3 on 'handlers'
+  - text: so a claims manager approving every payment is wrong.
+    beat: Red Wrong pill on row 3 on 'wrong'
+  - text: A statement is made up when neither the verified facts
+    beat: 'Rows 1 to 3 fade; row 4: answer fact 4 on ''made up'''
+  - text: nor the client's files support it, and no file mentions a fraud panel.
+    beat: >-
+      Empty gold slot 'No matching fact.' on 'support'; yellow Made up pill on 'fraud panel'
+  - text: The fourth label runs the other way.
+    beat: An arrow points from the gold set toward the answer on 'other way'
+  - text: A verified fact is not found when the answer never mentions it,
+    beat: 'Row 5: gold fact 4 and an empty answer slot on ''not found'''
+  - text: and the summary never says the handler requests missing documents.
+    beat: Not found pill on row 5 on 'missing documents'
+  - text: Wrong and made up are the two ways this answer hallucinated,
+    beat: 'Rows fade; tally: ''Hallucinated'' with chips Wrong and Made up on ''hallucinated'''
+  - text: and not found is the way it fell short,
+    beat: 'Tally: ''Incomplete'' with chip Not found on ''fell short'''
+  - text: which matters as much when the chief operating officer
+    beat: A small figure, 'Chief operating officer', on 'chief operating officer'
+  - text: needs the whole picture.
+    beat: >-
+      Sentence 'Two correct, one wrong, one made up, one not found.' on 'whole picture'
+- layout: numbered_list
+  title: What makes a gold set useful
+  tagline: How we build it, and where it falls short
+  items:
+  - head: From the client's files
+    body: Facts come from the client's files, checked by someone who can judge them.
+  - head: Small, with no fixed count
+    body: Each fact is checked alone, and no universal number says how many are enough.
+  - head: Limits
+    body: >-
+      Reviewers disagree, facts go stale, and a set holds only what its builders asked.
+  - head: Some facts held aside
+    body: >-
+      Facts kept aside and never tuned against show whether a prompt only learned the set.
+  narration: >-
+    That sorting is only as good as the gold set behind it, so how we build the set matters. The facts come from the client's
+    own files, checked by someone who can judge them, ideally a person who works in the claims process. Each fact is small
+    enough to check alone. No universal number says how many facts are enough: a small set exposes obvious failures, and
+    telling whether a change to the prompt helped needs more. Gold sets also have limits. Two reviewers can disagree about
+    a fact. Facts go stale: if the insurer changes its payment authority limits, the third fact in our set changes with
+    it. A set reflects only what its builders thought to ask. And a prompt tuned until it scores well on one set may have
+    learned that set, so we keep some facts aside and never tune against them.
+  sources:
+  - *id001
+  cues:
+  - text: That sorting is only as good as the gold set behind it,
+    beat: Four number chips appear down the side on 'gold set'
+  - text: so how we build the set matters.
+    beat: A small stack of four fact cards, 'Gold set', on 'build'
+  - text: The facts come from the client's own files,
+    beat: Item 1 head 'From the client's files' on 'files'; file icons feed the stack
+  - text: checked by someone who can judge them,
+    beat: Item 1 body on 'checked'
+  - text: ideally a person who works in the claims process.
+    beat: Figure 'Someone who knows the work' beside the stack on 'person'
+  - text: Each fact is small enough to check alone.
+    beat: >-
+      Item 2 head 'Small, with no fixed count' on 'small enough'; one fact card with a tick
+  - text: 'No universal number says how many facts are enough:'
+    beat: Item 2 body on 'no universal'
+  - text: a small set exposes obvious failures,
+    beat: Short bar 'Small set finds obvious failures.' on 'obvious'
+  - text: and telling whether a change to the prompt helped needs more.
+    beat: Longer bar 'A larger set shows whether a change helped.' on 'change'
+  - text: Gold sets also have limits.
+    beat: Item 3 head 'Limits' with a caution badge on 'limits'
+  - text: Two reviewers can disagree about a fact.
+    beat: Limit chip 'Reviewers disagree.' on 'disagree'
+  - text: 'Facts go stale: if the insurer changes its payment authority limits,'
+    beat: >-
+      Chip 'Facts go stale.' on 'stale'; gold fact 3 card with caution on 'payment authority'
+  - text: the third fact in our set changes with it.
+    beat: Gold fact 3 is struck through on 'changes'
+  - text: A set reflects only what its builders thought to ask.
+    beat: Chip 'Only what was asked.' on 'builders'
+  - text: And a prompt tuned until it scores well on one set
+    beat: Item 4 head 'Some facts held aside' on 'tuned'
+  - text: may have learned that set,
+    beat: Chip 'Tuning can overfit.' on 'learned'
+  - text: so we keep some facts aside and never tune against them.
+    beat: 'The stack splits: ''Tuning set'' and a locked ''Held aside'' on ''aside'''
+- layout: two_card
+  title: Testing and evaluating
+  tagline: Two different questions, both needed on one project
+  left:
+    head: Software testing
+    body: >-
+      Checks that code does what its specification says, with the expected result fixed in advance.
+  right:
+    head: Evaluating output
+    body: >-
+      Asks whether answers are good enough when output varies and no single wording is correct.
+  note: >-
+    Microsoft Learn, Test and evaluate AI workloads on Azure, Well-Architected Framework, updated 30 October 2025.
+  narration: >-
+    Checking answers this way sits beside software testing, and the two answer different questions. Software testing checks
+    that code does what its specification says, and we fix the expected result in advance. Evaluating a model's output asks
+    whether answers are good enough when the output varies from run to run and no single wording is the only correct one.
+    Microsoft's Well-Architected guidance on testing and evaluating AI workloads, updated in October twenty twenty-five,
+    treats them as separate processes that use distinct datasets, and says they are coupled in practice. On the insurer's
+    project that means two sets of checks on the same feature. Unit tests confirm that the code fetches the correct claim
+    files and returns the summary in the agreed format. The gold set scores what the summary says. A summary that passes
+    both is one we can put in front of the chief operating officer.
+  sources:
+  - claim: >-
+      Evaluation and testing should be considered separate processes that use distinct datasets; both practices are coupled
+      in actual implementation
+    refs:
+    - research-brief-chatgpt
+    url: https://learn.microsoft.com/en-us/azure/well-architected/ai/test
+    date: '2025-10-30'
+  - *id001
+  cues:
+  - text: Checking answers this way sits beside software testing,
+    beat: Card 1 head 'Software testing' on 'software testing'
+  - text: and the two answer different questions.
+    beat: Card 2 head 'Evaluating output' on 'different questions'
+  - text: Software testing checks that code does what its specification says,
+    beat: Card 1 body on 'specification'
+  - text: and we fix the expected result in advance.
+    beat: Expected and actual boxes with an equals check on 'fix'
+  - text: Evaluating a model's output asks whether answers are good enough
+    beat: Card 2 body on 'good enough'
+  - text: when the output varies from run to run
+    beat: Three answer bars of different lengths on 'varies'
+  - text: and no single wording is the only correct one.
+    beat: Label 'Several acceptable answers.' on 'single wording'
+  - text: Microsoft's Well-Architected guidance
+    beat: Source chip 'Microsoft Well-Architected, October 2025' on 'Well-Architected'
+  - text: on testing and evaluating AI workloads,
+    beat: The chip completes 'Test and evaluate AI workloads' on 'evaluating'
+  - text: updated in October twenty twenty-five,
+    beat: Date line 'Updated 30 October 2025' under the chip on 'October'
+  - text: treats them as separate processes
+    beat: Link between the cards labelled 'Separate processes' on 'separate'
+  - text: that use distinct datasets, and says they are coupled in practice.
+    beat: '''Distinct datasets'' on ''distinct''; ''Coupled in practice'' on ''coupled'''
+  - text: On the insurer's project that means two sets of checks
+    beat: >-
+      Cards fade; pill 'Illustrative project' and a box 'Claims summary feature' on 'insurer's project'
+  - text: on the same feature.
+    beat: Two check lanes branch from the feature on 'same feature'
+  - text: Unit tests confirm that the code fetches the correct claim files
+    beat: Lane 1 'Unit tests' and 'Fetches the correct files.' on 'unit tests'
+  - text: and returns the summary in the agreed format.
+    beat: '''Returns the agreed format.'' with a tick on ''agreed format'''
+  - text: The gold set scores what the summary says.
+    beat: Lane 2 'Gold set' and 'Scores what it says.' with a tick on 'scores'
+  - text: A summary that passes both is one we can put
+    beat: Both lanes join into an arrow on 'passes both'
+  - text: in front of the chief operating officer.
+    beat: The arrow reaches 'Chief operating officer' on 'chief operating officer'

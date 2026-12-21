@@ -1,0 +1,39 @@
+# Outro for Week 1, Video 4. DRAFT 1, awaiting script approval (not built).
+profile: fde
+module: Prompting, Discovery and Evaluations
+segment: 4
+video_title: From Symptoms to a Testable Hypothesis
+
+points:
+  - head: Sort what we hear
+    body: "Observed, told and assumed each earn a different amount of trust."
+  - head: Slow is a symptom
+    body: "We branch the possible causes and treat each one as a hypothesis."
+  - head: Say what would refute it
+    body: "A hypothesis names what confirms it, what refutes it and our confidence."
+  - head: Ask for a baseline
+    body: "Before any change, the client's own records show where we start."
+
+known: "Second review guess"
+unknown: "Any slow process"
+
+pronounce: {}
+
+cues:
+  - text: "Every note is something we observed, were told or assumed,"
+    show: p1
+  - text: "and each earns its own level of trust."
+  - text: "Slow is a symptom, so we branch the possible causes"
+    show: p2
+  - text: "and keep each one a hypothesis."
+  - text: "Each says what would confirm it and what would refute it,"
+    show: p3
+  - text: "and stays a guess until evidence arrives."
+  - text: "Then we ask for a baseline from the client's records."
+    show: p4
+  - text: "We tested this on the insurer's second review,"
+    show: known
+  - text: "and it carries over to any slow process."
+    show: unknown
+  - text: "A cause gets reported once the evidence backs it."
+    show: output

@@ -103,6 +103,7 @@
     if (curSceneId !== sc.s.id) {   // static per-scene title block + background
       curSceneId = sc.s.id;
       $('titleEl').textContent = sc.s.title || '';
+      fitTitle();
       $('taglineEl').textContent = sc.s.tagline || '';
       const bg = bgUrl(sc.s.bg || 'bg.png');
       if ($('bg').getAttribute('src') !== bg) $('bg').setAttribute('src', bg);
@@ -415,6 +416,21 @@
     } catch (e) { }
     return fontCss;
   }
+  // A title wider than the 1480 px title block is drawn smaller to fit (never below 44 px), the same in the preview
+  // and in the export; a title that fits keeps the template's 60 px.
+  // Measured on the title element itself, in the embedded font; measured again once the fonts are ready.
+  const titleSizes = {};
+  function fitTitle() {
+    const el = $('titleEl'), t = el.textContent;
+    el.style.fontSize = '60px';
+    const sw = el.scrollWidth, cw = el.clientWidth;
+    const px = sw > cw + 1 ? Math.max(44, Math.floor(60 * cw / sw)) : 60;
+    el.style.fontSize = px + 'px';
+    if (t) titleSizes[t] = px;
+    return px;
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { for (const k in titleSizes) delete titleSizes[k]; fitTitle(); });
+  function titlePx(t) { return (t && titleSizes[t]) || 60; }
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   function frameSvg(sc, css) {
     const ser = new XMLSerializer();
@@ -423,7 +439,7 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080" viewBox="0 0 1920 1080">` +
       `<style>${css}text{font-family:Montserrat,Arial,sans-serif}#scene *{transform-box:fill-box;transform-origin:center}</style>` +
       `<rect width="1920" height="1080" fill="#fff"/><image href="${bg}" width="1920" height="1080"/>` +
-      `<text x="84" y="85" dominant-baseline="central" font-size="60" font-weight="700" fill="#0E39A9">${esc(sc.s.title || '')}</text>` +
+      `<text x="84" y="85" dominant-baseline="central" font-size="${titlePx(sc.s.title)}" font-weight="700" fill="#0E39A9">${esc(sc.s.title || '')}</text>` +
       `<text x="86" y="143" dominant-baseline="central" font-size="28" font-weight="500" fill="#7A8499">${esc(sc.s.tagline || '')}</text>` +
       `<g id="scene">${body}</g></svg>`;
   }

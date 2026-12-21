@@ -1,0 +1,14 @@
+INTRO: Tokens, Windows and Long Documents
+Format: speaker full screen, talking to camera. About 30 seconds (85 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+Status: DRAFT 1, awaiting script approval (references/intro-outro.md, step 2). Not recorded.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: The insurer's chief operating officer says claims are too slow, and the first idea in the room is usually to hand a model every claim file and ask why. That sounds simple until the files are longer than the model can take, or the one clause that matters sits in the middle and gets missed.
+3. The easy way through: What we need is a little arithmetic and a couple of habits. We'll do the sums on a single request for the insurer, with every number on screen.
+
+SCRIPT (as spoken)
+Hi everyone. The insurer's chief operating officer says claims are too slow, and the first idea in the room is usually to hand a model every claim file and ask why. That sounds simple until the files are longer than the model can take, or the one clause that matters sits in the middle and gets missed. What we need is a little arithmetic and a couple of habits. We'll do the sums on a single request for the insurer, with every number on screen.
+
+Check it: python module-animator/scripts/intro_outro.py check-intro <this file>

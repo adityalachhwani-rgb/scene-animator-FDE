@@ -1,0 +1,14 @@
+INTRO: Writing a Prompt That Says What Success Is
+Format: speaker full screen, talking to camera. About 30 seconds (86 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+Status: DRAFT 1, awaiting script approval (references/intro-outro.md, step 2). Not recorded.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: Most of us have written a prompt like this one: look at these claim files and tell me why claims are slow. The model will answer fluently, and quietly decide for itself what slow means, who the answer is for and what to do when the files say nothing.
+3. The easy way through: Those decisions belong to us. Three short headings, the goal, the context and what success looks like, are enough to take them back. We'll rewrite that one prompt for the insurer and compare the two.
+
+SCRIPT (as spoken)
+Hi everyone. Most of us have written a prompt like this one: look at these claim files and tell me why claims are slow. The model will answer fluently, and quietly decide for itself what slow means, who the answer is for and what to do when the files say nothing. Those decisions belong to us. Three short headings, the goal, the context and what success looks like, are enough to take them back. We'll rewrite that one prompt for the insurer and compare the two.
+
+Check it: python module-animator/scripts/intro_outro.py check-intro <this file>

@@ -84,8 +84,10 @@ background: bg-fde.png
 # Seed material is listed per run in the research prompt, not here: the sheet carries the scope.
 seed_material: []
 
-# Intro and outro are off until the production requirements are confirmed for the week (references/intro-outro.md).
-intro_outro: false
+# Intro and outro on from Week 1, Draft 1 (21 December 2026, user instruction): every video gets a presenter intro and a
+# "Key principles" outro (references/intro-outro.md). The outro is the only recap, so main videos end on their last
+# teaching scene with no summary (check_animate.py frame rule). The shipped pre-work videos are not rebuilt by this.
+intro_outro: true
 
 extra_reads: [FDE/program-documents/production-guidelines.md, FDE/program-documents/stakeholder-feedback.md]
 plans: {individual: true, dir: plan/individual-plans}

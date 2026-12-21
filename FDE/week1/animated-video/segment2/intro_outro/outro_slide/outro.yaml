@@ -1,0 +1,39 @@
+# Outro for Week 1, Video 2. DRAFT 1, awaiting script approval (not built).
+profile: fde
+module: Prompting, Discovery and Evaluations
+segment: 2
+video_title: Reasoning, Repeatability and Cost
+
+points:
+  - head: Thinking costs tokens
+    body: "Reasoning tokens are billed as output and take room in the window."
+  - head: Judge by agreement
+    body: "Answers vary between runs, so we count how often repeated runs agree."
+  - head: Price every call
+    body: "Input tokens times their rate, plus output tokens times theirs."
+  - head: Start with one prompt
+    body: "We add complexity only when a clear signal calls for it."
+
+known: "Pricing one claim call"
+unknown: "Any model request"
+
+pronounce: {}
+
+cues:
+  - text: "When a model thinks, it spends tokens we never see,"
+    show: p1
+  - text: "billed as output and taking window space."
+  - text: "Answers vary between runs, even at temperature zero,"
+    show: p2
+  - text: "so we judge a prompt by how often runs agree."
+  - text: "Each call costs its tokens at their own rates,"
+    show: p3
+  - text: "and thinking and extra runs multiply the bill."
+  - text: "One good prompt comes first, and complexity waits for a reason."
+    show: p4
+  - text: "We priced one claims call for the insurer,"
+    show: known
+  - text: "and the sums work for any model request."
+    show: unknown
+  - text: "We measure before we promise consistency or a budget."
+    show: output

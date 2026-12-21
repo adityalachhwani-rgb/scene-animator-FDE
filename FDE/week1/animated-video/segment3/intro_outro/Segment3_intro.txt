@@ -1,0 +1,14 @@
+INTRO: Finding the Real Problem Behind a Vague Request
+Format: speaker full screen, talking to camera. About 30 seconds (83 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+Status: DRAFT 1, awaiting script approval (references/intro-outro.md, step 2). Not recorded.
+
+STRUCTURE
+1. Hello: Hi.
+2. Why it matters: Picture the first morning on the insurer's project. The request is one sentence: claims are too slow, and the board wants an AI solution this quarter. There are no numbers, no process map and no named owner. If we start building from that, we'll solve a problem nobody has confirmed.
+3. The easy way through: A short list of good questions fixes most of it, along with the habit of writing down what we don't know yet. We'll write those questions for the insurer's chief operating officer.
+
+SCRIPT (as spoken)
+Hi. Picture the first morning on the insurer's project. The request is one sentence: claims are too slow, and the board wants an AI solution this quarter. There are no numbers, no process map and no named owner. If we start building from that, we'll solve a problem nobody has confirmed. A short list of good questions fixes most of it, along with the habit of writing down what we don't know yet. We'll write those questions for the insurer's chief operating officer.
+
+Check it: python module-animator/scripts/intro_outro.py check-intro <this file>

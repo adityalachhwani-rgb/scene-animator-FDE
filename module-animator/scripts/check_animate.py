@@ -10,6 +10,8 @@ profile (profiles/<name>/profile.yaml, `limits`); the numbers below are the defa
 
 1. Frame (references/segment-planning.md, "The segment frame"): scene 1 `cover`, scene 2 `agenda`, the last scene
    `summary`, or in the final segment `summary`, the module close, then `landing`; at most six content scenes.
+   With the profile's `intro_outro` on, the separate outro is the only recap: no `summary`, module close or `landing`;
+   the segment ends on its last teaching scene.
 2. Narration, per scene (references/writing.md, plus the profile's rule packs):
    ERROR  em/en dash, contrastive construction, evaluative filler, hands-on in narration, a production artefact,
           a generic source reference, arc vocabulary, a numbered segment, eye-direction, a rule-pack hit (also in
@@ -55,6 +57,18 @@ def frame_checks(spec, errors):
         errors.append(f"frame: scene 1 is `{lays[0]}`; every segment opens on a `cover`")
     if len(lays) < 2 or lays[1] != "agenda":
         errors.append("frame: scene 2 must be the `agenda`")
+    if spec["_profile"].get("intro_outro"):
+        # The separate "Key principles" outro (references/intro-outro.md) is the only recap: the segment ends on its last
+        # teaching scene, with no summary, module close or landing that would repeat it.
+        for k, lay in enumerate(lays, 1):
+            if lay in ("summary", "landing"):
+                errors.append(f"frame: scene {k} is a `{lay}`; with intro_outro on, the outro is the only recap")
+            if lay == "agenda" and k != 2:
+                errors.append(f"frame: scene {k} is an `agenda`; the agenda is scene 2 only")
+        content = len(lays) - 1                          # the cover counts; the agenda does not
+        if content > cap:
+            errors.append(f"frame: {content} content scenes (cover included); the cap is {cap}")
+        return
     final = lays[-1] == "landing"
     want = len(lays) - 3 if final else len(lays) - 1
     if want < 0 or lays[want] != "summary":

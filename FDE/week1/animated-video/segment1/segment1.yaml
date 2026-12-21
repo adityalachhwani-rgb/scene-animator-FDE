@@ -1,0 +1,480 @@
+profile: fde
+module: "Prompting, Discovery and Evaluations"
+segment: 1
+title: Tokens, Windows and Long Documents
+topic: "How LLMs behave in real work: long context: cost and lost details; documents in the prompt: when it works, when it breaks"
+learning_outcomes:
+  - "Outcome 1: explain how models behave in real work, including tokens, context windows, long context and documents in the prompt (supported by all three briefs; scope additions P3 pending, W1-23)"
+description: What a model receives, how much fits in one request, how plan and usage differ, how well a model holds a long input, and when client documents belong in a prompt.
+voice_notes:
+  - Conversational pace, an experienced instructor thinking aloud with a colleague. Plain sentences, no rush; let the arithmetic in the budget scene breathe.
+  - Numbers in words. Dates in spoken form, "July twenty twenty-five". "Chroma" is read KROH-muh. "Microsoft Foundry" in full. "Transactions of the Association for Computational Linguistics" in full.
+pronounce:
+  Chroma: "Kroma"
+
+slides:
+  - layout: cover
+    title: Tokens, Windows and Long Documents
+    subtitle: Three answers before the claim files go in
+    tagline: Three answers before the claim files go in
+    narration: >
+      Before the insurer's claim files go anywhere near a model, we need three answers. What does the model actually
+      receive? How much can one request hold? And does it give every part of a long file the same attention?
+    cues:
+      - text: "Before the insurer's claim files go anywhere near a model,"
+        beat: "A stack of claim files appears left on 'claim files'; the model appears right on 'model'"
+      - text: "we need three answers."
+        beat: "Three empty answer slots fade in along the bottom on 'three answers'"
+      - text: "What does the model actually receive?"
+        beat: "A page travels along the dotted path to the model; slot 1 fills 'What goes in?' on 'receive'"
+      - text: "How much can one request hold?"
+        beat: "Slot 2 fills 'How much fits?' on 'how much'"
+      - text: "And does it give every part of a long file the same attention?"
+        beat: "Slot 3 fills 'How well is it held?' on 'attention'"
+
+  - layout: agenda
+    title: What we will cover
+    tagline: Three questions, answered in order
+    bullets:
+      - Define token, context window and maximum output.
+      - Test how well a long prompt is held.
+      - Decide when documents belong in a prompt.
+    narration: >
+      So we answer those three questions in order. First, the words every limit is counted in: token, context window and maximum output.
+      Then how well a model holds a long prompt. And last, when the insurer's documents belong in a prompt.
+    cues:
+      - text: "So we answer those three questions in order."
+        beat: "Intro line and three number chips appear down the left on 'in order'; a connector joins them"
+      - text: "First, the words every limit is counted in:"
+        beat: "Item 1 appears beside chip 1 on 'words'"
+      - text: "token, context window and maximum output."
+        beat: "Three term pills appear under item 1, each on its own word"
+      - text: "Then how well a model holds a long prompt."
+        beat: "Item 2 appears beside chip 2 on 'how well'"
+      - text: "And last, when the insurer's documents belong in a prompt."
+        beat: "Item 3 appears beside chip 3 on 'documents'"
+
+  - layout: bullets
+    title: What this module builds
+    tagline: Four abilities, each built on the one before
+    intro: "By the end of this module we will be able to:"
+    bullets:
+      - Explain how models behave in real work.
+      - Find the real problem behind a client request.
+      - Write a prompt that says what success is.
+      - Check what a model returns before anyone relies on it.
+    narration: >
+      Across the week we build four abilities, each on the one before. We explain how a model behaves, find the real
+      problem behind a request, write a prompt that says what success is, and check what comes back before anyone
+      relies on it. Everything else rests on the first.
+    cues:
+      - text: "Across the week we build four abilities, each on the one before."
+        beat: "Intro line; four empty steps of a staircase rise in on 'four abilities' and lift in turn on 'each on'"
+      - text: "We explain how a model behaves,"
+        beat: "Step 1 fills: 'Explain how models behave' on 'behaves'"
+      - text: "find the real problem behind a request,"
+        beat: "Step 2 fills: 'Find the real problem' on 'real problem'"
+      - text: "write a prompt that says what success is,"
+        beat: "Step 3 fills: 'Write a prompt that says what success is' on 'prompt'"
+      - text: "and check what comes back before anyone relies on it."
+        beat: "Step 4 fills on 'check'; a route line draws over the steps to a green 'An answer we can defend' on 'relies'"
+      - text: "Everything else rests on the first."
+        beat: "Step 1 is outlined and a 'We start here' pill appears under it on 'first'"
+
+  - layout: three_column
+    title: Three words for what a model takes in
+    tagline: Limits and charges are all counted in tokens
+    columns:
+      - head: Token
+        body: A piece of text. A whole word, a fragment of one, or a mark.
+      - head: Context window
+        body: All the tokens one request can hold. Question and answer share it.
+      - head: Maximum output
+        body: A cap on the answer's length. It is an upper limit, never a promise.
+    sources:
+      - claim: Context window is the total number of tokens a model can process in a request; max output tokens is an upper limit, not a guaranteed output size
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+        date: 2026-12-16
+        monitor: true
+      - claim: The usage object in every response reports the exact token count for the request
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning
+        date: 2026-12-16
+    narration: >
+      A model never sees words the way we do. It receives tokens, which are pieces of text: sometimes a whole word,
+      sometimes a fragment of one, sometimes a single mark of punctuation. We rarely see the split, yet limits and
+      charges are all counted in tokens, and every response from the model reports how many it used. The context
+      window is the total number of tokens the model can process in one request, and the question and the answer
+      both draw on it. The maximum output is a separate cap on how long the answer may be, and Microsoft's
+      documentation adds that it is an upper limit and carries no promise of a response that long. Two pages with
+      the same word count can differ in token count, so we count tokens, and never pages, when a client asks whether
+      something fits.
+    cues:
+      - text: "A model never sees words the way we do."
+        beat: "Column 1: the sentence 'Claims are too slow.' appears as plain text"
+      - text: "It receives tokens, which are pieces of text: sometimes a whole word,"
+        beat: "Head pill 'Token' on 'tokens'; the sentence cross-fades into six token chips on 'pieces'"
+      - text: "sometimes a fragment of one, sometimes a single mark of punctuation."
+        beat: "Chip 's' lights on 'fragment'; chip '.' lights on 'punctuation'"
+      - text: "We rarely see the split,"
+        beat: "Grey caption 'Illustrative split' appears under the chips"
+      - text: "yet limits and charges are all counted in tokens,"
+        beat: "Counter tile '6 tokens' appears on 'counted'"
+      - text: "and every response from the model reports how many it used."
+        beat: "A code-style usage card 'usage  total_tokens: 6' appears on 'reports'"
+      - text: "The context window is the total number of tokens the model can process"
+        beat: "Column 2: head pill 'Context window' and an empty window frame on 'context window'"
+      - text: "in one request, and the question and the answer both draw on it."
+        beat: "Inside the frame a 'Question' block fills on 'question', then an 'Answer' block on 'answer'"
+      - text: "The maximum output is a separate cap on how long the answer may be,"
+        beat: "Column 3: head pill 'Maximum output'; an answer column with a dashed cap line on 'cap'"
+      - text: "and Microsoft's documentation adds that it is an upper limit"
+        beat: "Label 'Upper limit' appears at the dashed line on 'upper limit'"
+      - text: "and carries no promise of a response that long."
+        beat: "The answer column rises only part way; label 'Actual answer' on 'no promise'"
+      - text: "Two pages with the same word count can differ in token count,"
+        beat: "All three columns fade out; two pages side by side with an equal word count label, token bars of different lengths"
+      - text: "so we count tokens, and never pages,"
+        beat: "The token bars get the label 'Tokens'; the word-count label greys out on 'never pages'"
+      - text: "when a client asks whether something fits."
+        beat: "Tile 'Count tokens, never pages.' appears under the pages on 'fits'"
+
+  - layout: artifact
+    title: A token budget for one request
+    tagline: Plan the budget, then read the usage
+    callouts:
+      - "Published windows run from 128,000 to just over 1,000,000 tokens."
+      - "Output caps run from 4,096 to 128,000 tokens."
+      - "Illustrative window of 128,000 tokens: input 62,000, reserved for the answer 10,000, remaining 56,000."
+      - "Illustrative usage: 62,000 in and 3,000 out, 65,000 used of a 128,000 capacity."
+    note: "Ranges from Microsoft Learn, Foundry Models sold by Azure, updated 16 December 2026. The 128,000 window and every budget number are illustrative."
+    sources:
+      - claim: Context windows of models sold by Azure range from 128,000 to 1,050,000 tokens; max output from 4,096 to 128,000 tokens, by model and deployment type
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+        date: 2026-12-16
+        contradiction: The Phase 3 plan (read 18 December 2026, page dated 24 November 2026) gave output caps from about sixteen thousand; the page re-read on 21 December 2026 still lists two older text models at 4,096.
+        side_taken: narration and screen say "about four thousand"; flagged for academic review
+        monitor: true
+      - claim: Separate input and output values are individual limits, not additive allowances that can always be used together
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+        date: 2026-12-16
+      - claim: The usage object in every response reports the token counts for the request
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning
+        date: 2026-12-16
+      - claim: "Token budget, illustrative: 2,000 + 60,000 = 62,000 input; reserve 10,000 for the answer; 62,000 + 10,000 = 72,000; 128,000 - 72,000 = 56,000 remaining. Usage, illustrative: 62,000 + 3,000 = 65,000 used of 128,000. The window is the smallest published size in S1"
+        refs: [research-brief-chatgpt]
+    narration: >
+      Microsoft publishes these limits for each model it sells directly, and as of December twenty twenty-six they
+      differ widely. Context windows run from about one hundred twenty-eight thousand tokens to just over one million,
+      and the cap on output runs from about four thousand to one hundred twenty-eight thousand. The same page warns
+      that input and output allowances cannot always be used together, so we budget each request ourselves. Take an
+      illustrative window of one hundred twenty-eight thousand. Our instructions take two thousand tokens,
+      and the insurer's claim files take sixty thousand, so the input is sixty-two thousand. Next we reserve room for
+      the answer. Setting the maximum output to ten thousand keeps that much of the window free for the reply. Input
+      plus reserve comes to seventy-two thousand, which leaves fifty-six thousand as remaining room. That is the
+      plan. Capacity is what the window can hold, and usage is what one call actually spends. Say the reply comes back
+      at three thousand tokens. The usage report shows sixty-two thousand in and three thousand out, so it used
+      sixty-five thousand of one hundred twenty-eight thousand. Per-token pricing charges for the tokens a call uses, so usage
+      is the number we track on every run.
+    cues:
+      - text: "Microsoft publishes these limits for each model it sells directly,"
+        beat: "Source card 'Published limits, Microsoft Learn' appears top-left on 'publishes'"
+      - text: "and as of December twenty twenty-six they differ widely."
+        beat: "A token axis from zero to 1,100,000 draws across on 'differ widely'"
+      - text: "Context windows run from about one hundred twenty-eight thousand"
+        beat: "Row 'Context window' appears on 'context windows'; its bar starts at 128,000 on 'one hundred'"
+      - text: "tokens to just over one million, and the cap on output runs"
+        beat: "The context bar grows to 1,050,000 on 'one million'"
+      - text: "from about four thousand to one hundred twenty-eight thousand."
+        beat: "Row 'Max output' bar from 4,096 to 128,000 on 'four thousand', same scale"
+      - text: "The same page warns that input and output allowances"
+        beat: "Caution badge on 'warns'"
+      - text: "cannot always be used together, so we budget each request ourselves."
+        beat: "Caution text 'Input and output limits are not additive.' on 'together'; phase 1 fades on 'so we budget'"
+      - text: "Take an illustrative window of one hundred twenty-eight thousand."
+        beat: "Grey pill 'Illustrative' on 'illustrative'; an empty window bar 'Window 128,000 tokens' and the row label 'Plan' on 'window'"
+      - text: "Our instructions take two thousand tokens,"
+        beat: "Navy sliver 'Instructions 2,000' at the left of the window on 'instructions'"
+      - text: "and the insurer's claim files take sixty thousand,"
+        beat: "Blue block 'Claim files 60,000' grows across the window on 'claim files'"
+      - text: "so the input is sixty-two thousand."
+        beat: "A bracket over both blocks with 'Input 62,000' on 'input'"
+      - text: "Next we reserve room for the answer."
+        beat: "A dashed outline marks the next ten thousand tokens on 'reserve'"
+      - text: "Setting the maximum output to ten thousand"
+        beat: "The outline fills light blue, 'Reserved for the answer 10,000', on 'ten thousand'"
+      - text: "keeps that much of the window free for the reply."
+        beat: "The reserved block takes a navy outline on 'free'"
+      - text: "Input plus reserve comes to seventy-two thousand,"
+        beat: "A bracket under input and reserve with 'Input + reserve 72,000' on 'seventy-two'"
+      - text: "which leaves fifty-six thousand as remaining room."
+        beat: "Green area 'Remaining 56,000' fills the rest of the window on 'fifty-six'"
+      - text: "That is the plan."
+        beat: "Nothing new enters; the plan row holds"
+      - text: "Capacity is what the window can hold,"
+        beat: "Below, a second empty bar on the same scale, row label 'Usage', caption 'Capacity 128,000' on 'capacity'"
+      - text: "and usage is what one call actually spends."
+        beat: "The word 'Usage' turns navy on 'usage'"
+      - text: "Say the reply comes back at three thousand tokens."
+        beat: "Usage bar: input 62,000 fills, then a narrow 'Out 3,000' block on 'three thousand'"
+      - text: "The usage report shows sixty-two thousand in and three thousand out,"
+        beat: "A code card 'usage: input 62,000, output 3,000' appears right on 'usage report'"
+      - text: "so it used sixty-five thousand of one hundred twenty-eight thousand."
+        beat: "Label 'Used 65,000 of 128,000' at the end of the usage bar on 'sixty-five'"
+      - text: "Per-token pricing charges for the tokens a call uses,"
+        beat: "Label 'Billed on tokens used' under the usage bar on 'pricing'"
+      - text: "so usage is the number we track on every run."
+        beat: "Green tick on the usage card on 'track'"
+
+  - layout: artifact
+    title: Where a fact sits matters
+    tagline: Fitting inside the window is different from being used well
+    callouts:
+      - "Illustrative: a rule on the middle pages of the insurer's claim files is left out of the answer."
+      - "Accuracy against where the relevant passage sits: highest at the start and the end, lower in the middle."
+      - "Findings reported in 2024 for the models tested then."
+    note: "Schematic of the reported pattern, not data. Liu et al., Transactions of the ACL, vol. 12, 2024. The rule and the answer are illustrative."
+    sources:
+      - claim: Accuracy was highest when the relevant passage was at the start or end of a long input and fell when it was in the middle (models tested at the time)
+        refs: [research-brief-claude]
+        url: https://arxiv.org/abs/2307.03172
+        date: 2024
+      - claim: "Illustrative example: a second-approval rule placed on the middle pages of the insurer's claim files, and an answer that omits it"
+        refs: [research-brief-claude]
+    narration: >
+      Fitting inside the window and being used well inside it are different things, and the insurer's files show why.
+      Say the bundle holds an illustrative rule on its middle pages: claims above a set amount need a second
+      approval. We ask which approvals a large claim needs. If the model leans on the first and last pages, the answer
+      can sound complete and still leave that rule out. Researchers saw this pattern in twenty twenty-four, in a study
+      published in the Transactions of the Association for Computational Linguistics. They tested models with the
+      answer placed at different points in a long input. Accuracy was highest with the answer at the start or the
+      end, and it fell when the answer sat in the middle. That is exactly where the insurer's rule sits. So a model
+      that can read a whole file has the capacity, and we still have no evidence about its attention. We find out by
+      testing with the key facts placed in the middle.
+    cues:
+      - text: "Fitting inside the window and being used well inside it"
+        beat: "Chip 'Fits in the window' with a tick on 'fitting'; chip 'Used well?' on 'used well'"
+      - text: "are different things, and the insurer's files show why."
+        beat: "A long file strip 'Insurer's claim files, 60,000 tokens' draws across on 'insurer's files'"
+      - text: "Say the bundle holds an illustrative rule on its middle pages:"
+        beat: "Grey pill 'Illustrative' on 'illustrative'; the middle pages of the strip turn navy on 'middle pages'"
+      - text: "claims above a set amount need a second approval."
+        beat: "Rule card 'Claims above a set amount need a second approval.' rises from the middle on 'second approval'"
+      - text: "We ask which approvals a large claim needs."
+        beat: "Question card 'Which approvals does a large claim need?' on 'which approvals'"
+      - text: "If the model leans on the first and last pages,"
+        beat: "The first pages glow on 'first'; the last pages glow on 'last pages'"
+      - text: "the answer can sound complete and still leave that rule out."
+        beat: "Answer card 'One approval, by the claims handler.' on 'sound complete'; caution 'Rule left out' on 'leave'"
+      - text: "Researchers saw this pattern in twenty twenty-four,"
+        beat: "Phase 1 fades; source chip 'Transactions of the ACL, 2024' and chart axes appear on 'researchers'"
+      - text: "in a study published in the Transactions of the Association"
+        beat: "Axis labels 'Start', 'Middle', 'End' and the axis title fade in on 'study'"
+      - text: "for Computational Linguistics."
+        beat: "Nothing new; axes hold"
+      - text: "They tested models with the answer placed"
+        beat: "A passage marker appears at the start of the position axis on 'tested'"
+      - text: "at different points in a long input."
+        beat: "The marker slides from start to end on 'different points'"
+      - text: "Accuracy was highest with the answer at the start or the end,"
+        beat: "High point at the start on 'start'; high point at the end on 'end'"
+      - text: "and it fell when the answer sat in the middle."
+        beat: "The U-shaped curve draws on 'fell'; caution badge and 'Lower' at the dip on 'middle'"
+      - text: "That is exactly where the insurer's rule sits."
+        beat: "A navy page 'Insurer's rule' appears under the dip on 'insurer's rule'"
+      - text: "So a model that can read a whole file has the capacity,"
+        beat: "'Fits in the window' cross-fades to 'Capacity: yes' on 'capacity'"
+      - text: "and we still have no evidence about its attention."
+        beat: "'Used well?' cross-fades to 'Attention: unknown' on 'attention'"
+      - text: "We find out by testing with the key facts placed in the middle."
+        beat: "The marker moves to the middle on 'testing'; tile 'Test with the key facts in the middle.' on 'middle'"
+
+  - layout: numbered_list
+    title: Length matters too
+    tagline: The effect depends on the model and on the surrounding text
+    items:
+      - head: "Chroma, July 2025: eighteen models."
+        body: Reliability fell as the input grew longer, with the task held the same.
+      - head: "Preprint, May 2026: nine models."
+        body: One older model lost eighty-eight points at sixty-four thousand tokens. Its newer relative lost thirty-two.
+      - head: The lesson
+        body: The effect depends on the model and on what surrounds the question.
+    note: "Chroma research report, 14 July 2025. arXiv 2605.23170, 22 May 2026, not peer reviewed."
+    sources:
+      - claim: Chroma tested 18 models; performance grew less reliable as input length grew, even on simple tasks
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://www.trychroma.com/research/context-rot
+        date: 2025-07-14
+      - claim: "Preprint, nine models, GSM8K and ARC-Challenge: older model dropped 88 points end to middle at 64K, newer relative 32; three of four newer models within 6 points; questions-only filler brought middle drops back for all four"
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2605.23170
+        date: 2026-05-22
+        monitor: true
+    narration: >
+      Position is one effect, and the length of the input is another. In July twenty twenty-five the company Chroma tested eighteen models and
+      found answers grew less reliable as the input got longer, even when the task stayed the same. A May twenty
+      twenty-six preprint, still awaiting peer review, tested nine models on school maths and science questions. Moving the
+      question from the end to the middle at sixty-four thousand tokens cost one older model eighty-eight points, and a
+      newer relative thirty-two. Three of four newer models stayed within six points, yet a different filler brought
+      the losses back for all four. So the effect depends on the model and on what surrounds the question, and only a
+      test on the insurer's own files tells us how ours behaves.
+    cues:
+      - text: "Position is one effect, and the length of the input is another."
+        beat: "Chip 'Position' (light) on 'position'; chip 'Length' (navy) on 'length'"
+      - text: "In July twenty twenty-five the company Chroma tested eighteen models"
+        beat: "Study card 'Chroma, July 2025' on 'Chroma'; pill 'Eighteen models' on 'eighteen'"
+      - text: "and found answers grew less reliable as the input got longer,"
+        beat: "A reliability line draws downward on 'less reliable'; axis label 'Input length' on 'longer'"
+      - text: "even when the task stayed the same."
+        beat: "Pill 'Same task' on 'same'"
+      - text: "A May twenty twenty-six preprint, still awaiting peer review,"
+        beat: "Phase 1 fades; card 'Preprint, May 2026' on 'May'; caution 'Not peer reviewed' on 'peer review'"
+      - text: "tested nine models on school maths and science questions."
+        beat: "Card 'Nine models, school maths and science' on 'nine'"
+      - text: "Moving the question from the end to the middle at sixty-four thousand"
+        beat: "Rows 'Older model' and 'Newer relative' on 'middle'; heading 'End to middle, at 64,000 tokens' on 'sixty-four'"
+      - text: "tokens cost one older model eighty-eight points,"
+        beat: "Older model's bar grows to 88 points on 'eighty-eight'"
+      - text: "and a newer relative thirty-two."
+        beat: "Newer relative's bar grows to 32 points, same scale, on 'thirty-two'"
+      - text: "Three of four newer models stayed within six points,"
+        beat: "Line '3 of 4 newer models: within 6 points' with a green tick on 'three of four'"
+      - text: "yet a different filler brought the losses back for all four."
+        beat: "Caution badge on 'filler'; 'Other filler: losses return for all 4' on 'back'"
+      - text: "So the effect depends on the model and on what surrounds the question,"
+        beat: "Phase 2 fades; tile 'The effect depends on the model and the surrounding text.' on 'depends'"
+      - text: "and only a test on the insurer's own files tells us how ours behaves."
+        beat: "A claim-file icon with a question mark appears beside the tile on 'insurer's own files'"
+
+  - layout: numbered_list
+    title: When documents in a prompt work
+    tagline: Four conditions that make it a sound design
+    items:
+      - head: The text fits with room to spare.
+      - head: The text is readable.
+      - head: The files agree with one another.
+      - head: The question can be answered from what we supply.
+    takeaway: Give the model the pages that bear on one question at a time.
+    sources:
+      - claim: Grounding data is strongly recommended where reliable answers are needed; the closer the source material is to the final answer, the less opportunity for error
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
+        date: 2026-06-05
+    narration: >
+      Putting documents straight into a prompt is a sound design when a few conditions hold. The text has to fit
+      with room to spare, as our arithmetic showed. It has to be readable text, so the model receives words and no
+      jumble from a poor scan. The files should agree with one another, so there is one answer to find. And the
+      question has to be answerable from what we supply. Microsoft's prompt engineering guidance recommends
+      grounding data whenever answers must be reliable, and says that the closer the supplied material sits to the
+      final answer, the less room there is for error. For the insurer, that points us toward a focused set of pages
+      that bear on one question at a time, and away from handing over everything in the building.
+    cues:
+      - text: "Putting documents straight into a prompt is a sound design"
+        beat: "Right: a page stack, an arrow and a prompt frame appear on 'documents' and 'prompt'"
+      - text: "when a few conditions hold."
+        beat: "Four empty numbered chips appear down the left"
+      - text: "The text has to fit with room to spare,"
+        beat: "Condition 1 text on 'fit'; the prompt frame fills to about seventy percent"
+      - text: "as our arithmetic showed."
+        beat: "Recall chip '72,000 of 128,000' under the frame; green tick on condition 1"
+      - text: "It has to be readable text, so the model receives words"
+        beat: "Condition 2 text on 'readable'"
+      - text: "and no jumble from a poor scan."
+        beat: "Green tick on condition 2 on 'poor scan'"
+      - text: "The files should agree with one another,"
+        beat: "Condition 3 text on 'agree'"
+      - text: "so there is one answer to find."
+        beat: "Green tick on condition 3 on 'one answer'"
+      - text: "And the question has to be answerable from what we supply."
+        beat: "Condition 4 text on 'answerable'; green tick"
+      - text: "Microsoft's prompt engineering guidance recommends"
+        beat: "Source chip 'Microsoft Learn, prompt engineering' appears bottom-right"
+      - text: "grounding data whenever answers must be reliable,"
+        beat: "Recall chip fades; label 'Grounding data' under the page stack on 'grounding'"
+      - text: "and says that the closer the supplied material"
+        beat: "Two dots, 'Supplied material' and 'Answer', with a gap line, on 'supplied material'"
+      - text: "sits to the final answer,"
+        beat: "The material dot slides closer to the answer dot on 'final answer'"
+      - text: "the less room there is for error."
+        beat: "The gap shrinks; label 'Less room for error' on 'error'"
+      - text: "For the insurer, that points us toward a focused set of pages"
+        beat: "Gap diagram and source chip fade; takeaway tile appears at the bottom on 'focused'"
+      - text: "that bear on one question at a time,"
+        beat: "The page stack in the frame thins to two pages on 'one question'"
+      - text: "and away from handing over everything in the building."
+        beat: "A faint 'Everything' pile appears with a red stop badge on 'everything'"
+
+  - layout: grid_2x2
+    title: Four ways a long file fails
+    tagline: Each condition has its own way of failing
+    cells:
+      - head: Too long
+        body: The paperwork does not fit, so passages are selected first.
+      - head: Conflicting versions
+        body: Two dated versions of the same guidance, and either may be quoted.
+        warn: true
+        warn_label: Check
+      - head: Poor scans
+        body: Tangled formatting reaches the model as noise.
+      - head: Confidential and costly
+        body: Who sees what we send, and what every call costs.
+    note: "Microsoft Learn, Data, privacy and security for Foundry Models sold by Azure, updated 15 December 2026. Cost and call rows are illustrative."
+    sources:
+      - claim: Prompts and completions are not available to other customers or to model providers and are not used to train generative AI foundation models without the customer's permission
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy
+        date: 2026-12-15
+        monitor: true
+      - claim: Cost is counted per token on every call
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+        date: 2026-12-16
+    narration: >
+      Each of those conditions has a way of failing. A file too long to fit forces a different design, one that
+      selects the relevant passages before the model sees anything. Two versions of the same guidance, dated
+      differently, can lead the model to quote either without telling us, so conflicts between files are a risk we
+      look for. Poor scans and tangled formatting reach the model as noise. Confidential material raises the
+      question of who can see what we send, and Microsoft's data privacy page for models it sells directly says that
+      prompts and completions are not available to other customers or to model providers, and are not used to train
+      foundation models without the client's permission. Cost and waiting time grow with every token on every call,
+      so a prompt stuffed with paperwork is slow and dear each time it runs, and a focused prompt is quicker and
+      cheaper on every call.
+    cues:
+      - text: "Each of those conditions has a way of failing."
+        beat: "Four empty cell frames fade in, one after another"
+      - text: "A file too long to fit forces a different design,"
+        beat: "Cell 1 'Too long': a block overflowing its window on 'too long'"
+      - text: "one that selects the relevant passages"
+        beat: "Cell 1 body sentence; three small passages, one highlighted, on 'selects'"
+      - text: "before the model sees anything."
+        beat: "The highlighted passage moves into the window"
+      - text: "Two versions of the same guidance, dated differently,"
+        beat: "Cell 2 'Conflicting versions': two pages 'Older' and 'Newer' on 'two versions'"
+      - text: "can lead the model to quote either without telling us,"
+        beat: "Both pages link to one quote mark on 'quote either'"
+      - text: "so conflicts between files are a risk we look for."
+        beat: "Caution badge 'Check' on cell 2 on 'risk'"
+      - text: "Poor scans and tangled formatting reach the model as noise."
+        beat: "Cell 3 'Poor scans': a jagged noisy page and the body sentence on 'noise'"
+      - text: "Confidential material raises the question of who can see what we send,"
+        beat: "Cell 4 'Confidential and costly': a padlock on 'confidential'"
+      - text: "and Microsoft's data privacy page"
+        beat: "Grid fades out; privacy panel heading 'Microsoft data privacy page' on 'privacy page'"
+      - text: "for models it sells directly says that"
+        beat: "Date line 'Updated 15 December 2026' under the heading"
+      - text: "prompts and completions are not available to other customers"
+        beat: "Row 1 with green tick: 'Not available to other customers.'"
+      - text: "or to model providers, and are not used to train foundation models"
+        beat: "Row 2: 'Not available to model providers.'; row 3 starts: 'Not used to train foundation models'"
+      - text: "without the client's permission."
+        beat: "Row 3 completes '...without permission.' with its tick"
+      - text: "Cost and waiting time grow with every token on every call,"
+        beat: "Panel fades; a page stack growing beside two bars 'Cost' and 'Waiting time' that grow with it"
+      - text: "so a prompt stuffed with paperwork is slow and dear each time it runs,"
+        beat: "Row 'Stuffed prompt': three call chips, each with a long cost bar, on 'each time'"
+      - text: "and a focused prompt is quicker and cheaper on every call."
+        beat: "Row 'Focused prompt': three call chips with short bars on 'focused'"

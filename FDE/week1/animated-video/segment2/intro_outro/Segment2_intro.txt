@@ -1,0 +1,14 @@
+INTRO: Reasoning, Repeatability and Cost
+Format: speaker full screen, talking to camera. About 30 seconds (84 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+Status: DRAFT 1, awaiting script approval (references/intro-outro.md, step 2). Not recorded.
+
+STRUCTURE
+1. Hello: Hello.
+2. Why it matters: Once a prototype answers questions about the insurer's claims, the sponsor asks things that sound easy. Will it give the same answer every time? Would a model that thinks harder do better? What will it cost? If we guess, we either promise a consistency no model offers or watch the bill grow with every extra run.
+3. The easy way through: The answers come from counting tokens and running the same prompt more than once. We'll price one request for the insurer with illustrative rates as we go.
+
+SCRIPT (as spoken)
+Hello. Once a prototype answers questions about the insurer's claims, the sponsor asks things that sound easy. Will it give the same answer every time? Would a model that thinks harder do better? What will it cost? If we guess, we either promise a consistency no model offers or watch the bill grow with every extra run. The answers come from counting tokens and running the same prompt more than once. We'll price one request for the insurer with illustrative rates as we go.
+
+Check it: python module-animator/scripts/intro_outro.py check-intro <this file>

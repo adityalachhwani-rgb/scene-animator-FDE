@@ -1,0 +1,31 @@
+Week 1, Video 7: Scoring Answers Against Verified Facts
+OUTRO SCRIPT (Key principles)
+Status: DRAFT 1, awaiting script approval. Not built. Not approved.
+
+ON-SCREEN TEXT
+Title: Key principles
+Tagline: Scoring Answers Against Verified Facts
+
+Card 1: Precision and recall  |  Precision checks what the answer said, recall checks what it missed.
+Card 2: Count each error once  |  A wrong statement counts once as wrong and its fact once as contradicted.
+Card 3: Pass marks follow risk  |  The client agrees the pass mark for each use before the run.
+Card 4: Labels point to fixes  |  Each label suggests a fix, and every round of checking has a cost.
+
+Known: The insurer's answer
+Unknown: Any client gold set
+Output: green check on the stack
+
+VOICE-OVER (86 words, about 30 s)
+
+[p1] Precision is the share of what the answer said that is correct,
+      and recall, the share of verified facts it found.
+      Each catches a different failure.
+[p2] A wrong statement counts once, and its fact counts once,
+      and one run proves little.
+[p3] The pass mark follows the risk, agreed before the run,
+[p4] and each label points to a fix that costs another round.
+[known] We scored the insurer's answer this way,
+[unknown] and any client gold set works the same.
+[output] So the sponsor gets numbers to hold us to.
+
+Presenter-in-picture area: bottom right, x 1340 to 1836, y 740 to 1020, kept empty.
