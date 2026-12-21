@@ -89,54 +89,55 @@
   /* ------------------------------------------------------------------ the anchor table */
   const SYNC = {
     s01: {
-      docs: [0, 'claim files', .6], bot: [0, 'model', .6], slots: [1, 'three answers', .7],
-      fly: [2, 'receive', 1.4], q1: [2, 'receive', .6], q2: [3, 'how much', .6], q3: [4, 'attention', .6]
+      docs: [0, 'claim files', .6], bot: [0, 'model', .6, -0.6], fly: [0, 'model', 1.4, -0.6], slots: [0, 'three answers', .6],
+      qs: [0, 'three answers', .6]
     },
     s02: {
-      intro: [0, 'so we', .6], nums: [0, 'in order', .5], spine: [0, 'in order', 1.0],
-      i1: [1, 'words', .6], t1: [2, 'token', .5], t2: [2, 'context window', .5], t3: [2, 'maximum output', .5],
-      i2: [3, 'how well', .6], i3: [4, 'documents', .6]
+      intro: [0, 'take them', .6], nums: [0, 'in order', .5, -0.3], spine: [0, 'in order', 1.0, -0.3],
+      i1: [0, 'tokens', .6, -0.4], t1: [0, 'tokens', .5, -0.4], t2: [0, 'context window', .5], t3: [1, 'maximum output', .5],
+      i2: [1, 'long prompt', .6], i3: [2, 'documents', .6]
     },
     s03: {
-      intro: [0, 'across', .6], steps: [0, 'four abilities', .8], lift: [0, 'each on', .6],
-      a1: [1, 'behaves', .6], a2: [2, 'real problem', .6], a3: [3, 'prompt', .6], a4: [4, 'check', .6],
-      route: [4, 'comes back', 1.4], defend: [4, 'relies', .6], ring: [5, 'first', .6], here: [5, 'first', .6]
+      intro: [0, 'explaining', .6], steps: [0, 'explaining', .6], lift: [0, 'four abilities', .6],
+      a1: [0, 'models behave', .6], ring: [0, 'first', .6], here: [0, 'first', .6],
+      a2: [1, 'real problem', .6, -0.3], a3: [1, 'defining success', .6], a4: [2, 'checking', .6],
+      route: [2, 'the answer', 1.4], defend: [2, 'relies', .6]
     },
     s04: {
-      sent: [0, 'never sees', .6], head1: [1, 'tokens', .5], split: [1, 'pieces', .7], frag: [2, 'fragment', .4],
-      punct: [2, 'punctuation', .4], illus: [3, 'split', .5], count: [4, 'counted', .6], usage: [5, 'reports', .6],
+      sent: [0, 'receives', .6], head1: [1, 'tokens', .5], split: [1, 'pieces', .7], frag: [2, 'fragment', .4],
+      punct: [2, 'punctuation', .4], illus: [3, 'split', .5], count: [4, 'counted', .6], usage: [5, 'returns', .6, 0.4],
       head2: [6, 'context window', .5], frame: [6, 'total', .6], qblk: [7, 'question', .7], ablk: [7, 'answer', .7],
       head3: [8, 'maximum output', .5], cap: [8, 'cap', .6], upper: [9, 'upper limit', .5], actual: [10, 'no promise', 1.0],
       p2: [11, 'two pages', .6], pages: [11, 'word count', .6], bars: [11, 'token count', .9],
       tokLab: [12, 'count tokens', .5], grey: [12, 'never pages', .5], rule: [13, 'fits', .6, -0.3]
     },
     s05: {
-      src: [0, 'publishes', .6], axis: [1, 'differ widely', 1.0], ctxRow: [2, 'context windows', .5], ctxBar: [2, 'one hundred', .9, 0.6],
-      ctxMax: [3, 'one million', 1.1], outBar: [4, 'four thousand', .9], warn: [5, 'warns', .5], warnT: [6, 'together', .5],
-      p2: [6, 'so we budget', .6],
-      hypo: [7, 'illustrative', .5], win: [7, 'window', 1.0], ins: [8, 'instructions', .6], pap: [9, 'claim files', 1.0],
-      inp: [10, 'input', .7], resv: [11, 'reserve', .6], ans: [12, 'ten thousand', .8], free: [13, 'free', .5],
-      tot: [14, 'seventy-two', .6], spare: [15, 'fifty-six', .7],
-      cap: [17, 'capacity', .7], use: [18, 'usage', .5], uin: [19, 'reply', .8], uout: [19, 'three thousand', .5],
-      card: [20, 'usage report', .6], used: [21, 'sixty-five', .6], bill: [22, 'pricing', .5], tick: [23, 'track', .5]
+      src: [0, 'lists', .6], axis: [1, 'december', 1.0], ctxRow: [2, 'windows', .5], ctxBar: [3, 'one hundred', .9],
+      ctxMax: [3, 'one million', 1.1, -0.3], outRow: [4, 'caps on output', .5], outBar: [4, 'four thousand', .6],
+      outMax: [5, 'one hundred', 1.0], warn: [6, 'warns', .5], warnT: [7, 'used together', .5], warnT2: [7, 'reserves', .5],
+      p2: [8, 'budget', .6],
+      hypo: [9, 'illustrative', .5], win: [9, 'window', 1.0], many: [10, 'one size', .6], ins: [11, 'instructions', .6],
+      pap: [12, 'claim files', 1.0], inp: [13, 'input', .7], resv: [14, 'leave room', .6], ans: [15, 'ten thousand', .8],
+      free: [16, 'free', .5], tot: [17, 'seventy-two', .6], spare: [18, 'fifty-six', .7],
+      cap: [19, 'capacity', .7], use: [20, 'usage', .5], uin: [21, 'reply', .8], uout: [21, 'three thousand', .5],
+      card: [22, 'usage record', .6], used: [23, 'sixty-five', .6], bill: [24, 'bill', .5], tick: [25, 'track', .5]
     },
     s06: {
-      fits: [0, 'fitting', .6], used: [0, 'used well', .6], strip: [1, "insurer's files", 1.0], illus: [2, 'illustrative', .5],
+      fits: [0, 'fitting', .6], used: [0, 'used well', .6], strip: [1, 'claim files', 1.0], illus: [2, 'illustrative', .5],
       mid: [2, 'middle pages', .6], rule: [3, 'second approval', .7], ques: [4, 'which approvals', .6],
       gS: [5, 'first', .5], gE: [5, 'last pages', .5], ans: [6, 'sound complete', .6], miss: [6, 'leave', .5],
-      p2: [7, 'researchers', .7], axes: [7, 'twenty twenty-four', 1.0], axLab: [8, 'study', .6],
-      marker: [10, 'tested', .5], slide: [11, 'different points', 1.6], start: [12, 'start', .5], end: [12, 'the end', .5],
-      curve: [13, 'fell', 1.4], dip: [13, 'middle', .5], clause: [14, "insurer's rule", .6],
-      cap: [15, 'capacity', .8], att: [16, 'attention', .8], chipsOut: [17, 'testing', .5], toMid: [17, 'testing', 1.2],
-      tile: [17, 'middle', .6]
+      p2: [7, 'reported', .7], axes: [7, 'twenty twenty-four', 1.0], axLab: [8, 'models they tested', .6],
+      marker: [8, 'tested', .5], slide: [9, 'relevant passage', 1.6], start: [9, 'start', .5, -0.4], end: [9, 'the end', .5],
+      curve: [10, 'fell', 1.4], dip: [10, 'middle', .5, -0.3], clause: [10, 'our rule', .6],
+      cap: [11, 'capacity', .8, -0.3], att: [12, 'attention', .8], chipsOut: [13, 'testing', .5], toMid: [13, 'testing', 1.2],
+      tile: [13, 'middle', .6]
     },
     s07: {
-      pos: [0, 'position', .5], len: [0, 'length', .5], chroma: [1, 'chroma', .6], n18: [1, 'eighteen', .5],
-      line: [2, 'less reliable', 1.6], axisL: [2, 'longer', .5], same: [3, 'same', .5],
-      p2: [4, 'may', .5], pre: [4, 'may', .6], peer: [4, 'peer review', .5], nine: [5, 'nine', .5],
-      rows: [6, 'middle', .6], k64: [6, 'sixty-four', .5], older: [7, 'eighty-eight', 1.2], newer: [8, 'thirty-two', 1.0],
-      three: [9, 'three of four', .6], fillB: [10, 'filler', .5], fillT: [10, 'back', .5, -0.6],
-      p3: [11, 'so the effect', .6], tileL: [11, 'depends', .6], file: [12, "insurer's own files", .6]
+      len: [0, 'longer', .5], pos: [0, 'middle', .5], pre: [1, 'preprint', .6], peer: [1, 'peer review', .5],
+      nine: [2, 'nine', .5], rows: [3, 'end to the middle', .6], k64: [3, 'end to the middle', .6],
+      older: [4, 'eighty-eight', 1.2], grow: [5, 'grew', .6],
+      three: [6, 'three of four', .6], fillB: [7, 'filler', .5], fillT: [7, 'back', .5, -0.6],
+      p3: [8, 'depends', .6], tileL: [8, 'depends', .6], file: [9, "insurer's own files", .6]
     },
     s08: {
       stack: [0, 'documents', .6], arrow: [0, 'into a prompt', .7], frame: [0, 'prompt', .6], nums: [1, 'conditions', .8],
@@ -150,10 +151,11 @@
     s09: {
       cells: [0, 'each of those', 1.6], c1: [1, 'too long', .6], over: [1, 'different design', .8],
       sel: [2, 'selects', .6], into: [3, 'model sees', .9], c2: [4, 'two versions', .6], quote: [5, 'quote either', .8],
-      chk: [6, 'risk', .5], c3: [7, 'poor scans', .6], noise: [7, 'noise', .5], c4: [8, 'confidential', .6],
-      p2: [9, 'privacy page', .6], date: [10, 'sells directly', .5], r1: [11, 'other customers', .6],
-      r2: [12, 'model providers', .6], r3: [12, 'train', .6], r3b: [13, 'permission', .5],
-      p3: [14, 'cost', .6], grow: [14, 'every token', 1.6], calls: [15, 'each time', 1.0], foc: [16, 'focused', 1.0]
+      chk: [6, 'risk', .5], c3: [7, 'scanned pages', .6], noise: [8, 'noise', .5], c4: [9, 'confidential', .6],
+      p2: [10, 'privacy page', .6], date: [11, 'sells directly', .5], r1: [12, 'other customers', .6],
+      r2: [13, 'model providers', .6], r3: [13, 'train', .6], r3b: [14, 'permission', .5],
+      p3: [15, 'pay-per-token', .6], grow: [15, 'extra token', 1.4], wait: [16, 'wait', 1.2],
+      calls: [17, 'each time', 1.0], foc: [18, 'focused', 1.0]
     }
   };
   window.__SYNC__ = SYNC;
@@ -185,8 +187,8 @@
       const f = P(h, T, 'fly', 'inOut');
       const pt = h.along(s.arc, f), fade = f < .85 ? 1 : (1 - f) / .15;
       h.set(s.flyer, { x: pt.x - 560, y: pt.y - 430, o: f > 0 && f < 1 ? fade : 0 });
-      s.slots.forEach((el, i) => show(h, el, stag(h, T, 'slots', i, .2, .6), { from: 1 }));
-      ['q1', 'q2', 'q3'].forEach((k, i) => show(h, s.qs[i], P(h, T, k), { from: .85, dy: 10 }));
+      s.slots.forEach((el, i) => show(h, el, stag(h, T, 'slots', i, .15, .5), { from: 1 }));
+      s.qs.forEach((el, i) => show(h, el, stag(h, T, 'qs', i, .45, .6), { from: .85, dy: 10 }));
     }
   };
 
@@ -235,7 +237,7 @@
       show(h, s.intro, P(h, T, 'intro'), { dy: 10 });
       // 'four abilities': the steps rise in; 'each on the one before': they lift in turn, left to right
       s.steps.forEach((el, i) => show(h, el, stag(h, T, 'steps', i, .2, .6),
-        { from: 1, dy: 16, y: -16 * Math.sin(Math.PI * h.seg(0, at(h, 0, 'each on') + i * .3, .6, 'inOut')) }));
+        { from: 1, dy: 16, y: -16 * Math.sin(Math.PI * stag(h, T, 'lift', i, .2, .6)) }));
       ['a1', 'a2', 'a3', 'a4'].forEach((k, i) => show(h, s.fill[i], P(h, T, k), { from: .92 }));
       drawIn(h, s.route, P(h, T, 'route', 'inOut'));
       show(h, s.vague, P(h, T, 'route'));
@@ -335,29 +337,32 @@
       const X0 = 330, SC = 1400 / 1100000, X = v => X0 + v * SC;     // one scale for both published rows
       s.X = X;
       s.p1 = h.group();
-      s.src = tile(h, 420, 260, 560, 70, 'Published limits, Microsoft Learn', { size: 26, fill: C.tint1, parent: s.p1 });
-      s.axis = h.line(`M${X0},760 L${X(1100000)},760`, { w: 4, color: C.grey, parent: s.p1 });
+      s.src = tile(h, 480, 260, 680, 70, 'Azure OpenAI chat models, Microsoft Learn', { size: 26, fill: C.tint1, parent: s.p1 });
+      s.axis = h.line(`M${X0},700 L${X(1100000)},700`, { w: 4, color: C.grey, parent: s.p1 });
       s.ticks = h.group(s.p1);
       [[0, '0'], [250000, '250,000'], [500000, '500,000'], [750000, '750,000'], [1000000, '1,000,000']].forEach(([v, t]) => {
-        h.el('line', { x1: X(v), y1: 750, x2: X(v), y2: 770, stroke: C.grey, 'stroke-width': 3 }, s.ticks);
-        h.label(t, X(v), 800, { size: 22, weight: 500, color: C.grey, parent: s.ticks });
+        h.el('line', { x1: X(v), y1: 690, x2: X(v), y2: 710, stroke: C.grey, 'stroke-width': 3 }, s.ticks);
+        h.label(t, X(v), 740, { size: 22, weight: 500, color: C.grey, parent: s.ticks });
       });
-      h.label('Tokens', X(1100000), 726, { size: 22, weight: 700, color: C.grey, anchor: 'end', parent: s.ticks });
-      s.ctxRow = h.label('Context window', X0 - 20, 480, { size: 26, weight: 700, color: C.navy, anchor: 'end', parent: s.p1 });
-      s.ctxBar = h.el('rect', { x: X(128000), y: 456, width: 0, height: 48, rx: 14, fill: C.blue }, s.p1);
-      s.ctxLo = h.label('128,000', X(128000), 420, { size: 24, weight: 700, color: C.ink, parent: s.p1 });
-      s.ctxHi = h.label('1,050,000', X(1050000), 420, { size: 24, weight: 700, color: C.ink, parent: s.p1 });
-      s.outRow = h.label('Max output', X0 - 20, 640, { size: 26, weight: 700, color: C.navy, anchor: 'end', parent: s.p1 });
-      s.outBar = h.el('rect', { x: X(4096), y: 616, width: 0, height: 48, rx: 14, fill: C.navy }, s.p1);
-      s.outLab = h.label('4,096 to 128,000', X(128000) + 24, 640, { size: 24, weight: 700, color: C.ink, anchor: 'start', parent: s.p1 });
-      s.warn = h.badge(560, 865, 'warn', 26); s.p1.appendChild(s.warn);
-      s.warnT = h.label('Input and output limits are not additive.', 600, 865, { size: 28, weight: 600, color: C.ink, anchor: 'start', parent: s.p1 });
-      // phase 2: the illustrative plan, 128,000 tokens (smallest published window) = 1400 px
+      h.label('Tokens', X(1100000), 666, { size: 22, weight: 700, color: C.grey, anchor: 'end', parent: s.ticks });
+      s.ctxRow = h.label('Context window', X0 - 20, 440, { size: 26, weight: 700, color: C.navy, anchor: 'end', parent: s.p1 });
+      s.ctxBar = h.el('rect', { x: X(128000), y: 416, width: 0, height: 48, rx: 14, fill: C.blue }, s.p1);
+      s.ctxLo = h.label('128,000', X(128000), 380, { size: 24, weight: 700, color: C.ink, parent: s.p1 });
+      s.ctxHi = h.label('1,050,000', X(1050000), 380, { size: 24, weight: 700, color: C.ink, parent: s.p1 });
+      s.outRow = h.label('Max output', X0 - 20, 590, { size: 26, weight: 700, color: C.navy, anchor: 'end', parent: s.p1 });
+      s.outBar = h.el('rect', { x: X(4096), y: 566, width: 0, height: 48, rx: 14, fill: C.navy }, s.p1);
+      s.outLab = h.label('4,096 to 131,072', X(131072) + 24, 590, { size: 24, weight: 700, color: C.ink, anchor: 'start', parent: s.p1 });
+      s.warn = h.badge(560, 815, 'warn', 26); s.p1.appendChild(s.warn);
+      s.warnT = h.label('Input and output limits are not additive.', 600, 815, { size: 28, weight: 600, color: C.ink, anchor: 'start', parent: s.p1 });
+      s.warn2 = h.badge(560, 875, 'warn', 26); s.p1.appendChild(s.warn2);
+      s.warnT2 = h.label('The output cap reserves no room.', 600, 875, { size: 28, weight: 600, color: C.ink, anchor: 'start', parent: s.p1 });
+      // phase 2: the illustrative plan, an illustrative 128,000-token window = 1400 px
       const B0 = 260, BS = 1400 / 128000, B = v => B0 + v * BS;
       s.B = B; s.BS = BS;
       s.p2 = h.group();
       s.hypo = pill(h, 1540, 335, 230, 52, 'Illustrative', { fill: C.grey, size: 24, parent: s.p2 });
       s.winLab = h.label('Window 128,000 tokens', B0, 335, { size: 28, weight: 700, color: C.navy, anchor: 'start', parent: s.p2 });
+      s.many = h.label('One size among many.', B0 + 380, 335, { size: 24, weight: 600, color: C.grey, anchor: 'start', parent: s.p2 });
       s.planLab = h.label('Plan', B0 - 24, 505, { size: 28, weight: 700, color: C.navy, anchor: 'end', parent: s.p2 });
       s.win = h.el('rect', { x: B0, y: 450, width: 1400, height: 110, rx: 18, fill: C.white, stroke: C.blue, 'stroke-width': 4 }, s.p2);
       s.ins = h.el('rect', { x: B(0) + 4, y: 456, width: 0, height: 98, rx: 6, fill: C.navy }, s.p2);
@@ -369,7 +374,7 @@
       s.resv = h.el('rect', { x: B(62000) + 2, y: 456, width: 10000 * BS - 4, height: 98, rx: 6, fill: 'none', stroke: C.navy, 'stroke-width': 3, 'stroke-dasharray': '10 8' }, s.p2);
       s.ans = h.el('rect', { x: B(62000) + 2, y: 456, width: 0, height: 98, rx: 6, fill: C.tint3 }, s.p2);
       s.ansLine = h.el('rect', { x: B(62000) + 2, y: 456, width: 10000 * BS - 4, height: 98, rx: 6, fill: 'none', stroke: C.navy, 'stroke-width': 4 }, s.p2);
-      s.ansLab = h.label('Reserved for the answer 10,000', B(67000), 592, { size: 22, weight: 700, color: C.navy, parent: s.p2 });
+      s.ansLab = h.label('Room for the answer 10,000', B(67000), 592, { size: 22, weight: 700, color: C.navy, parent: s.p2 });
       s.totBrk = h.line(`M${B(0) + 4},612 L${B(0) + 4},624 L${B(72000)},624 L${B(72000)},612`, { w: 4, color: C.navy, parent: s.p2 });
       s.totLab = h.label('Input + reserve 72,000', B(36000), 656, { size: 26, weight: 700, color: C.navy, parent: s.p2 });
       s.spare = h.el('rect', { x: B(72000) + 2, y: 456, width: B(128000) - B(72000) - 8, height: 98, rx: 6, fill: '#E3F4EA' }, s.p2);
@@ -384,10 +389,10 @@
       s.uout = h.el('rect', { x: B(62000) + 2, y: 721, width: 0, height: 78, rx: 4, fill: C.navy }, s.p3);
       s.uoutLab = h.label('Out 3,000', B(63500), 692, { size: 22, weight: 700, color: C.navy, parent: s.p3 });
       s.usedLab = h.label('Used 65,000 of 128,000', B(65000) + 24, 760, { size: 26, weight: 700, color: C.navy, anchor: 'start', parent: s.p3 });
-      s.bill = h.label('Billed on tokens used', B0, 868, { size: 26, weight: 700, color: C.navy, anchor: 'start', parent: s.p3 });
+      s.bill = h.label('Pay-per-token deployments bill on usage.', B0, 868, { size: 26, weight: 700, color: C.navy, anchor: 'start', parent: s.p3 });
       s.card = tile(h, 1400, 868, 520, 72, 'usage  input 62,000  output 3,000', { size: 24, fill: C.navy, stroke: C.navy, color: C.white, parent: s.p3 });
       s.tick = h.badge(1700, 868, 'ok', 28); s.p3.appendChild(s.tick);
-      s.note = caption(h, 'Ranges: Microsoft Learn, Foundry Models sold by Azure, updated 16 December 2026. The 128,000 window and every budget number are illustrative.');
+      s.note = caption(h, 'Ranges: Microsoft Learn, Foundry Models sold by Azure, updated 16 December 2026, read 21 December 2026. The 128,000 window is one illustrative size.');
       return s;
     },
     update(h, s) {
@@ -401,17 +406,20 @@
       rectW(s.ctxBar, X(128000), 12 + (X(1050000) - X(128000) - 12) * c2);
       h.set(s.ctxBar, { o: c1 });
       show(h, s.ctxLo, c1); show(h, s.ctxHi, c2);
-      const o = P(h, T, 'outBar', 'inOut');
-      show(h, s.outRow, P(h, T, 'outBar'));
-      rectW(s.outBar, X(4096), (X(128000) - X(4096)) * o); h.set(s.outBar, { o: o > .001 ? 1 : 0 });
-      show(h, s.outLab, o);
+      const o1 = P(h, T, 'outBar', 'inOut'), o2 = P(h, T, 'outMax', 'inOut');
+      show(h, s.outRow, P(h, T, 'outRow'));
+      rectW(s.outBar, X(4096), 8 + (X(131072) - X(4096) - 8) * o2); h.set(s.outBar, { o: o1 });
+      show(h, s.outLab, o2);
       show(h, s.warn, P(h, T, 'warn'), { from: .6 });
       show(h, s.warnT, P(h, T, 'warnT'), { dx: -16 });
+      show(h, s.warn2, P(h, T, 'warnT2'), { from: .6 });
+      show(h, s.warnT2, P(h, T, 'warnT2'), { dx: -16 });
       // phase 2: the plan
-      const p2 = h.seg(6, at(h, 6, 'so we budget') + .5, .6, 'out');
+      const p2 = h.seg(8, at(h, 8, 'budget') + .5, .6, 'out');
       h.set(s.p2, { o: p2 });
       show(h, s.hypo, P(h, T, 'hypo'), { dy: -10 });
       const w = P(h, T, 'win'); show(h, s.win, w, { from: .97 }); show(h, s.winLab, w); show(h, s.planLab, w);
+      show(h, s.many, P(h, T, 'many'), { dx: -12 });
       const i1 = P(h, T, 'ins', 'inOut'); rectW(s.ins, B(0) + 4, 2000 * BS * i1); h.set(s.ins, { o: i1 > .001 ? 1 : 0 }); show(h, s.insLab, i1);
       const i2 = P(h, T, 'pap', 'inOut'); rectW(s.pap, B(2000) + 4, 60000 * BS * i2 - 4); h.set(s.pap, { o: i2 > .001 ? 1 : 0 });
       show(h, s.papLab, P(h, T, 'pap') * (i2 > .6 ? 1 : 0));
@@ -509,7 +517,7 @@
       show(h, s.ans, P(h, T, 'ans'), { dy: 10 });
       show(h, s.miss, P(h, T, 'miss'), { dx: -12 });
       // phase 2
-      const p2 = h.seg(7, at(h, 7, 'researchers') + .5, .6, 'out');
+      const p2 = h.seg(7, at(h, 7, 'reported') + .5, .6, 'out');
       h.set(s.p2, { o: p2 });
       show(h, s.src, P(h, T, 'p2'), { dy: 10 });
       drawIn(h, s.axes, P(h, T, 'axes', 'inOut'));
@@ -527,70 +535,53 @@
     }
   };
 
-  /* ================================================================== s07 length matters too */
+  /* ================================================================== s07 length matters too: one preprint, then the lesson */
   SCENES.s07 = {
     build(h) {
       const s = {};
-      s.pos = pill(h, 230, 260, 210, 56, 'Position', { fill: C.tint2, color: C.navy, size: 24, shadow: false });
-      s.len = pill(h, 460, 260, 200, 56, 'Length', { size: 24 });
-      // phase 1: Chroma
+      s.len = pill(h, 230, 260, 200, 56, 'Length', { size: 24 });
+      s.pos = pill(h, 450, 260, 210, 56, 'Position', { fill: C.tint2, color: C.navy, size: 24, shadow: false });
+      // phase 1: the preprint
       s.p1 = h.group();
-      s.chroma = tile(h, 420, 420, 560, 90, 'Chroma, July 2025', { size: 34, weight: 700, color: C.navy, fill: C.tint1, parent: s.p1 });
-      s.n18 = pill(h, 420, 540, 300, 58, 'Eighteen models', { fill: C.blue, size: 26, parent: s.p1 });
-      s.same = pill(h, 420, 640, 240, 58, 'Same task', { fill: C.tint2, color: C.navy, size: 26, shadow: false, parent: s.p1 });
-      s.chart = h.line('M900,380 L900,800 L1760,800', { w: 4, color: C.grey, parent: s.p1 });
-      s.relL = h.label('Reliability', 900, 350, { size: 24, weight: 700, color: C.navy, parent: s.p1 });
-      s.line = h.line('M930,420 C1150,440 1350,560 1720,740', { w: 8, color: C.blue, parent: s.p1 });
-      s.axisL = h.label('Input length', 1330, 840, { size: 24, weight: 600, color: C.ink, parent: s.p1 });
-      // phase 2: the preprint
-      s.p2 = h.group();
-      s.pre = tile(h, 420, 400, 560, 90, 'Preprint, May 2026', { size: 34, weight: 700, color: C.navy, fill: C.tint1, parent: s.p2 });
-      s.peer = h.group(s.p2); into(s.peer, h.badge(190, 510, 'warn', 22)); txt(h, 'Not peer reviewed', 225, 510, { size: 26, parent: s.peer });
-      s.nine = tile(h, 420, 610, 560, 70, 'Nine models, school maths and science', { size: 24, fill: C.white, stroke: C.tint2, parent: s.p2 });
-      const B0 = 1080, BS = 600 / 100;
-      s.k64 = h.label('End to middle, at 64,000 tokens', 1380, 330, { size: 24, weight: 600, color: C.grey, parent: s.p2 });
-      s.rowO = txt(h, 'Older model', B0, 410, { size: 26, weight: 700, color: C.navy, parent: s.p2 });
-      s.barO = h.el('rect', { x: B0, y: 440, width: 0, height: 52, rx: 12, fill: C.navy }, s.p2);
-      s.labO = txt(h, '88 points lost', B0 + 88 * BS + 16, 466, { size: 26, weight: 700, parent: s.p2 });
-      s.rowN = txt(h, 'Newer relative', B0, 560, { size: 26, weight: 700, color: C.navy, parent: s.p2 });
-      s.barN = h.el('rect', { x: B0, y: 590, width: 0, height: 52, rx: 12, fill: C.blue }, s.p2);
-      s.labN = txt(h, '32 points lost', B0 + 32 * BS + 16, 616, { size: 26, weight: 700, parent: s.p2 });
-      s.three = h.group(s.p2); into(s.three, h.badge(B0 + 18, 730, 'ok', 20)); txt(h, '3 of 4 newer models: within 6 points', B0 + 50, 730, { size: 26, parent: s.three });
-      s.fillB = h.badge(B0 + 18, 810, 'warn', 20); s.p2.appendChild(s.fillB);
-      s.fillT = txt(h, 'Other filler: losses return for all 4', B0 + 50, 810, { size: 26, parent: s.p2 });
-      // phase 3: the lesson, on the insurer's files
+      s.pre = tile(h, 420, 420, 560, 90, 'Preprint, May 2026', { size: 34, weight: 700, color: C.navy, fill: C.tint1, parent: s.p1 });
+      s.peer = h.group(s.p1); into(s.peer, h.badge(190, 530, 'warn', 22)); txt(h, 'Not peer reviewed', 225, 530, { size: 26, parent: s.peer });
+      s.nine = tile(h, 420, 630, 560, 70, 'Nine models, school maths and science', { size: 24, fill: C.white, stroke: C.tint2, parent: s.p1 });
+      const B0 = 1000, BS = 600 / 100;
+      s.k64 = h.label('End to middle, at 64,000 tokens', 1300, 340, { size: 24, weight: 600, color: C.grey, parent: s.p1 });
+      s.rowO = txt(h, 'Older model', B0, 410, { size: 26, weight: 700, color: C.navy, parent: s.p1 });
+      s.barO = h.el('rect', { x: B0, y: 440, width: 0, height: 52, rx: 12, fill: C.navy }, s.p1);
+      s.labO = txt(h, '88 points lost', B0 + 88 * BS + 16, 466, { size: 26, weight: 700, parent: s.p1 });
+      s.grow = h.group(s.p1); into(s.grow, h.badge(B0 + 18, 580, 'warn', 20)); txt(h, 'For such models, the drop grew with input length.', B0 + 50, 580, { size: 26, parent: s.grow });
+      s.three = h.group(s.p1); into(s.three, h.badge(B0 + 18, 680, 'ok', 20)); txt(h, '3 of 4 newer models stayed within 6 points.', B0 + 50, 680, { size: 26, parent: s.three });
+      s.fillB = h.badge(B0 + 18, 780, 'warn', 20); s.p1.appendChild(s.fillB);
+      s.fillT = txt(h, 'Another filler brought losses back for all 4.', B0 + 50, 780, { size: 26, parent: s.p1 });
+      // phase 2: the lesson, on the insurer's files
       s.p3 = h.group();
       s.tileL = tile(h, 860, 560, 1300, 90, 'The effect depends on the model and the surrounding text.', { size: 30, weight: 700, color: C.navy, fill: C.tint1, stroke: C.blue, sw: 3, parent: s.p3 });
       s.file = h.group(s.p3); page(h, 1650, 560, 1.3, { parent: s.file }); pill(h, 1715, 495, 56, 56, '?', { fill: C.blue, size: 30, parent: s.file });
       h.label('Insurer\u2019s files', 1650, 665, { size: 24, weight: 700, color: C.navy, parent: s.file });
-      s.note = caption(h, 'Chroma research report, 14 July 2025. arXiv 2605.23170, 22 May 2026, preprint, not peer reviewed.');
+      s.note = caption(h, 'arXiv 2605.23170, 22 May 2026, preprint, not peer reviewed. Points are accuracy lost when the question moves from the end to the middle.');
       s.B = { B0, BS };
       return s;
     },
     update(h, s) {
-      const T = SYNC.s07, { BS } = s.B;
+      const T = SYNC.s07, { B0, BS } = s.B;
       const k12 = gone(h, T, 'p3');
-      show(h, s.pos, P(h, T, 'pos') * k12); show(h, s.len, P(h, T, 'len') * k12);
-      h.set(s.p1, { o: gone(h, T, 'p2') });
-      show(h, s.chroma, P(h, T, 'chroma'), { dy: 10 }); show(h, s.n18, P(h, T, 'n18'), { dy: 10 });
-      show(h, s.chart, P(h, T, 'chroma'), { from: 1 }); show(h, s.relL, P(h, T, 'chroma'));
-      drawIn(h, s.line, P(h, T, 'line', 'inOut'));
-      show(h, s.axisL, P(h, T, 'axisL')); show(h, s.same, P(h, T, 'same'), { dy: 10 });
-      const p2in = h.seg(4, at(h, 4, 'may') + .5, .6, 'out');
-      h.set(s.p2, { o: p2in * k12 });
+      show(h, s.len, P(h, T, 'len') * k12); show(h, s.pos, P(h, T, 'pos') * k12);
+      h.set(s.p1, { o: k12 });
       show(h, s.pre, P(h, T, 'pre'), { dy: 10 }); show(h, s.peer, P(h, T, 'peer'));
       show(h, s.nine, P(h, T, 'nine'), { dy: 10 });
-      const r = P(h, T, 'rows'); show(h, s.rowO, r); show(h, s.rowN, r);
-      const o = P(h, T, 'older', 'inOut'); rectW(s.barO, s.B.B0, 88 * BS * o); h.set(s.barO, { o: o > .001 ? 1 : 0 }); show(h, s.labO, P(h, T, 'older') * (o > .95 ? 1 : 0), { from: 1 });
-      show(h, s.k64, P(h, T, 'k64'));
-      const n = P(h, T, 'newer', 'inOut'); rectW(s.barN, s.B.B0, 32 * BS * n); h.set(s.barN, { o: n > .001 ? 1 : 0 }); show(h, s.labN, P(h, T, 'newer') * (n > .95 ? 1 : 0), { from: 1 });
+      show(h, s.k64, P(h, T, 'k64')); show(h, s.rowO, P(h, T, 'rows'));
+      const o = P(h, T, 'older', 'inOut'); rectW(s.barO, B0, 88 * BS * o); h.set(s.barO, { o: o > .001 ? 1 : 0 });
+      show(h, s.labO, P(h, T, 'older') * (o > .95 ? 1 : 0), { from: 1 });
+      show(h, s.grow, P(h, T, 'grow'), { dx: -16 });
       show(h, s.three, P(h, T, 'three'), { dx: -16 });
       show(h, s.fillB, P(h, T, 'fillB'), { from: .5 }); show(h, s.fillT, P(h, T, 'fillT'), { dx: -16 });
-      const p3in = h.seg(11, at(h, 11, 'so the effect') + .5, .6, 'out');
+      const p3in = h.seg(8, at(h, 8, 'depends') + .5, .6, 'out');
       h.set(s.p3, { o: p3in });
       show(h, s.tileL, P(h, T, 'tileL'), { dy: 12 });
       show(h, s.file, P(h, T, 'file'), { from: .7 });
-      show(h, s.note, P(h, T, 'chroma'));
+      show(h, s.note, P(h, T, 'pre'));
     }
   };
 
@@ -677,7 +668,7 @@
       // cell 3: noise
       const c = cell(2);
       s.noisy = page(h, c.x + 240, c.y + 20, 1.1, { parent: s.p1, noisy: true });
-      s.noise = txt(h, 'Formatting reaches the model as noise.', c.x - 360, c.y + 95, { size: 24, parent: s.p1 });
+      s.noise = txt(h, 'Poor extraction reaches the model as noise.', c.x - 360, c.y + 95, { size: 24, parent: s.p1 });
       // cell 4: padlock
       const d = cell(3);
       s.lock = padlock(h, d.x + 260, d.y + 10, 1.3, s.p1);
@@ -693,9 +684,9 @@
       // phase 3: cost and waiting time
       s.p3 = h.group();
       s.cstack = h.group(s.p3); [0, 1, 2, 3, 4, 5].forEach(k => page(h, 300 + k * 18, 470 - k * 16, 1.2, { parent: s.cstack }));
-      s.cLab = txt(h, 'Cost', 660, 390, { size: 30, weight: 700, color: C.navy, parent: s.p3 });
+      s.cLab = txt(h, 'Cost, pay per token', 600, 390, { size: 30, weight: 700, color: C.navy, parent: s.p3 });
       s.cBar = h.el('rect', { x: 960, y: 366, width: 0, height: 48, rx: 12, fill: C.navy }, s.p3);
-      s.wLab = txt(h, 'Waiting time', 660, 490, { size: 30, weight: 700, color: C.navy, parent: s.p3 });
+      s.wLab = txt(h, 'Waiting time', 600, 490, { size: 30, weight: 700, color: C.navy, parent: s.p3 });
       s.wBar = h.el('rect', { x: 960, y: 466, width: 0, height: 48, rx: 12, fill: C.blue }, s.p3);
       const callRow = (y, bw, col) => [0, 1, 2].map(i => { const g = h.group(s.p3); tile(h, 700 + i * 400, y, 340, 88, `Call ${i + 1}`, { size: 26, weight: 700, color: C.navy, fill: C.tint1, dy: -16, parent: g });
         h.el('rect', { x: 700 + i * 400 - 140, y: y + 14, width: bw, height: 16, rx: 8, fill: col }, g); return g; });
@@ -703,7 +694,8 @@
       s.calls = callRow(650, 280, C.navy);
       s.rowF = txt(h, 'Focused prompt', 120, 800, { size: 26, weight: 700, color: C.navy, parent: s.p3 });
       s.focus = callRow(800, 70, C.blue);
-      s.note = caption(h, 'Microsoft Learn, Data, privacy and security for Foundry Models sold by Azure, updated 15 December 2026. Cost and call rows are illustrative.');
+      s.note = caption(h, 'Microsoft Learn, Data, privacy and security for Foundry Models sold by Azure, updated 15 December 2026.');
+      s.note2 = caption(h, 'Microsoft Learn, Provisioned throughput, updated 16 December 2026; Performance and latency, updated 5 June 2026. Bars are illustrative.');
       return s;
     },
     update(h, s) {
@@ -718,20 +710,22 @@
       show(h, s.v, P(h, T, 'c2'), { dy: 10 }); show(h, s.quote, P(h, T, 'quote'), { from: 1 }); show(h, s.chk, P(h, T, 'chk'), { from: .6 });
       show(h, s.noisy, P(h, T, 'c3'), { from: .8 }); show(h, s.noise, P(h, T, 'noise'), { dx: -12 });
       show(h, s.lock, P(h, T, 'c4'), { from: .7 }); show(h, s.lockT, P(h, T, 'c4'), { dx: -12 });
-      const p2in = h.seg(9, at(h, 9, 'privacy page') + .5, .6, 'out'), p3 = gone(h, T, 'p3');
+      const p2in = h.seg(10, at(h, 10, 'privacy page') + .5, .6, 'out'), p3 = gone(h, T, 'p3');
       h.set(s.p2, { o: p2in * p3 });
       show(h, s.ph, p2in); show(h, s.pd, P(h, T, 'date'));
       show(h, s.rows[0], P(h, T, 'r1'), { dx: -16 }); show(h, s.rows[1], P(h, T, 'r2'), { dx: -16 });
       show(h, s.rows[2], P(h, T, 'r3'), { dx: -16 }); show(h, s.rows[3], P(h, T, 'r3b'), { dx: -16 });
-      const p3in = h.seg(14, at(h, 14, 'cost') + .5, .6, 'out');
+      const p3in = h.seg(15, at(h, 15, 'pay-per-token') + .5, .6, 'out');
       h.set(s.p3, { o: p3in });
-      const g = P(h, T, 'grow', 'inOut');
+      const g = P(h, T, 'grow', 'inOut'), wt = P(h, T, 'wait', 'inOut');
       [...s.cstack.children].forEach((pg, k) => h.set(pg, { o: k < 2 ? 1 : clamp01(g * 4 - (k - 2)) }));
-      s.cBar.setAttribute('width', Math.max(0, 120 + 620 * g)); s.wBar.setAttribute('width', Math.max(0, 100 + 540 * g));
+      s.cBar.setAttribute('width', Math.max(0, 120 + 620 * g)); s.wBar.setAttribute('width', Math.max(0, 100 + 540 * wt));
+      show(h, s.wLab, P(h, T, 'wait')); h.set(s.wBar, { o: wt > .001 ? 1 : 0 });
       show(h, s.rowS, P(h, T, 'calls'), { dx: -12 }); show(h, s.rowF, P(h, T, 'foc'), { dx: -12 });
       s.calls.forEach((c, i) => show(h, c, stag(h, T, 'calls', i, .3), { dy: 12 }));
       s.focus.forEach((c, i) => show(h, c, stag(h, T, 'foc', i, .3), { dy: 12 }));
-      show(h, s.note, P(h, T, 'p2'));
+      show(h, s.note, P(h, T, 'p2') * (1 - clamp01(p3in * 2)));
+      show(h, s.note2, clamp01(p3in * 2 - 1));
     }
   };
 })();

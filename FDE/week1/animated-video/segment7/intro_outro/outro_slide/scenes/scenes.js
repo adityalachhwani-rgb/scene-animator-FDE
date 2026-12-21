@@ -2,7 +2,7 @@
  * Bottom-right 480 x 270 (x 1340-1836, y 740-1020) stays EMPTY for the speaker PIP. */
 (function () {
   const C = GL.C;
-  const CFG = {"points": [["Precision and recall", "Precision checks what the answer said, recall checks what it missed."], ["Count each error once", "A wrong statement counts once as wrong and its fact once as contradicted."], ["Pass marks follow risk", "The client agrees the pass mark for each use before the run."], ["Labels point to fixes", "Each label suggests a fix, and every round of checking has a cost."]], "known": "The insurer's answer", "unknown": "Any client gold set", "q": {"p1": [0, 0.0], "p2": [3, 0.0], "p3": [5, 0.0], "p4": [6, 0.0], "known": [7, 0.0], "unknown": [8, 0.0], "output": [9, 0.0]}};
+  const CFG = {"points": [["Precision and recall", "Precision checks the statements made; recall checks the verified facts."], ["One counting rule", "A fact the answer gets wrong counts once, as Contradicted."], ["Pass marks follow risk", "The client agrees the pass mark for each use before the run."], ["Labels point to fixes", "Each label suggests a fix, and every round of checking has a cost."]], "known": "The insurer's answer", "unknown": "Any client gold set", "q": {"p1": [0, 0.0], "p2": [3, 0.0], "p3": [5, 0.0], "p4": [6, 0.0], "known": [7, 0.0], "unknown": [8, 0.0], "output": [9, 0.0]}};
   const N = CFG.points.length;
   const ROW_X = 100, ROW_W = 1190, ROW_H = 140, GAP = 32;
   const ROW_Y0 = 225 + (4 - N) * (ROW_H + GAP) / 2;   // a three-card list sits centred on the same band

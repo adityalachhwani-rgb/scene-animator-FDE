@@ -2,7 +2,7 @@
  * Bottom-right 480 x 270 (x 1340-1836, y 740-1020) stays EMPTY for the speaker PIP. */
 (function () {
   const C = GL.C;
-  const CFG = {"points": [["Thinking costs tokens", "Reasoning tokens are billed as output and take room in the window."], ["Judge by agreement", "Answers vary between runs, so we count how often repeated runs agree."], ["Price every call", "Input tokens times their rate, plus output tokens times theirs."], ["Start with one prompt", "We add complexity only when a clear signal calls for it."]], "known": "Pricing one claim call", "unknown": "Any model request", "q": {"p1": [0, 0.0], "p2": [2, 0.0], "p3": [4, 0.0], "p4": [6, 0.0], "known": [7, 0.0], "unknown": [8, 0.0], "output": [9, 0.0]}};
+  const CFG = {"points": [["Reasoning tokens cost", "Reasoning tokens use window space and, on many models, bill as output."], ["Agreement is consistency", "Runs that agree show consistency; correctness needs its own check."], ["Price every call", "Input tokens times their rate, plus output tokens times theirs."], ["Start with one prompt", "We add complexity only when a clear signal calls for it."]], "known": "Pricing one claim call", "unknown": "Any model request", "q": {"p1": [0, 0.0], "p2": [2, 0.0], "p3": [4, 0.0], "p4": [6, 0.0], "known": [7, 0.0], "unknown": [8, 0.0], "output": [9, 0.0]}};
   const N = CFG.points.length;
   const ROW_X = 100, ROW_W = 1190, ROW_H = 140, GAP = 32;
   const ROW_Y0 = 225 + (4 - N) * (ROW_H + GAP) / 2;   // a three-card list sits centred on the same band

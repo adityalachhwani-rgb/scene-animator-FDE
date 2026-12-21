@@ -56,3 +56,53 @@ S1 (updated 16 Dec 2026), S2 (16 Dec 2026), S5 (15 Dec 2026), S19 (5 Jun 2026, i
 - Listen to s01 and s05 for pronunciation (no `pronounce` entries were needed; W1-20 remains open).
 - Confirm the illustrative second-approval rule is acceptable as a continuity device with Video 4.
 - Academic check of the output-cap floor "about four thousand" (older text models at 4,096), flagged in the pilot and still open.
+
+## Draft 1.1 (21 December 2026)
+
+Internal review draft, built with `--ignore-gates` and voiced (Edge, Andrew Multilingual, -10%). Gate 1, pilot acceptance, Gate 2 and release remain **pending**. Automated results are "Automated Pass" at most.
+
+### Runtime
+
+| | Draft 1 | Draft 1.1 |
+|---|---|---|
+| Opening: cover + agenda + outcomes | 19.4 + 22.2 + 23.0 = 64.6 s | 7.1 + 13.7 + 15.3 = **36.1 s** |
+| Opening with presenter intro (about 29 s) | about 94 s | **about 65 s** (target 55 to 70) |
+| Main video | 7:51.7, 119 lines, 1,055 words | **7:26.2**, 107 lines, 991 words |
+| Assembled (intro 0:29 + main + outro 0:40) | about 9:01 | **about 8:35** (target about 10:00 or less) |
+
+### Changes, with reasons
+
+| Scene | Draft 1 | Draft 1.1 | Reason |
+|---|---|---|---|
+| s01 cover | Three spoken questions, 5 lines | One sentence picking up from the intro's last line; the three question pills fill on "three answers" and the agenda then names each | Opening target |
+| s02 agenda | "So we answer those three questions in order. First, the words every limit is counted in..." | "We'll take them in order, starting with tokens, context window and maximum output, then how a long prompt is held, then when documents belong in one." | Opening target; "So we" tic removed |
+| s03 outcomes | Six lines, recap sentence "Everything else rests on the first" | Three lines; all four outcomes still stated once; ring and "We start here" on "first" | Opening target; outcomes kept once in the week |
+| s04 | "every response from the model reports how many it used"; "limits and charges are all counted in tokens" | "Azure OpenAI returns the count with each response"; "limits are counted in tokens, and so is pay-per-token billing"; opener now follows from the outcomes scene | Universal claims qualified (S2, S20) |
+| s05 | Ranges for "each model it sells directly", output to 128,000; "setting the maximum output to ten thousand keeps that much of the window free"; 128,000 as "the smallest published size" (attribution); "Per-token pricing charges for the tokens a call uses" | Ranges scoped to "the Azure OpenAI chat models on that list", as of December 2026, output from about 4,096 to about 131,072; new caution "The output cap reserves no room."; we set the cap and keep the room free ourselves; 128,000 is "an illustrative window ... one size among many" (new screen label); "On pay-per-token deployments, the bill follows that number"; "That is the plan." cut | S1 re-read: the page says the cap does not reserve tokens, and gpt-oss lists 131,072; pricing qualified (S20); user correction on 128,000 |
+| s06 | Long study citation ("in a study published in the Transactions of the Association for Computational Linguistics. They tested models with the answer placed at different points...") | "A Stanford-led team reported this pattern in twenty twenty-four. Across the models they tested, answers were most accurate with the relevant passage at the start or the end of a long input, and fell when it sat in the middle, right where our rule sits." 18 lines to 14 | Less research-report narration; position point and the insurer's rule kept |
+| s07 | Chroma (July 2025, 18 models) plus preprint with 88 and 32 points | Preprint only: 88 points at 64,000 tokens, the drop grew with input length for such models, three of four newer models within six points, a different filler brought losses back; one phase instead of two | Chroma outside the evidence window (removed); fewer figures; length point carried by the in-window preprint |
+| s09 | "Poor scans and tangled formatting reach the model as noise"; "Cost and waiting time grow with every token on every call" | "Scanned pages reach a text model as whatever extraction recovers, so a poor scan or a tangled table arrives as noise"; "On pay-per-token deployments, each extra token adds to the cost, and a long prompt adds to the wait, though a long answer adds more"; waiting bar now grows on its own word; phase 3 caption names the pricing and latency pages | Universal claims qualified (S20, S21, S22) |
+| s08 | | Unchanged (voice reused from cache) | |
+
+Editorial: no two-word sentence opener appears more than twice (Draft 1 had "So we" three times); "So" opens no sentence; contractions added where natural (we'll, that's, can't, it's not used). Pronounce map: `OpenAI: Open A I` added; `Chroma` dropped (no longer spoken).
+
+### Automated checks (latest build)
+
+| Check | Result |
+|---|---|
+| `check_animate.py --review` | 0 errors. Warnings accepted: cover (5 s), agenda (10 s) and outcomes (12 s) under their floors by design (opening target); no top-level motif; 13 style warnings: scene openers without a connector word (s02 to s09; each opener follows from the line before in meaning, read on the flow sheet) and possible passives "are counted", "be used", "being used" (natural as written). |
+| `verify.py check --strict` | Automated Pass: 4,465 frames, no overlaps, nothing outside the content area, subtitle band clear, no negative sizes, no unsupported glyphs. |
+| `sync_matrix.py` | Automated Pass: 165 anchors, 0 FAIL, 0 CHECK, 0 page errors, every media row OK. First run had 4 FAIL (s01 `bot`, `fly`, `qs`; s06 `start`), fixed with nudges; largest drift now +0.48 s (s08 `k4`, unchanged scene). |
+| Contact sheets | Read: s01 end, s02 end, s03 end, s05 phase 1 and end, s06 phase 1 and end, s07 study and end, s09 grid and end. No overlap, nothing clipped, no stray lines; every figure labels what it measures. |
+
+### Arithmetic
+
+2,000 + 60,000 = 62,000 input; 62,000 + 10,000 = 72,000; 128,000 - 72,000 = 56,000 remaining; 62,000 + 3,000 = 65,000 used of 128,000. Unchanged from Draft 1. Ranges: 128,000 to 1,050,000 (windows), 4,096 to 131,072 (output caps), both read on 21 December 2026.
+
+### Open items
+
+- Academic owners: S8 (2024) and S21 (5 June 2026) are outside their windows and kept as "exception pending academic approval"; S19 is treated as general guidance (in window) and becomes an exception if treated as a product fact.
+- Output-cap floor "about four thousand" rests on two older models still listed (gpt-4o 2024-05-13, GPT-4 Turbo); the ceiling "about one hundred thirty-one thousand" rests on gpt-oss.
+- The cover shows the three question pills on "three answers" without speaking them; the agenda names them. A reviewer should confirm this reads well.
+- `plan/source-register.md` needs S20 to S22 added and S9 marked removed (not edited by this worker).
+- Listen to s04 and s05 for "Azure OpenAI" and "pay-per-token" (W1-20).

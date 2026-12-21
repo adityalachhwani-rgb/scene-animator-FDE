@@ -16,24 +16,24 @@ slides:
   subheader: Scoring Answers Against Verified Facts
   items:
   - head: Precision and recall
-    body: Precision checks what the answer said, recall checks what it missed.
-  - head: Count each error once
-    body: A wrong statement counts once as wrong and its fact once as contradicted.
+    body: Precision checks the statements made; recall checks the verified facts.
+  - head: One counting rule
+    body: A fact the answer gets wrong counts once, as Contradicted.
   - head: Pass marks follow risk
     body: The client agrees the pass mark for each use before the run.
   - head: Labels point to fixes
     body: Each label suggests a fix, and every round of checking has a cost.
-  narration: Precision is the share of what the answer said that is correct, and recall, the share of verified facts it found. Each catches a different failure. A wrong statement counts once, and its fact
-    counts once, and one run proves little. The pass mark follows the risk, agreed before the run, and each label points to a fix that costs another round. We scored the insurer's answer this way, and any
-    client gold set works the same. So the sponsor gets numbers to hold us to.
+  narration: Precision is the share of the answer's statements that are correct, and recall, the share of verified facts the answer found. Each catches a different failure. A fact the answer gets wrong
+    counts once, as Contradicted, and one run proves little. The pass mark follows the risk, agreed before the run, and each label points to a fix that costs another round. We scored the insurer's answer
+    this way, and any client gold set works the same. So the sponsor gets numbers to hold us to.
   cues:
-  - text: Precision is the share of what the answer said that is correct,
+  - text: Precision is the share of the answer's statements that are correct,
     beat: Principle card 1 rises in
-  - text: and recall, the share of verified facts it found.
+  - text: and recall, the share of verified facts the answer found.
     beat: Holds the finished picture
   - text: Each catches a different failure.
     beat: Holds the finished picture
-  - text: A wrong statement counts once, and its fact counts once,
+  - text: A fact the answer gets wrong counts once, as Contradicted,
     beat: Principle card 2 rises in
   - text: and one run proves little.
     beat: Holds the finished picture

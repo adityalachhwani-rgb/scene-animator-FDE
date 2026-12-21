@@ -13,39 +13,33 @@
       "cues": [
         {
           "id": "s01c1",
-          "text": "The model’s summary of how the insurer handles a claim",
-          "dur": 4.5,
-          "beat": "The summary card fades in with its tag 'Model answer, hypothetical' on 'summary'"
+          "text": "The summary is illustrative, and its three sentences",
+          "dur": 3.7,
+          "beat": "The summary card fades in with its tag 'Model answer, hypothetical' on 'summary'; grey 'Illustrative' pill on 'illustrative'; the three sentences settle in on 'three sentences'"
         },
         {
           "id": "s01c2",
-          "text": "is illustrative, and every sentence in it sounds settled.",
-          "dur": 4.1,
-          "beat": "Grey 'Illustrative' pill on 'illustrative'; the three sentences settle in on 'every sentence'"
-        },
-        {
-          "id": "s01c3",
-          "text": "It makes four statements in three sentences.",
+          "text": "make four statements that all sound settled.",
           "dur": 3.3,
           "beat": "Four thin underlines draw under the four statements on 'four statements'"
         },
         {
-          "id": "s01c4",
-          "text": "Before the claims team acts on any of them,",
-          "dur": 4.1,
+          "id": "s01c3",
+          "text": "Before anyone acts on it,",
+          "dur": 2.4,
           "beat": "The pill 'Which parts are true?' rises under the card on 'acts'"
         },
         {
-          "id": "s01c5",
+          "id": "s01c4",
           "text": "we want to know which are correct, which are wrong,",
           "dur": 4.5,
           "beat": "Chips 'Correct?' on 'correct' and 'Wrong?' on 'wrong'"
         },
         {
-          "id": "s01c6",
-          "text": "and which the model made up.",
-          "dur": 2.8,
-          "beat": "Chip 'Made up?' on 'made up'"
+          "id": "s01c5",
+          "text": "and which are unsupported.",
+          "dur": 2.0,
+          "beat": "Chip 'Unsupported?' on 'unsupported'"
         }
       ]
     },
@@ -58,39 +52,33 @@
       "cues": [
         {
           "id": "s02c1",
-          "text": "Answering that takes three words of vocabulary",
-          "dur": 3.3,
-          "beat": "Intro line; chip 1 and item 1 on 'three words'"
+          "text": "That takes exact words for what goes wrong,",
+          "dur": 3.7,
+          "beat": "Intro line; chip 1 and item 1 on 'exact words'"
         },
         {
           "id": "s02c2",
-          "text": "and a look at what unchecked answers have already cost.",
-          "dur": 4.5,
-          "beat": "Chip 2 and item 2 on 'unchecked'"
+          "text": "and two cases show what skipping the check costs.",
+          "dur": 4.1,
+          "beat": "Chip 2 and item 2 on 'two cases'"
         },
         {
           "id": "s02c3",
-          "text": "Then we split this summary into small facts,",
-          "dur": 3.7,
+          "text": "Then we split this summary,",
+          "dur": 2.4,
           "beat": "Chip 3 and item 3 on 'split'"
         },
         {
           "id": "s02c4",
-          "text": "sort each one against facts the insurer has verified,",
-          "dur": 4.1,
-          "beat": "Pill 'Against verified facts' under item 3 on 'verified'"
+          "text": "check it both ways against verified facts,",
+          "dur": 3.3,
+          "beat": "Pill 'Both directions' under item 3 on 'both ways'"
         },
         {
           "id": "s02c5",
-          "text": "weigh the limits of that standard,",
-          "dur": 2.8,
-          "beat": "Chip 4 and item 4 on 'limits'"
-        },
-        {
-          "id": "s02c6",
-          "text": "and set the checking beside the software testing we already do.",
-          "dur": 4.9,
-          "beat": "A spine draws down through the four chips on 'software testing'"
+          "text": "and weigh a gold set’s limits beside software testing.",
+          "dur": 4.1,
+          "beat": "Chip 4 and item 4 on 'limits'; a spine draws down through the four chips on 'software testing'"
         }
       ]
     },
@@ -109,7 +97,7 @@
         },
         {
           "id": "s03c2",
-          "text": "and is wrong, or reads fluently and has nothing behind it.",
+          "text": "and is wrong, or reads fluently with nothing verified behind it.",
           "dur": 4.9,
           "beat": "Body 'A fluent statement that is wrong or unsupported.' on 'wrong'"
         },
@@ -187,9 +175,9 @@
         },
         {
           "id": "s03c15",
-          "text": "Those three words let us say exactly how an answer went wrong.",
-          "dur": 5.3,
-          "beat": "The three heads take a blue outline on 'three words'"
+          "text": "Together they let us say exactly how an answer went wrong.",
+          "dur": 4.9,
+          "beat": "The three heads take a blue outline on 'together'"
         }
       ]
     },
@@ -262,13 +250,13 @@
         },
         {
           "id": "s04c11",
-          "text": "unless our prompt allowed it to say the answer was not found.",
-          "dur": 5.3,
-          "beat": "Chip 'Not found is allowed.' replaces it on 'not found'"
+          "text": "unless our prompt allowed it to say the files don’t cover the point.",
+          "dur": 5.8,
+          "beat": "Chip 'It may say the files are silent.' replaces it on 'allowed'"
         },
         {
           "id": "s04c12",
-          "text": "So a confident tone tells us nothing about accuracy,",
+          "text": "A confident tone, then, tells us nothing about accuracy,",
           "dur": 4.1,
           "beat": "Cards fade; two bars, 'Confidence' full and 'Accuracy' unknown, on 'confident tone' and 'accuracy'"
         },
@@ -309,7 +297,7 @@
           "id": "s05c3",
           "text": "for the Tenth Circuit ruled in Amarsingh against Frontier Airlines.",
           "dur": 4.5,
-          "beat": "Line 'Amarsingh v. Frontier Airlines.' on 'Amarsingh'"
+          "beat": "Line 'Amarsingh v. Frontier Airlines.' on 'Frontier'"
         },
         {
           "id": "s05c4",
@@ -343,57 +331,57 @@
         },
         {
           "id": "s05c9",
-          "text": "The court ordered her to pay one thousand dollars to Frontier",
-          "dur": 4.9,
+          "text": "The court ordered her to pay Frontier one thousand dollars",
+          "dur": 4.5,
           "beat": "Line 'She must pay Frontier 1,000 dollars.' on 'one thousand'"
         },
         {
           "id": "s05c10",
-          "text": "toward its legal costs and sent its decision",
-          "dur": 3.7,
-          "beat": "Line 'The sum offsets Frontier's legal costs.' on 'legal costs'"
-        },
-        {
-          "id": "s05c11",
-          "text": "to the attorney disciplinary authority in Maryland.",
-          "dur": 3.3,
+          "text": "and sent its decision to Maryland’s attorney disciplinary authority.",
+          "dur": 4.1,
           "beat": "Line 'Maryland's disciplinary authority was told.' on 'Maryland'"
         },
         {
+          "id": "s05c11",
+          "text": "In April twenty twenty-six, South Africa’s communications minister",
+          "dur": 3.7,
+          "beat": "Card 2 head 'South Africa, 26 April 2026' on 'South Africa'"
+        },
+        {
           "id": "s05c12",
-          "text": "In October twenty twenty-five, Deloitte Australia agreed to repay",
-          "dur": 4.1,
-          "beat": "Card 2 head 'Deloitte Australia, October 2025' on 'Deloitte'"
+          "text": "withdrew the country’s draft national artificial intelligence policy,",
+          "dur": 3.7,
+          "beat": "Line 'The draft national AI policy was withdrawn.' on 'withdrew'"
         },
         {
           "id": "s05c13",
-          "text": "the final instalment of a government contract.",
-          "dur": 3.3,
-          "beat": "Line 'The final instalment was repaid.' on 'final instalment'"
+          "text": "after confirming that its reference list contained fictitious sources.",
+          "dur": 4.1,
+          "beat": "Line 'Its reference list held fictitious sources.' on 'fictitious'"
         },
         {
           "id": "s05c14",
-          "text": "Its report for the federal employment department carried references",
-          "dur": 4.1,
-          "beat": "Line 'The report was for a federal department.' on 'federal'"
+          "text": "He said the most plausible explanation was citations generated by AI",
+          "dur": 4.9,
+          "beat": "Line 'The minister pointed to AI-generated citations' on 'generated by AI'"
         },
         {
           "id": "s05c15",
-          "text": "to works that do not exist",
-          "dur": 2.8,
-          "beat": "Line 'It cited works that do not exist.' on 'do not exist'"
+          "text": "and included without proper verification,",
+          "dur": 2.4,
+          "beat": "Line 'included without proper verification.' on 'without'"
         },
         {
           "id": "s05c16",
-          "text": "and a made-up quotation from a court judgment.",
+          "text": "and he promised consequences for the people responsible",
           "dur": 3.7,
-          "beat": "Line 'It carried a made-up quotation from a court judgment.' on 'made-up'"
+          "beat": "Line 'Those responsible face consequences.' on 'consequences'"
         },
         {
           "id": "s05c17",
-          "text": "The corrected version disclosed the use of a generative AI tool.",
-          "dur": 4.9,
-          "beat": "Line 'The revision disclosed the use of generative AI.' on 'disclosed'"
+          "text": "for drafting and quality assurance.",
+          "dur": 2.4,
+          "beat": "(the line holds)"
         },
         {
           "id": "s05c18",
@@ -424,8 +412,8 @@
       "cues": [
         {
           "id": "s06c1",
-          "text": "To check the summary we first split it into atomic facts,",
-          "dur": 4.9,
+          "text": "Tracing the summary starts with splitting it into atomic facts,",
+          "dur": 4.5,
           "beat": "The summary card returns at the top on 'summary'"
         },
         {
@@ -460,9 +448,9 @@
         },
         {
           "id": "s06c7",
-          "text": "and each can be right or wrong without the other.",
+          "text": "and either can be right while the other is wrong.",
           "dur": 4.5,
-          "beat": "A dashed cut line between tags 2 and 3 on 'without'"
+          "beat": "A dashed cut line between tags 2 and 3 on 'either'"
         },
         {
           "id": "s06c8",
@@ -472,66 +460,72 @@
         },
         {
           "id": "s06c9",
-          "text": "A twenty twenty-three paper introduced a measure called FActScore,",
-          "dur": 4.1,
+          "text": "Splitting this way comes from FActScore, a measure that researchers",
+          "dur": 4.5,
           "beat": "Phase fades; head 'FActScore, EMNLP 2023' on 'FActScore'"
         },
         {
           "id": "s06c10",
-          "text": "which gives the share of an answer’s atomic facts",
-          "dur": 4.1,
-          "beat": "Fraction 'Supported facts' over 'All atomic facts' on 'share'"
+          "text": "at the University of Washington, Meta and the Allen Institute for AI",
+          "dur": 5.3,
+          "beat": "Affiliation line under the head on 'University'"
         },
         {
           "id": "s06c11",
-          "text": "that a reliable knowledge source supports.",
-          "dur": 2.8,
-          "beat": "Label 'Support from a reliable knowledge source.' on 'supports'"
+          "text": "introduced in twenty twenty-three:",
+          "dur": 2.0,
+          "beat": "(the head holds)"
         },
         {
           "id": "s06c12",
-          "text": "On biographies written by models of that time,",
-          "dur": 3.7,
-          "beat": "Bar axis 0 to 100 percent, 'Biographies, 2023 models', on 'biographies'"
+          "text": "the share of an answer’s atomic facts",
+          "dur": 3.3,
+          "beat": "Fraction 'Supported facts' over 'All atomic facts' on 'share'"
         },
         {
           "id": "s06c13",
-          "text": "ChatGPT reached fifty-eight percent.",
-          "dur": 2.0,
-          "beat": "Bar grows to 58 percent on 'fifty-eight'"
+          "text": "that a reliable knowledge source supports.",
+          "dur": 2.8,
+          "beat": "Label 'Support comes from a reliable knowledge source.' on 'supports'"
         },
         {
           "id": "s06c14",
-          "text": "That figure describes biographies and twenty twenty-three models,",
-          "dur": 3.7,
-          "beat": "Note 'Biographies and 2023 models only.' on 'describes'"
+          "text": "Judged whole, a long answer mixes supported and unsupported pieces,",
+          "dur": 4.5,
+          "beat": "Block 'Judged whole' with mixed lines on 'judged whole'"
         },
         {
           "id": "s06c15",
-          "text": "and tells us nothing about our own model.",
-          "dur": 3.7,
-          "beat": "Grey chip 'Our model: not measured here.' on 'our own'"
+          "text": "and one verdict can’t describe it.",
+          "dur": 2.8,
+          "beat": "One verdict circle with a question mark on 'one verdict'"
         },
         {
           "id": "s06c16",
+          "text": "Judged fact by fact, every piece gets its own.",
+          "dur": 4.1,
+          "beat": "Four fact chips on 'fact by fact'; a verdict circle under each on 'its own'"
+        },
+        {
+          "id": "s06c17",
           "text": "Splitting is a judgment,",
           "dur": 2.0,
           "beat": "Phase fades; sentence 2 returns on 'judgment'"
         },
         {
-          "id": "s06c17",
+          "id": "s06c18",
           "text": "and two reviewers may split a sentence differently,",
           "dur": 3.7,
           "beat": "Two reviewer splits: 'Reviewer A, two facts' and 'Reviewer B, one fact' on 'two reviewers'"
         },
         {
-          "id": "s06c18",
+          "id": "s06c19",
           "text": "so we write down our rule for splitting",
           "dur": 3.7,
           "beat": "Tile 'Our splitting rule, written down.' on 'write down'"
         },
         {
-          "id": "s06c19",
+          "id": "s06c20",
           "text": "and apply it the same way every time.",
           "dur": 3.7,
           "beat": "Green tick on the tile on 'same way'"
@@ -540,106 +534,136 @@
     },
     {
       "id": "s07",
-      "title": "Sorting facts against a gold set",
-      "tagline": "Correct, wrong, made up, and not found",
+      "title": "Checking in both directions",
+      "tagline": "Statements against the gold set, then the gold set against the answer",
       "bg": "bg-fde.png",
       "layout": "grid_2x2",
       "cues": [
         {
           "id": "s07c1",
-          "text": "Each fact then goes against the gold set, which for this illustration",
-          "dur": 5.3,
-          "beat": "Heads 'The summary's facts' and 'Gold set' on 'gold set'"
+          "text": "Each statement then goes against the gold set,",
+          "dur": 3.7,
+          "beat": "Heads 'The answer's statements' and 'Gold set' on 'gold set'"
         },
         {
           "id": "s07c2",
-          "text": "holds four facts the insurer’s claims staff have verified.",
-          "dur": 4.1,
+          "text": "which here holds four facts the insurer’s claims staff have verified.",
+          "dur": 4.9,
           "beat": "Pill 'Four verified facts. Illustrative.' on 'four facts'"
         },
         {
           "id": "s07c3",
-          "text": "A statement is correct when it matches a verified fact,",
+          "text": "The first direction runs from the answer to the reference,",
           "dur": 4.5,
-          "beat": "Row 1: answer fact 1 and gold fact 1 on 'matches'"
+          "beat": "Arrow from the statements to the gold set, 'Answer to reference', on 'answer to the reference'"
         },
         {
           "id": "s07c4",
+          "text": "and every statement gets one of three labels.",
+          "dur": 3.7,
+          "beat": "Legend 'Correct, wrong or unsupported.' on 'three labels'"
+        },
+        {
+          "id": "s07c5",
+          "text": "A statement is correct when it matches a verified fact,",
+          "dur": 4.5,
+          "beat": "Row 1: statement 1 and gold fact 1 on 'matches'"
+        },
+        {
+          "id": "s07c6",
           "text": "and the first two match.",
           "dur": 2.4,
           "beat": "Correct pill on row 1 on 'first'; row 2 with its Correct pill on 'two match'"
         },
         {
-          "id": "s07c5",
-          "text": "A statement is wrong when it contradicts a verified fact.",
-          "dur": 4.5,
-          "beat": "Row 3: answer fact 3 on 'wrong'"
+          "id": "s07c7",
+          "text": "It’s wrong when it contradicts one.",
+          "dur": 2.8,
+          "beat": "Row 3: statement 3 on 'contradicts'"
         },
         {
-          "id": "s07c6",
+          "id": "s07c8",
           "text": "The insurer’s handlers approve payments up to their own limit,",
           "dur": 4.5,
           "beat": "Gold fact 3 on 'handlers'"
         },
         {
-          "id": "s07c7",
+          "id": "s07c9",
           "text": "so a claims manager approving every payment is wrong.",
           "dur": 4.1,
           "beat": "Red Wrong pill on row 3 on 'wrong'"
         },
         {
-          "id": "s07c8",
-          "text": "A statement is made up when neither the verified facts",
-          "dur": 4.5,
-          "beat": "Rows 1 to 3 fade; row 4: answer fact 4 on 'made up'"
-        },
-        {
-          "id": "s07c9",
-          "text": "nor the client’s files support it, and no file mentions a fraud panel.",
-          "dur": 5.8,
-          "beat": "Empty gold slot 'No matching fact.' on 'support'; yellow Made up pill on 'fraud panel'"
-        },
-        {
           "id": "s07c10",
-          "text": "The fourth label runs the other way.",
+          "text": "Unsupported means nothing verified backs the statement,",
           "dur": 3.3,
-          "beat": "An arrow points from the gold set toward the answer on 'other way'"
+          "beat": "Row 4: statement 4 and the empty gold slot 'Nothing verified backs it.' on 'unsupported'"
         },
         {
           "id": "s07c11",
-          "text": "A verified fact is not found when the answer never mentions it,",
-          "dur": 5.3,
-          "beat": "Row 5: gold fact 4 and an empty answer slot on 'not found'"
+          "text": "and no file mentions a fraud panel.",
+          "dur": 3.3,
+          "beat": "Yellow Unsupported pill on row 4 on 'fraud panel'"
         },
         {
           "id": "s07c12",
-          "text": "and the summary never says the handler requests missing documents.",
-          "dur": 4.5,
-          "beat": "Not found pill on row 5 on 'missing documents'"
+          "text": "Then we run the check the other way, from the reference back",
+          "dur": 5.3,
+          "beat": "Rows fade; the arrow turns: 'Reference to answer' on 'other way'"
         },
         {
           "id": "s07c13",
-          "text": "Wrong and made up are the two ways this answer hallucinated,",
-          "dur": 4.9,
-          "beat": "Rows fade; tally: 'Hallucinated' with chips Wrong and Made up on 'hallucinated'"
+          "text": "to the answer, and give every verified fact one of three labels.",
+          "dur": 5.3,
+          "beat": "Gold facts 1 to 4 and the matching statements return; legend 'Found, contradicted or not found.' on 'three labels'"
         },
         {
           "id": "s07c14",
-          "text": "and not found is the way it fell short,",
+          "text": "Two are found, because the answer states them correctly.",
           "dur": 4.1,
-          "beat": "Tally: 'Incomplete' with chip Not found on 'fell short'"
+          "beat": "Found pills on rows 1 and 2 on 'found'"
         },
         {
           "id": "s07c15",
+          "text": "One is contradicted, by the claims manager statement.",
+          "dur": 3.7,
+          "beat": "Red Contradicted pill on row 3 on 'contradicted'"
+        },
+        {
+          "id": "s07c16",
+          "text": "And one is not found:",
+          "dur": 2.4,
+          "beat": "Empty statement slot 'Never mentioned.' on row 4 on 'not found'"
+        },
+        {
+          "id": "s07c17",
+          "text": "the answer never says the handler requests missing documents.",
+          "dur": 4.1,
+          "beat": "Not found pill on row 4 on 'missing documents'"
+        },
+        {
+          "id": "s07c18",
+          "text": "Wrong and unsupported statements are where this answer hallucinated,",
+          "dur": 4.1,
+          "beat": "Rows fade; 'Hallucinated' with chips Wrong and Unsupported on 'hallucinated'"
+        },
+        {
+          "id": "s07c19",
+          "text": "and the fact not found is where it fell short,",
+          "dur": 4.5,
+          "beat": "'Incomplete' with chip Not found on 'fell short'"
+        },
+        {
+          "id": "s07c20",
           "text": "which matters as much when the chief operating officer",
           "dur": 4.1,
           "beat": "A small figure, 'Chief operating officer', on 'chief operating officer'"
         },
         {
-          "id": "s07c16",
+          "id": "s07c21",
           "text": "needs the whole picture.",
           "dur": 2.0,
-          "beat": "Sentence 'Two correct, one wrong, one made up, one not found.' on 'whole picture'"
+          "beat": "Tile: 'Two statements are correct, one wrong and one unsupported.' and 'Two facts are found, one contradicted and one not found.' on 'whole picture'"
         }
       ]
     },
@@ -805,72 +829,54 @@
         },
         {
           "id": "s09c8",
-          "text": "Microsoft’s Well-Architected guidance",
-          "dur": 1.6,
-          "beat": "Source chip 'Microsoft Well-Architected, October 2025' on 'Well-Architected'"
+          "text": "Each catches failures the other can’t see,",
+          "dur": 3.3,
+          "beat": "A bracket joins the cards on 'each catches'; 'Different failures caught.' on 'failures'"
         },
         {
           "id": "s09c9",
-          "text": "on testing and evaluating AI workloads,",
-          "dur": 2.8,
-          "beat": "The chip completes 'Test and evaluate AI workloads' on 'evaluating'"
+          "text": "so a project needs both.",
+          "dur": 2.4,
+          "beat": "Pill 'Both are needed' on 'needs both'"
         },
         {
           "id": "s09c10",
-          "text": "updated in October twenty twenty-five,",
-          "dur": 2.4,
-          "beat": "Date line 'Updated 30 October 2025' under the chip on 'October'"
-        },
-        {
-          "id": "s09c11",
-          "text": "treats them as separate processes",
-          "dur": 2.4,
-          "beat": "Link between the cards labelled 'Separate processes' on 'separate'"
-        },
-        {
-          "id": "s09c12",
-          "text": "that use distinct datasets, and says they are coupled in practice.",
-          "dur": 4.9,
-          "beat": "'Distinct datasets' on 'distinct'; 'Coupled in practice' on 'coupled'"
-        },
-        {
-          "id": "s09c13",
           "text": "On the insurer’s project that means two sets of checks",
           "dur": 4.5,
           "beat": "Cards fade; pill 'Illustrative project' and a box 'Claims summary feature' on 'insurer's project'"
         },
         {
-          "id": "s09c14",
+          "id": "s09c11",
           "text": "on the same feature.",
           "dur": 2.0,
           "beat": "Two check lanes branch from the feature on 'same feature'"
         },
         {
-          "id": "s09c15",
+          "id": "s09c12",
           "text": "Unit tests confirm that the code fetches the correct claim files",
           "dur": 4.9,
           "beat": "Lane 1 'Unit tests' and 'Fetches the correct files.' on 'unit tests'"
         },
         {
-          "id": "s09c16",
+          "id": "s09c13",
           "text": "and returns the summary in the agreed format.",
           "dur": 3.7,
           "beat": "'Returns the agreed format.' with a tick on 'agreed format'"
         },
         {
-          "id": "s09c17",
+          "id": "s09c14",
           "text": "The gold set scores what the summary says.",
           "dur": 3.7,
           "beat": "Lane 2 'Gold set' and 'Scores what it says.' with a tick on 'scores'"
         },
         {
-          "id": "s09c18",
+          "id": "s09c15",
           "text": "A summary that passes both is one we can put",
           "dur": 4.5,
           "beat": "Both lanes join into an arrow on 'passes both'"
         },
         {
-          "id": "s09c19",
+          "id": "s09c16",
           "text": "in front of the chief operating officer.",
           "dur": 3.3,
           "beat": "The arrow reaches 'Chief operating officer' on 'chief operating officer'"
@@ -880,8 +886,8 @@
   ],
   "voice_notes": [
     "Conversational pace, an experienced Forward Deployed Engineer thinking aloud with a colleague. Plain sentences, no rush; let the sorting scene breathe.",
-    "\"Amarsingh\" is read \"Amar Singh\" (open decision W1-20, to confirm). \"FActScore\" is read \"fact score\". \"Deloitte\" and \"Frontier Airlines\" as usually spoken.",
-    "Numbers in words. Dates in spoken form, \"February twenty twenty-six\", \"October twenty twenty-five\". Percentages in words."
+    "\"Amarsingh\" is read \"Amar Singh\" (open decision W1-20, to confirm). \"FActScore\" is read \"fact score\". \"Frontier Airlines\" as usually spoken.",
+    "Numbers in words. Dates in spoken form, \"February twenty twenty-six\", \"April twenty twenty-six\". Percentages in words."
   ],
   "pronounce": {
     "Chroma": "Kroma",

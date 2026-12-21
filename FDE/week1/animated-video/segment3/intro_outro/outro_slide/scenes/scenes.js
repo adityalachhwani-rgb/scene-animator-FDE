@@ -2,7 +2,7 @@
  * Bottom-right 480 x 270 (x 1340-1836, y 740-1020) stays EMPTY for the speaker PIP. */
 (function () {
   const C = GL.C;
-  const CFG = {"points": [["Gaps become questions", "Each gap in a vague request is written down as an open question."], ["Record each stakeholder", "We note what each person wants in their own words, heard or guessed."], ["Interview as a routine", "Prepare, ask, listen, write it up the same day and send it back."], ["Questions that fit the gap", "Open, probing, quantifying and confirming questions each fill one gap."]], "known": "Sponsor question set", "unknown": "Any vague AI request", "q": {"p1": [0, 0.0], "p2": [1, 0.0], "p3": [3, 0.0], "p4": [5, 0.0], "known": [6, 0.0], "unknown": [7, 0.0], "output": [8, 0.0]}};
+  const CFG = {"points": [["Gaps become questions", "Each gap in a vague request is written down as an open question."], ["Said apart from assumed", "Stakeholders' own words are kept apart from our assumptions."], ["Interview as a routine", "Prepare, ask, listen, write it up the same day and send it back."], ["Questions that fit the gap", "Open, probing, quantifying and confirming questions each fill one gap."]], "known": "Sponsor question set", "unknown": "Any vague AI request", "q": {"p1": [0, 0.0], "p2": [1, 0.0], "p3": [3, 0.0], "p4": [5, 0.0], "known": [6, 0.0], "unknown": [7, 0.0], "output": [8, 0.0]}};
   const N = CFG.points.length;
   const ROW_X = 100, ROW_W = 1190, ROW_H = 140, GAP = 32;
   const ROW_Y0 = 225 + (4 - N) * (ROW_H + GAP) / 2;   // a three-card list sits centred on the same band

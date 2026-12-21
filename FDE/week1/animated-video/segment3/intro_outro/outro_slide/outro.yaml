@@ -1,4 +1,4 @@
-# Outro for Week 1, Video 3. DRAFT 1, awaiting script approval (not built).
+# Outro for Week 1, Video 3. DRAFT 1.1, awaiting script approval (not built).
 profile: fde
 module: Prompting, Discovery and Evaluations
 segment: 3
@@ -7,8 +7,8 @@ video_title: Finding the Real Problem Behind a Vague Request
 points:
   - head: Gaps become questions
     body: "Each gap in a vague request is written down as an open question."
-  - head: Record each stakeholder
-    body: "We note what each person wants in their own words, heard or guessed."
+  - head: Said apart from assumed
+    body: "Stakeholders' own words are kept apart from our assumptions."
   - head: Interview as a routine
     body: "Prepare, ask, listen, write it up the same day and send it back."
   - head: Questions that fit the gap
@@ -22,9 +22,9 @@ pronounce: {}
 cues:
   - text: "Every gap in a vague request becomes a written question."
     show: p1
-  - text: "We record what each stakeholder wants in their words,"
+  - text: "We record what each stakeholder actually said,"
     show: p2
-  - text: "marked as heard or as our guess."
+  - text: "and keep our own assumptions apart, marked to confirm."
   - text: "The sponsor interview runs the same way each time:"
     show: p3
   - text: "prepare, ask, listen, write it up and send it back."

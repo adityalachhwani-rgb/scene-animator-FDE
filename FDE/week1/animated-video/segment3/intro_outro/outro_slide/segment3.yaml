@@ -17,21 +17,21 @@ slides:
   items:
   - head: Gaps become questions
     body: Each gap in a vague request is written down as an open question.
-  - head: Record each stakeholder
-    body: We note what each person wants in their own words, heard or guessed.
+  - head: Said apart from assumed
+    body: Stakeholders' own words are kept apart from our assumptions.
   - head: Interview as a routine
     body: Prepare, ask, listen, write it up the same day and send it back.
   - head: Questions that fit the gap
     body: Open, probing, quantifying and confirming questions each fill one gap.
-  narration: 'Every gap in a vague request becomes a written question. We record what each stakeholder wants in their words, marked as heard or as our guess. The sponsor interview runs the same way each
-    time: prepare, ask, listen, write it up and send it back. Each kind of question fills one gap without assuming the answer. We built this for the insurer''s chief operating officer, and it fits any vague
-    AI request. The first meeting ends with fewer guesses and a list of what''s open.'
+  narration: 'Every gap in a vague request becomes a written question. We record what each stakeholder actually said, and keep our own assumptions apart, marked to confirm. The sponsor interview runs the
+    same way each time: prepare, ask, listen, write it up and send it back. Each kind of question fills one gap without assuming the answer. We built this for the insurer''s chief operating officer, and
+    it fits any vague AI request. The first meeting ends with fewer guesses and a list of what''s open.'
   cues:
   - text: Every gap in a vague request becomes a written question.
     beat: Principle card 1 rises in
-  - text: We record what each stakeholder wants in their words,
+  - text: We record what each stakeholder actually said,
     beat: Principle card 2 rises in
-  - text: marked as heard or as our guess.
+  - text: and keep our own assumptions apart, marked to confirm.
     beat: Holds the finished picture
   - text: 'The sponsor interview runs the same way each time:'
     beat: Principle card 3 rises in

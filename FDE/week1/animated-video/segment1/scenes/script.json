@@ -13,33 +13,9 @@
       "cues": [
         {
           "id": "s01c1",
-          "text": "Before the insurer’s claim files go anywhere near a model,",
-          "dur": 4.5,
-          "beat": "A stack of claim files appears left on 'claim files'; the model appears right on 'model'"
-        },
-        {
-          "id": "s01c2",
-          "text": "we need three answers.",
-          "dur": 2.0,
-          "beat": "Three empty answer slots fade in along the bottom on 'three answers'"
-        },
-        {
-          "id": "s01c3",
-          "text": "What does the model actually receive?",
-          "dur": 2.8,
-          "beat": "A page travels along the dotted path to the model; slot 1 fills 'What goes in?' on 'receive'"
-        },
-        {
-          "id": "s01c4",
-          "text": "How much can one request hold?",
-          "dur": 2.8,
-          "beat": "Slot 2 fills 'How much fits?' on 'how much'"
-        },
-        {
-          "id": "s01c5",
-          "text": "And does it give every part of a long file the same attention?",
-          "dur": 5.8,
-          "beat": "Slot 3 fills 'How well is it held?' on 'attention'"
+          "text": "Before the claim files go near a model, we need three answers.",
+          "dur": 5.3,
+          "beat": "Claim files appear left on 'claim files'; the model appears right on 'model' as a page travels to it; three answer slots and their questions ('What goes in?', 'How much fits?', 'How well is it held?') fill in turn on 'three answers'"
         }
       ]
     },
@@ -52,33 +28,21 @@
       "cues": [
         {
           "id": "s02c1",
-          "text": "So we answer those three questions in order.",
-          "dur": 3.7,
-          "beat": "Intro line and three number chips appear down the left on 'in order'; a connector joins them"
+          "text": "We’ll take them in order, starting with tokens, context window",
+          "dur": 4.5,
+          "beat": "Intro line on 'take them'; three number chips and their connector on 'in order'; item 1 and pill 'Token' on 'tokens'; pill 'Context window' on 'context window'"
         },
         {
           "id": "s02c2",
-          "text": "First, the words every limit is counted in:",
-          "dur": 3.7,
-          "beat": "Item 1 appears beside chip 1 on 'words'"
+          "text": "and maximum output, then how a long prompt is held,",
+          "dur": 4.5,
+          "beat": "Pill 'Maximum output' on 'maximum output'; item 2 on 'long prompt'"
         },
         {
           "id": "s02c3",
-          "text": "token, context window and maximum output.",
+          "text": "then when documents belong in one.",
           "dur": 2.8,
-          "beat": "Three term pills appear under item 1, each on its own word"
-        },
-        {
-          "id": "s02c4",
-          "text": "Then how well a model holds a long prompt.",
-          "dur": 4.1,
-          "beat": "Item 2 appears beside chip 2 on 'how well'"
-        },
-        {
-          "id": "s02c5",
-          "text": "And last, when the insurer’s documents belong in a prompt.",
-          "dur": 4.5,
-          "beat": "Item 3 appears beside chip 3 on 'documents'"
+          "beat": "Item 3 on 'documents'"
         }
       ]
     },
@@ -91,54 +55,36 @@
       "cues": [
         {
           "id": "s03c1",
-          "text": "Across the week we build four abilities, each on the one before.",
-          "dur": 5.3,
-          "beat": "Intro line; four empty steps of a staircase rise in on 'four abilities' and lift in turn on 'each on'"
+          "text": "Explaining how models behave is the first of four abilities,",
+          "dur": 4.5,
+          "beat": "Intro line and four empty steps rise on 'explaining'; step 1 fills on 'models behave'; ring and 'We start here' on 'first'; the steps lift in turn on 'four abilities'"
         },
         {
           "id": "s03c2",
-          "text": "We explain how a model behaves,",
-          "dur": 2.8,
-          "beat": "Step 1 fills: 'Explain how models behave' on 'behaves'"
+          "text": "followed by finding the real problem, defining success in a prompt,",
+          "dur": 4.9,
+          "beat": "Step 2 fills on 'real problem'; step 3 fills on 'defining success'"
         },
         {
           "id": "s03c3",
-          "text": "find the real problem behind a request,",
-          "dur": 3.3,
-          "beat": "Step 2 fills: 'Find the real problem' on 'real problem'"
-        },
-        {
-          "id": "s03c4",
-          "text": "write a prompt that says what success is,",
-          "dur": 3.7,
-          "beat": "Step 3 fills: 'Write a prompt that says what success is' on 'prompt'"
-        },
-        {
-          "id": "s03c5",
-          "text": "and check what comes back before anyone relies on it.",
-          "dur": 4.5,
-          "beat": "Step 4 fills on 'check'; a route line draws over the steps to a green 'An answer we can defend' on 'relies'"
-        },
-        {
-          "id": "s03c6",
-          "text": "Everything else rests on the first.",
-          "dur": 2.8,
-          "beat": "Step 1 is outlined and a 'We start here' pill appears under it on 'first'"
+          "text": "and checking the answer before anyone relies on it.",
+          "dur": 4.1,
+          "beat": "Step 4 fills on 'checking'; a route line draws over the steps on 'the answer'; green 'An answer we can defend' on 'relies'"
         }
       ]
     },
     {
       "id": "s04",
       "title": "Three words for what a model takes in",
-      "tagline": "Limits and charges are all counted in tokens",
+      "tagline": "Limits are counted in tokens",
       "bg": "bg-fde.png",
       "layout": "three_column",
       "cues": [
         {
           "id": "s04c1",
-          "text": "A model never sees words the way we do.",
-          "dur": 4.1,
-          "beat": "Column 1: the sentence 'Claims are too slow.' appears as plain text"
+          "text": "Explaining how a model behaves starts with what it receives.",
+          "dur": 4.5,
+          "beat": "Column 1: the sentence 'Claims are too slow.' appears as plain text on 'receives'"
         },
         {
           "id": "s04c2",
@@ -160,15 +106,15 @@
         },
         {
           "id": "s04c5",
-          "text": "yet limits and charges are all counted in tokens,",
-          "dur": 4.1,
+          "text": "yet limits are counted in tokens, and so is pay-per-token billing,",
+          "dur": 4.9,
           "beat": "Counter tile '6 tokens' appears on 'counted'"
         },
         {
           "id": "s04c6",
-          "text": "and every response from the model reports how many it used.",
-          "dur": 4.9,
-          "beat": "A code-style usage card 'usage  total_tokens: 6' appears on 'reports'"
+          "text": "and Azure OpenAI returns the count with each response.",
+          "dur": 4.1,
+          "beat": "A code-style usage card 'usage  total_tokens: 6' appears on 'returns'"
         },
         {
           "id": "s04c7",
@@ -190,13 +136,13 @@
         },
         {
           "id": "s04c10",
-          "text": "and Microsoft’s documentation adds that it is an upper limit",
-          "dur": 4.5,
+          "text": "and Microsoft describes it as an upper limit",
+          "dur": 3.7,
           "beat": "Label 'Upper limit' appears at the dashed line on 'upper limit'"
         },
         {
           "id": "s04c11",
-          "text": "and carries no promise of a response that long.",
+          "text": "that carries no promise of a reply that long.",
           "dur": 4.1,
           "beat": "The answer column rises only part way; label 'Actual answer' on 'no promise'"
         },
@@ -229,146 +175,158 @@
       "cues": [
         {
           "id": "s05c1",
-          "text": "Microsoft publishes these limits for each model it sells directly,",
-          "dur": 4.5,
-          "beat": "Source card 'Published limits, Microsoft Learn' appears top-left on 'publishes'"
+          "text": "Whether it fits depends on the model, and Microsoft lists the limits",
+          "dur": 5.3,
+          "beat": "Source card 'Azure OpenAI chat models, Microsoft Learn' appears top-left on 'lists'"
         },
         {
           "id": "s05c2",
-          "text": "and as of December twenty twenty-six they differ widely.",
-          "dur": 4.1,
-          "beat": "A token axis from zero to 1,100,000 draws across on 'differ widely'"
+          "text": "of the models it sells directly, as of December twenty twenty-six.",
+          "dur": 4.9,
+          "beat": "A token axis from zero to 1,100,000 draws across on 'December'"
         },
         {
           "id": "s05c3",
-          "text": "Context windows run from about one hundred twenty-eight thousand",
-          "dur": 4.1,
-          "beat": "Row 'Context window' appears on 'context windows'; its bar starts at 128,000 on 'one hundred'"
+          "text": "For the Azure OpenAI chat models on that list, windows run from about",
+          "dur": 5.8,
+          "beat": "Row 'Context window' appears on 'windows'"
         },
         {
           "id": "s05c4",
-          "text": "tokens to just over one million, and the cap on output runs",
-          "dur": 5.3,
-          "beat": "The context bar grows to 1,050,000 on 'one million'"
+          "text": "one hundred twenty-eight thousand tokens to just over one million,",
+          "dur": 4.5,
+          "beat": "The context bar starts at 128,000 on 'one hundred'; it grows to 1,050,000 on 'one million'"
         },
         {
           "id": "s05c5",
-          "text": "from about four thousand to one hundred twenty-eight thousand.",
+          "text": "and the caps on output from about four thousand",
           "dur": 4.1,
-          "beat": "Row 'Max output' bar from 4,096 to 128,000 on 'four thousand', same scale"
+          "beat": "Row 'Max output' on 'caps on output'; its bar starts at 4,096 on 'four thousand', same scale"
         },
         {
           "id": "s05c6",
-          "text": "The same page warns that input and output allowances",
-          "dur": 4.1,
-          "beat": "Caution badge on 'warns'"
+          "text": "to about one hundred thirty-one thousand.",
+          "dur": 2.8,
+          "beat": "The output bar grows to 131,072 and its label '4,096 to 131,072' appears on 'one hundred'"
         },
         {
           "id": "s05c7",
-          "text": "cannot always be used together, so we budget each request ourselves.",
+          "text": "The same page warns that input and output limits can’t always",
           "dur": 4.9,
-          "beat": "Caution text 'Input and output limits are not additive.' on 'together'; phase 1 fades on 'so we budget'"
+          "beat": "Caution badge on 'warns'"
         },
         {
           "id": "s05c8",
-          "text": "Take an illustrative window of one hundred twenty-eight thousand.",
+          "text": "be used together, and that the output cap reserves no room,",
+          "dur": 4.9,
+          "beat": "Caution text 'Input and output limits are not additive.' on 'used together'; second caution 'The output cap reserves no room.' on 'reserves'"
+        },
+        {
+          "id": "s05c9",
+          "text": "so we budget each request ourselves.",
+          "dur": 2.8,
+          "beat": "Phase 1 fades on 'budget'"
+        },
+        {
+          "id": "s05c10",
+          "text": "Take an illustrative window of one hundred twenty-eight thousand,",
           "dur": 4.1,
           "beat": "Grey pill 'Illustrative' on 'illustrative'; an empty window bar 'Window 128,000 tokens' and the row label 'Plan' on 'window'"
         },
         {
-          "id": "s05c9",
+          "id": "s05c11",
+          "text": "one size among many on that list.",
+          "dur": 3.3,
+          "beat": "Grey label 'One size among many.' appears beside the window label on 'one size'"
+        },
+        {
+          "id": "s05c12",
           "text": "Our instructions take two thousand tokens,",
           "dur": 2.8,
           "beat": "Navy sliver 'Instructions 2,000' at the left of the window on 'instructions'"
         },
         {
-          "id": "s05c10",
+          "id": "s05c13",
           "text": "and the insurer’s claim files take sixty thousand,",
           "dur": 3.7,
           "beat": "Blue block 'Claim files 60,000' grows across the window on 'claim files'"
         },
         {
-          "id": "s05c11",
+          "id": "s05c14",
           "text": "so the input is sixty-two thousand.",
           "dur": 2.8,
           "beat": "A bracket over both blocks with 'Input 62,000' on 'input'"
         },
         {
-          "id": "s05c12",
-          "text": "Next we reserve room for the answer.",
-          "dur": 3.3,
-          "beat": "A dashed outline marks the next ten thousand tokens on 'reserve'"
-        },
-        {
-          "id": "s05c13",
-          "text": "Setting the maximum output to ten thousand",
-          "dur": 3.3,
-          "beat": "The outline fills light blue, 'Reserved for the answer 10,000', on 'ten thousand'"
-        },
-        {
-          "id": "s05c14",
-          "text": "keeps that much of the window free for the reply.",
-          "dur": 4.5,
-          "beat": "The reserved block takes a navy outline on 'free'"
-        },
-        {
           "id": "s05c15",
+          "text": "Next we leave room for the answer.",
+          "dur": 3.3,
+          "beat": "A dashed outline marks the next ten thousand tokens on 'leave room'"
+        },
+        {
+          "id": "s05c16",
+          "text": "We set the maximum output to ten thousand",
+          "dur": 3.7,
+          "beat": "The outline fills light blue, 'Room for the answer 10,000', on 'ten thousand'"
+        },
+        {
+          "id": "s05c17",
+          "text": "and keep that much of the window free ourselves.",
+          "dur": 4.1,
+          "beat": "The answer block takes a navy outline on 'free'"
+        },
+        {
+          "id": "s05c18",
           "text": "Input plus reserve comes to seventy-two thousand,",
           "dur": 3.3,
           "beat": "A bracket under input and reserve with 'Input + reserve 72,000' on 'seventy-two'"
         },
         {
-          "id": "s05c16",
+          "id": "s05c19",
           "text": "which leaves fifty-six thousand as remaining room.",
           "dur": 3.3,
           "beat": "Green area 'Remaining 56,000' fills the rest of the window on 'fifty-six'"
         },
         {
-          "id": "s05c17",
-          "text": "That is the plan.",
-          "dur": 2.0,
-          "beat": "Nothing new enters; the plan row holds"
-        },
-        {
-          "id": "s05c18",
+          "id": "s05c20",
           "text": "Capacity is what the window can hold,",
           "dur": 3.3,
           "beat": "Below, a second empty bar on the same scale, row label 'Usage', caption 'Capacity 128,000' on 'capacity'"
         },
         {
-          "id": "s05c19",
+          "id": "s05c21",
           "text": "and usage is what one call actually spends.",
           "dur": 3.7,
           "beat": "The word 'Usage' turns navy on 'usage'"
         },
         {
-          "id": "s05c20",
+          "id": "s05c22",
           "text": "Say the reply comes back at three thousand tokens.",
           "dur": 4.1,
-          "beat": "Usage bar: input 62,000 fills, then a narrow 'Out 3,000' block on 'three thousand'"
+          "beat": "Usage bar: input 62,000 fills on 'reply', then a narrow 'Out 3,000' block on 'three thousand'"
         },
         {
-          "id": "s05c21",
-          "text": "The usage report shows sixty-two thousand in and three thousand out,",
+          "id": "s05c23",
+          "text": "The usage record shows sixty-two thousand in and three thousand out,",
           "dur": 4.9,
-          "beat": "A code card 'usage: input 62,000, output 3,000' appears right on 'usage report'"
+          "beat": "A code card 'usage  input 62,000  output 3,000' appears right on 'usage record'"
         },
         {
-          "id": "s05c22",
+          "id": "s05c24",
           "text": "so it used sixty-five thousand of one hundred twenty-eight thousand.",
           "dur": 4.5,
           "beat": "Label 'Used 65,000 of 128,000' at the end of the usage bar on 'sixty-five'"
         },
         {
-          "id": "s05c23",
-          "text": "Per-token pricing charges for the tokens a call uses,",
-          "dur": 4.1,
-          "beat": "Label 'Billed on tokens used' under the usage bar on 'pricing'"
+          "id": "s05c25",
+          "text": "On pay-per-token deployments, the bill follows that number,",
+          "dur": 3.7,
+          "beat": "Label 'Pay-per-token deployments bill on usage.' under the usage bar on 'bill'"
         },
         {
-          "id": "s05c24",
-          "text": "so usage is the number we track on every run.",
-          "dur": 4.5,
+          "id": "s05c26",
+          "text": "so usage is what we track on every run.",
+          "dur": 4.1,
           "beat": "Green tick on the usage card on 'track'"
         }
       ]
@@ -388,14 +346,14 @@
         },
         {
           "id": "s06c2",
-          "text": "are different things, and the insurer’s files show why.",
-          "dur": 4.1,
-          "beat": "A long file strip 'Insurer's claim files, 60,000 tokens' draws across on 'insurer's files'"
+          "text": "are different things, and the insurer’s claim files show why.",
+          "dur": 4.5,
+          "beat": "A long file strip 'Insurer's claim files, 60,000 tokens' draws across on 'claim files'"
         },
         {
           "id": "s06c3",
-          "text": "Say the bundle holds an illustrative rule on its middle pages:",
-          "dur": 4.9,
+          "text": "Say they hold an illustrative rule on their middle pages:",
+          "dur": 4.5,
           "beat": "Grey pill 'Illustrative' on 'illustrative'; the middle pages of the strip turn navy on 'middle pages'"
         },
         {
@@ -424,66 +382,42 @@
         },
         {
           "id": "s06c8",
-          "text": "Researchers saw this pattern in twenty twenty-four,",
-          "dur": 3.3,
-          "beat": "Phase 1 fades; source chip 'Transactions of the ACL, 2024' and chart axes appear on 'researchers'"
+          "text": "A Stanford-led team reported this pattern in twenty twenty-four.",
+          "dur": 4.1,
+          "beat": "Phase 1 fades; source chip 'Transactions of the ACL, 2024' on 'reported'; chart axes draw on 'twenty twenty-four'"
         },
         {
           "id": "s06c9",
-          "text": "in a study published in the Transactions of the Association",
-          "dur": 4.5,
-          "beat": "Axis labels 'Start', 'Middle', 'End' and the axis title fade in on 'study'"
+          "text": "Across the models they tested, answers were most accurate",
+          "dur": 4.1,
+          "beat": "Axis labels 'Start', 'Middle', 'End', 'Accuracy' on 'models they tested'; a passage marker at the start on 'tested'"
         },
         {
           "id": "s06c10",
-          "text": "for Computational Linguistics.",
-          "dur": 1.6,
-          "beat": "Nothing new; axes hold"
+          "text": "with the relevant passage at the start or the end of a long input,",
+          "dur": 6.2,
+          "beat": "The marker slides from start to end on 'relevant passage'; high point at the start on 'start'; high point at the end on 'the end'"
         },
         {
           "id": "s06c11",
-          "text": "They tested models with the answer placed",
-          "dur": 3.3,
-          "beat": "A passage marker appears at the start of the position axis on 'tested'"
+          "text": "and fell when it sat in the middle, right where our rule sits.",
+          "dur": 5.8,
+          "beat": "The U-shaped curve draws on 'fell'; caution badge and 'Lower' at the dip on 'middle'; a navy page 'Insurer's rule' under the dip on 'our rule'"
         },
         {
           "id": "s06c12",
-          "text": "at different points in a long input.",
-          "dur": 3.3,
-          "beat": "The marker slides from start to end on 'different points'"
-        },
-        {
-          "id": "s06c13",
-          "text": "Accuracy was highest with the answer at the start or the end,",
-          "dur": 5.3,
-          "beat": "High point at the start on 'start'; high point at the end on 'end'"
-        },
-        {
-          "id": "s06c14",
-          "text": "and it fell when the answer sat in the middle.",
+          "text": "The model has the capacity to read the whole file,",
           "dur": 4.5,
-          "beat": "The U-shaped curve draws on 'fell'; caution badge and 'Lower' at the dip on 'middle'"
-        },
-        {
-          "id": "s06c15",
-          "text": "That is exactly where the insurer’s rule sits.",
-          "dur": 3.7,
-          "beat": "A navy page 'Insurer's rule' appears under the dip on 'insurer's rule'"
-        },
-        {
-          "id": "s06c16",
-          "text": "So a model that can read a whole file has the capacity,",
-          "dur": 5.3,
           "beat": "'Fits in the window' cross-fades to 'Capacity: yes' on 'capacity'"
         },
         {
-          "id": "s06c17",
+          "id": "s06c13",
           "text": "and we still have no evidence about its attention.",
           "dur": 4.1,
           "beat": "'Used well?' cross-fades to 'Attention: unknown' on 'attention'"
         },
         {
-          "id": "s06c18",
+          "id": "s06c14",
           "text": "We find out by testing with the key facts placed in the middle.",
           "dur": 5.8,
           "beat": "The marker moves to the middle on 'testing'; tile 'Test with the key facts in the middle.' on 'middle'"
@@ -499,79 +433,61 @@
       "cues": [
         {
           "id": "s07c1",
-          "text": "Position is one effect, and the length of the input is another.",
-          "dur": 5.3,
-          "beat": "Chip 'Position' (light) on 'position'; chip 'Length' (navy) on 'length'"
+          "text": "The longer the input, the worse that middle can get for some models.",
+          "dur": 5.8,
+          "beat": "Chip 'Length' (navy) on 'longer'; chip 'Position' (light) on 'middle'"
         },
         {
           "id": "s07c2",
-          "text": "In July twenty twenty-five the company Chroma tested eighteen models",
+          "text": "A preprint from May twenty twenty-six, still awaiting peer review,",
           "dur": 4.5,
-          "beat": "Study card 'Chroma, July 2025' on 'Chroma'; pill 'Eighteen models' on 'eighteen'"
+          "beat": "Card 'Preprint, May 2026' on 'preprint'; caution 'Not peer reviewed' on 'peer review'"
         },
         {
           "id": "s07c3",
-          "text": "and found answers grew less reliable as the input got longer,",
-          "dur": 4.9,
-          "beat": "A reliability line draws downward on 'less reliable'; axis label 'Input length' on 'longer'"
-        },
-        {
-          "id": "s07c4",
-          "text": "even when the task stayed the same.",
-          "dur": 3.3,
-          "beat": "Pill 'Same task' on 'same'"
-        },
-        {
-          "id": "s07c5",
-          "text": "A May twenty twenty-six preprint, still awaiting peer review,",
-          "dur": 4.1,
-          "beat": "Phase 1 fades; card 'Preprint, May 2026' on 'May'; caution 'Not peer reviewed' on 'peer review'"
-        },
-        {
-          "id": "s07c6",
           "text": "tested nine models on school maths and science questions.",
           "dur": 4.1,
           "beat": "Card 'Nine models, school maths and science' on 'nine'"
         },
         {
-          "id": "s07c7",
-          "text": "Moving the question from the end to the middle at sixty-four thousand",
-          "dur": 5.3,
-          "beat": "Rows 'Older model' and 'Newer relative' on 'middle'; heading 'End to middle, at 64,000 tokens' on 'sixty-four'"
+          "id": "s07c4",
+          "text": "With the question moved from the end to the middle,",
+          "dur": 4.5,
+          "beat": "Heading 'End to middle, at 64,000 tokens' and row 'Older model' on 'end to the middle'"
         },
         {
-          "id": "s07c8",
-          "text": "tokens cost one older model eighty-eight points,",
-          "dur": 3.3,
+          "id": "s07c5",
+          "text": "an older model lost eighty-eight points at sixty-four thousand tokens,",
+          "dur": 4.5,
           "beat": "Older model's bar grows to 88 points on 'eighty-eight'"
         },
         {
+          "id": "s07c6",
+          "text": "and for models like that one, the drop grew with input length.",
+          "dur": 5.3,
+          "beat": "Caution line 'For such models, the drop grew with input length.' on 'grew'"
+        },
+        {
+          "id": "s07c7",
+          "text": "Three of four newer models stayed within six points,",
+          "dur": 4.1,
+          "beat": "Line '3 of 4 newer models stayed within 6 points.' with a green tick on 'three of four'"
+        },
+        {
+          "id": "s07c8",
+          "text": "yet different filler text brought the losses back for all four.",
+          "dur": 4.9,
+          "beat": "Caution badge on 'filler'; 'Another filler brought losses back for all 4.' on 'back'"
+        },
+        {
           "id": "s07c9",
-          "text": "and a newer relative thirty-two.",
-          "dur": 2.4,
-          "beat": "Newer relative's bar grows to 32 points, same scale, on 'thirty-two'"
+          "text": "The effect depends on the model and on what surrounds the question,",
+          "dur": 5.3,
+          "beat": "Study fades; tile 'The effect depends on the model and the surrounding text.' on 'depends'"
         },
         {
           "id": "s07c10",
-          "text": "Three of four newer models stayed within six points,",
-          "dur": 4.1,
-          "beat": "Line '3 of 4 newer models: within 6 points' with a green tick on 'three of four'"
-        },
-        {
-          "id": "s07c11",
-          "text": "yet a different filler brought the losses back for all four.",
-          "dur": 4.9,
-          "beat": "Caution badge on 'filler'; 'Other filler: losses return for all 4' on 'back'"
-        },
-        {
-          "id": "s07c12",
-          "text": "So the effect depends on the model and on what surrounds the question,",
-          "dur": 5.8,
-          "beat": "Phase 2 fades; tile 'The effect depends on the model and the surrounding text.' on 'depends'"
-        },
-        {
-          "id": "s07c13",
-          "text": "and only a test on the insurer’s own files tells us how ours behaves.",
+          "text": "so only a test on the insurer’s own files tells us how ours behaves.",
           "dur": 6.2,
           "beat": "A claim-file icon with a question mark appears beside the tile on 'insurer's own files'"
         }
@@ -739,60 +655,72 @@
         },
         {
           "id": "s09c8",
-          "text": "Poor scans and tangled formatting reach the model as noise.",
+          "text": "Scanned pages reach a text model as whatever extraction recovers,",
           "dur": 4.5,
-          "beat": "Cell 3 'Poor scans': a jagged noisy page and the body sentence on 'noise'"
+          "beat": "Cell 3 'Poor scans': a jagged noisy page on 'scanned pages'"
         },
         {
           "id": "s09c9",
+          "text": "so a poor scan or a tangled table arrives as noise.",
+          "dur": 4.9,
+          "beat": "Cell 3 body 'Poor extraction reaches the model as noise.' on 'noise'"
+        },
+        {
+          "id": "s09c10",
           "text": "Confidential material raises the question of who can see what we send,",
           "dur": 5.3,
           "beat": "Cell 4 'Confidential and costly': a padlock on 'confidential'"
         },
         {
-          "id": "s09c10",
+          "id": "s09c11",
           "text": "and Microsoft’s data privacy page",
           "dur": 2.4,
           "beat": "Grid fades out; privacy panel heading 'Microsoft data privacy page' on 'privacy page'"
         },
         {
-          "id": "s09c11",
+          "id": "s09c12",
           "text": "for models it sells directly says that",
           "dur": 3.3,
           "beat": "Date line 'Updated 15 December 2026' under the heading"
         },
         {
-          "id": "s09c12",
+          "id": "s09c13",
           "text": "prompts and completions are not available to other customers",
           "dur": 4.1,
           "beat": "Row 1 with green tick: 'Not available to other customers.'"
         },
         {
-          "id": "s09c13",
+          "id": "s09c14",
           "text": "or to model providers, and are not used to train foundation models",
           "dur": 5.3,
           "beat": "Row 2: 'Not available to model providers.'; row 3 starts: 'Not used to train foundation models'"
         },
         {
-          "id": "s09c14",
+          "id": "s09c15",
           "text": "without the client’s permission.",
           "dur": 2.0,
           "beat": "Row 3 completes '...without permission.' with its tick"
         },
         {
-          "id": "s09c15",
-          "text": "Cost and waiting time grow with every token on every call,",
-          "dur": 4.9,
-          "beat": "Panel fades; a page stack growing beside two bars 'Cost' and 'Waiting time' that grow with it"
-        },
-        {
           "id": "s09c16",
-          "text": "so a prompt stuffed with paperwork is slow and dear each time it runs,",
-          "dur": 6.2,
-          "beat": "Row 'Stuffed prompt': three call chips, each with a long cost bar, on 'each time'"
+          "text": "On pay-per-token deployments, each extra token adds to the cost,",
+          "dur": 4.5,
+          "beat": "Panel fades; a page stack grows beside the bar 'Cost, pay per token' that grows with it on 'extra token'"
         },
         {
           "id": "s09c17",
+          "text": "and a long prompt adds to the wait, though a long answer adds more.",
+          "dur": 6.2,
+          "beat": "The 'Waiting time' bar grows on 'wait'"
+        },
+        {
+          "id": "s09c18",
+          "text": "Stuffed with paperwork, a prompt is slow and dear each time it runs,",
+          "dur": 5.8,
+          "beat": "Row 'Stuffed prompt': three call chips, each with a long cost bar, on 'each time'"
+        },
+        {
+          "id": "s09c19",
           "text": "and a focused prompt is quicker and cheaper on every call.",
           "dur": 4.9,
           "beat": "Row 'Focused prompt': three call chips with short bars on 'focused'"
@@ -802,10 +730,10 @@
   ],
   "voice_notes": [
     "Conversational pace, an experienced instructor thinking aloud with a colleague. Plain sentences, no rush; let the arithmetic in the budget scene breathe.",
-    "Numbers in words. Dates in spoken form, \"July twenty twenty-five\". \"Chroma\" is read KROH-muh. \"Microsoft Foundry\" in full. \"Transactions of the Association for Computational Linguistics\" in full."
+    "Numbers in words. Dates in spoken form, \"December twenty twenty-six\". \"Microsoft Foundry\" in full. \"Azure OpenAI\" is read Azure Open A I. \"Stanford-led\" as written."
   ],
   "pronounce": {
-    "Chroma": "Kroma"
+    "OpenAI": "Open A I"
   },
   "edge_voice": "en-US-AndrewMultilingualNeural",
   "edge_rate": "-10%"

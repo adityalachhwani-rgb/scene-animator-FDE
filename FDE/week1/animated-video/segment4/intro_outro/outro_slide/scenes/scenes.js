@@ -2,7 +2,7 @@
  * Bottom-right 480 x 270 (x 1340-1836, y 740-1020) stays EMPTY for the speaker PIP. */
 (function () {
   const C = GL.C;
-  const CFG = {"points": [["Sort what we hear", "Observed, told and assumed each earn a different amount of trust."], ["Slow is a symptom", "We branch the possible causes and treat each one as a hypothesis."], ["Say what would refute it", "A hypothesis names what confirms it, what refutes it and our confidence."], ["Ask for a baseline", "Before any change, the client's own records show where we start."]], "known": "Second review guess", "unknown": "Any slow process", "q": {"p1": [0, 0.0], "p2": [2, 0.0], "p3": [4, 0.0], "p4": [6, 0.0], "known": [7, 0.0], "unknown": [8, 0.0], "output": [9, 0.0]}};
+  const CFG = {"points": [["Sort what we hear", "Observed, told and assumed each earn a different amount of trust."], ["Slow is a symptom", "Several causes could explain it, and each stays a hypothesis."], ["Name the evidence", "A hypothesis says what evidence would support or challenge it."], ["Ask for a baseline", "Before any change, the client's own records show where we start."]], "known": "Second review guess", "unknown": "Any slow process", "q": {"p1": [0, 0.0], "p2": [2, 0.0], "p3": [3, 0.0], "p4": [5, 0.0], "known": [6, 0.0], "unknown": [7, 0.0], "output": [8, 0.0]}};
   const N = CFG.points.length;
   const ROW_X = 100, ROW_W = 1190, ROW_H = 140, GAP = 32;
   const ROW_Y0 = 225 + (4 - N) * (ROW_H + GAP) / 2;   // a three-card list sits centred on the same band

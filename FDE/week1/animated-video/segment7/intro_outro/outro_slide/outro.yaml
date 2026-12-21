@@ -1,4 +1,4 @@
-# Outro for Week 1, Video 7. DRAFT 1, awaiting script approval (not built).
+# Outro for Week 1, Video 7. DRAFT 1.1, awaiting script approval (not built).
 profile: fde
 module: Prompting, Discovery and Evaluations
 segment: 7
@@ -6,9 +6,9 @@ video_title: Scoring Answers Against Verified Facts
 
 points:
   - head: Precision and recall
-    body: "Precision checks what the answer said, recall checks what it missed."
-  - head: Count each error once
-    body: "A wrong statement counts once as wrong and its fact once as contradicted."
+    body: "Precision checks the statements made; recall checks the verified facts."
+  - head: One counting rule
+    body: "A fact the answer gets wrong counts once, as Contradicted."
   - head: Pass marks follow risk
     body: "The client agrees the pass mark for each use before the run."
   - head: Labels point to fixes
@@ -20,11 +20,11 @@ unknown: "Any client gold set"
 pronounce: {}
 
 cues:
-  - text: "Precision is the share of what the answer said that is correct,"
+  - text: "Precision is the share of the answer's statements that are correct,"
     show: p1
-  - text: "and recall, the share of verified facts it found."
+  - text: "and recall, the share of verified facts the answer found."
   - text: "Each catches a different failure."
-  - text: "A wrong statement counts once, and its fact counts once,"
+  - text: "A fact the answer gets wrong counts once, as Contradicted,"
     show: p2
   - text: "and one run proves little."
   - text: "The pass mark follows the risk, agreed before the run,"

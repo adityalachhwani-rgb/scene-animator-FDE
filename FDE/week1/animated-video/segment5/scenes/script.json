@@ -13,33 +13,27 @@
       "cues": [
         {
           "id": "s01c1",
-          "text": "The prompt about slow claims comes straight from",
-          "dur": 3.7,
-          "beat": "Prompt box with the vague prompt appears centre on 'prompt'"
+          "text": "On this project, we design that prompt,",
+          "dur": 3.3,
+          "beat": "Designer figure 'We design the prompt.' appears left on 'we design'; prompt box with the vague prompt and an arrow from the designer on 'prompt'"
         },
         {
           "id": "s01c2",
-          "text": "the insurer’s chief operating officer, typed as an instruction,",
-          "dur": 4.1,
-          "beat": "COO figure appears left on 'chief operating officer'; bubble 'Claims are too slow.' on 'typed'"
+          "text": "working from what discovery finds in the interviews",
+          "dur": 3.7,
+          "beat": "Pill 'Discovery' appears under the designer with an arrow up into the designer on 'discovery'; chip 'Interviews' on 'interviews'"
         },
         {
           "id": "s01c3",
-          "text": "and it is the one we rewrite.",
+          "text": "and reading we do before we build.",
           "dur": 3.3,
-          "beat": "A dashed empty card labelled 'Rewrite' appears beneath the prompt box on 'rewrite'"
+          "beat": "Chip 'Reading' appears beside 'Interviews' on 'reading'"
         },
         {
           "id": "s01c4",
-          "text": "So the first question is a practical one:",
-          "dur": 3.7,
-          "beat": "The prompt box takes a blue outline on 'practical'"
-        },
-        {
-          "id": "s01c5",
-          "text": "what would a model have to guess before it could answer it?",
+          "text": "First, though, it’s worth seeing what a model would have to guess.",
           "dur": 5.3,
-          "beat": "Model figure appears right on 'model' with an arrow from the prompt to it; a '?' over the arrow and 'What must it guess?' on 'guess'"
+          "beat": "Model figure appears right on 'model' with an arrow from the prompt; a '?' over the arrow and 'What must it guess?' on 'guess'"
         }
       ]
     },
@@ -52,39 +46,27 @@
       "cues": [
         {
           "id": "s02c1",
-          "text": "So we remove those guesses in the order a careful engineer would.",
-          "dur": 5.3,
-          "beat": "Intro 'In this segment we will:' on 'guesses'; four number chips appear down the left on 'order'"
+          "text": "We’ll define the three headings and who decides them,",
+          "dur": 4.1,
+          "beat": "Intro 'In this segment we will:' and four number chips on 'define'; item 1 on 'three headings'"
         },
         {
           "id": "s02c2",
-          "text": "First we name the three decisions a prompt has to make,",
-          "dur": 4.9,
-          "beat": "Item 1 appears beside chip 1 on 'three decisions'"
+          "text": "then see what a model guesses without them.",
+          "dur": 3.7,
+          "beat": "Item 2 appears beside chip 2 on 'guesses'"
         },
         {
           "id": "s02c3",
-          "text": "and then we see what leaving them open costs us.",
-          "dur": 4.5,
-          "beat": "Item 2 appears beside chip 2 on 'leaving them open'"
-        },
-        {
-          "id": "s02c4",
-          "text": "Next we write each decision for the insurer’s prompt,",
-          "dur": 4.1,
+          "text": "After that we write each one for the insurer, compare the two prompts,",
+          "dur": 5.8,
           "beat": "Item 3 appears beside chip 3 on 'write'"
         },
         {
-          "id": "s02c5",
-          "text": "and we finish by judging an answer",
-          "dur": 3.3,
-          "beat": "Item 4 appears beside chip 4 on 'judging'"
-        },
-        {
-          "id": "s02c6",
-          "text": "and placing the prompt in a model call.",
-          "dur": 3.7,
-          "beat": "A connector draws down through the four chips on 'model call'"
+          "id": "s02c4",
+          "text": "judge an answer, and place the prompt in a model call.",
+          "dur": 4.9,
+          "beat": "Item 4 appears beside chip 4 on 'judge'; a connector draws down through the chips on 'model call'"
         }
       ]
     },
@@ -117,19 +99,19 @@
           "id": "s03c4",
           "text": "the person who asked for the work, would recognise as their own.",
           "dur": 5.3,
-          "beat": "A small 'Sponsor' person chip appears under the Goal body on 'asked for the work'"
+          "beat": "A small 'Sponsor' chip appears under the Goal body on 'asked for the work'"
         },
         {
           "id": "s03c5",
-          "text": "The context gives the model what it cannot know alone:",
+          "text": "The context gives the model what it can’t know alone:",
           "dur": 4.5,
-          "beat": "Column 2 fills: head 'Context' on 'context', body on 'cannot know'"
+          "beat": "Column 2 fills: head 'Context' on 'context', body on 'know alone'"
         },
         {
           "id": "s03c6",
-          "text": "who the answer is for, the situation, the facts we have verified,",
-          "dur": 5.3,
-          "beat": "Three small chips under the Context body: Reader on 'who', Facts on 'verified'"
+          "text": "who the answer is for, the facts we’ve verified,",
+          "dur": 4.1,
+          "beat": "Chips under the Context body: Reader on 'who', Facts on 'verified'"
         },
         {
           "id": "s03c7",
@@ -145,32 +127,50 @@
         },
         {
           "id": "s03c9",
-          "text": "The pattern is ours, and the advice behind it is widely shared.",
-          "dur": 5.3,
-          "beat": "Row label 'What vendor prompting guides advise' appears below the columns on 'advice'"
+          "text": "All three are decisions, made by whoever designs the prompt.",
+          "dur": 4.5,
+          "beat": "Band under the columns: designer figure and 'The person designing the prompt decides all three.' on 'designs the prompt'"
         },
         {
           "id": "s03c10",
-          "text": "Microsoft’s, OpenAI’s and Google’s prompting guides all ask",
+          "text": "On this project that’s us, working from discovery,",
           "dur": 3.7,
-          "beat": "Three publisher names appear on the row label line on 'Microsoft', 'OpenAI', 'Google'"
+          "beat": "Pill 'That is us, from discovery.' in the band on 'us'"
         },
         {
           "id": "s03c11",
-          "text": "for clear instructions, relevant context and a stated format.",
-          "dur": 4.1,
-          "beat": "Advice tiles under Goal on 'clear instructions', under Context on 'relevant context', under Success on 'stated format'"
+          "text": "and the model doesn’t choose any of them.",
+          "dur": 3.7,
+          "beat": "'The model does not choose them.' with a stop badge in the band on 'choose'"
         },
         {
           "id": "s03c12",
-          "text": "Anthropic’s guidance goes further and asks for success criteria,",
-          "dur": 4.1,
-          "beat": "Second advice tile under Success: 'Success criteria first (Anthropic)' on 'success criteria'"
+          "text": "Vendor guidance points the same way.",
+          "dur": 2.8,
+          "beat": "Row label 'What vendor prompting guides ask for' appears on 'vendor guidance'"
         },
         {
           "id": "s03c13",
-          "text": "and a way to test against them, before we refine any prompt.",
-          "dur": 5.3,
+          "text": "OpenAI’s and Google’s prompting guides ask for clear instructions,",
+          "dur": 4.1,
+          "beat": "Publisher pills OpenAI and Google on their words; advice tile under Goal 'Clear instructions.' on 'clear instructions'"
+        },
+        {
+          "id": "s03c14",
+          "text": "relevant context and a stated format.",
+          "dur": 2.8,
+          "beat": "Advice tiles under Context on 'relevant context' and under Success on 'stated format'"
+        },
+        {
+          "id": "s03c15",
+          "text": "Anthropic’s goes further and asks for success criteria,",
+          "dur": 3.7,
+          "beat": "Publisher pill Anthropic on 'Anthropic'; second line of the Success tile 'Plus criteria and a test (Anthropic).' on 'success criteria'"
+        },
+        {
+          "id": "s03c16",
+          "text": "and a way to test them, before anyone refines a prompt.",
+          "dur": 4.9,
           "beat": "The Success column takes a blue outline on 'test'"
         }
       ]
@@ -184,123 +184,111 @@
       "cues": [
         {
           "id": "s04c1",
-          "text": "A model reading that one sentence meets four gaps,",
-          "dur": 4.1,
-          "beat": "Prompt box with the vague prompt appears at the top on 'sentence'; four empty gap tiles and connectors below on 'four gaps'"
+          "text": "Leave those three decisions open,",
+          "dur": 2.4,
+          "beat": "Prompt box with the vague prompt appears at the top on 'decisions'"
         },
         {
           "id": "s04c2",
-          "text": "and it fills each one with a guess of its own.",
-          "dur": 4.9,
-          "beat": "A small model figure labelled 'Model' beside the box on 'fills'; '?' marks appear in the four tiles on 'guess'"
+          "text": "and a model reading that one sentence meets four gaps,",
+          "dur": 4.5,
+          "beat": "Model figure beside the box on 'model'; four empty gap tiles and connectors below on 'four gaps'"
         },
         {
           "id": "s04c3",
+          "text": "filling each one with a guess of its own.",
+          "dur": 4.1,
+          "beat": "'?' marks appear in the four tiles on 'guess'"
+        },
+        {
+          "id": "s04c4",
           "text": "It has to guess what slow is measured against:",
           "dur": 4.1,
           "beat": "Gap 1 fills: 'Slow against what?' on 'slow'"
         },
         {
-          "id": "s04c4",
+          "id": "s04c5",
           "text": "a target, last year, or another insurer.",
           "dur": 3.3,
           "beat": "Three grey options appear under gap 1 on 'a target', 'last year', 'another insurer'"
         },
         {
-          "id": "s04c5",
+          "id": "s04c6",
           "text": "It has to guess which files count, and which pages of them,",
           "dur": 5.3,
           "beat": "Gap 2 fills: 'Which files and pages?' on 'which files'"
         },
         {
-          "id": "s04c6",
+          "id": "s04c7",
           "text": "who reads the answer and in what form,",
           "dur": 3.7,
           "beat": "Gap 3 fills: 'Who reads it, in what form?' on 'who reads'"
         },
         {
-          "id": "s04c7",
+          "id": "s04c8",
           "text": "and what to do when the files say nothing.",
           "dur": 4.1,
           "beat": "Gap 4 fills: 'What if the files say nothing?' on 'say nothing'"
         },
         {
-          "id": "s04c8",
-          "text": "Researchers at Carnegie Mellon University studied exactly this",
-          "dur": 3.7,
-          "beat": "Phase 1 fades; study card 'Carnegie Mellon University researchers' appears left on 'Carnegie Mellon'"
-        },
-        {
           "id": "s04c9",
-          "text": "in a preprint posted in May twenty twenty-five",
-          "dur": 3.7,
-          "beat": "Card line 'Preprint, May 2025' on 'preprint'"
+          "text": "Guesses like these don’t hold still.",
+          "dur": 2.8,
+          "beat": "The gaps fade out on 'guesses'"
         },
         {
           "id": "s04c10",
-          "text": "and revised in April twenty twenty-six.",
-          "dur": 2.8,
-          "beat": "Card line 'Revised April 2026' on 'revised'"
+          "text": "Researchers at Carnegie Mellon University",
+          "dur": 2.4,
+          "beat": "Study card 'Carnegie Mellon University' appears left on 'Carnegie Mellon'"
         },
         {
           "id": "s04c11",
-          "text": "Testing several versions of two model families,",
-          "dur": 3.3,
-          "beat": "Card line 'Versions of two model families' on 'two model families'"
+          "text": "tested this on versions of two model families,",
+          "dur": 3.7,
+          "beat": "Card lines 'Versions of two model families, GPT-4o and Llama 3' on 'two model families'"
         },
         {
           "id": "s04c12",
-          "text": "they found that prompts which left requirements unstated",
+          "text": "in a preprint revised in April twenty twenty-six.",
           "dur": 3.7,
-          "beat": "Chart frame with axis label 'Relative chance a result got worse' appears right; row 'Stated' with its bar on 'requirements'"
+          "beat": "Card line 'Preprint, revised April 2026' on 'preprint'"
         },
         {
           "id": "s04c13",
-          "text": "were about twice as likely to get worse",
-          "dur": 3.7,
-          "beat": "Row 'Left unstated' bar grows to twice the length on 'twice'; label 'About twice as likely'"
+          "text": "Prompts that left requirements unstated",
+          "dur": 2.4,
+          "beat": "Chart 'Relative chance a result got worse' appears right with the 'Requirement stated' bar on 'requirements'"
         },
         {
           "id": "s04c14",
-          "text": "when the model or the prompt changed.",
-          "dur": 3.3,
-          "beat": "Caption under the bars 'after a model or prompt change' on 'changed'"
+          "text": "were about twice as likely to get worse",
+          "dur": 3.7,
+          "beat": "Bar 'Requirement left unstated' grows to twice the length on 'twice'; label 'About twice as likely'"
         },
         {
           "id": "s04c15",
-          "text": "Simply listing every requirement did not reliably fix it.",
-          "dur": 4.1,
-          "beat": "Caution badge and 'Listing every requirement did not reliably fix it.' on 'listing'"
+          "text": "when the model or the prompt changed,",
+          "dur": 3.3,
+          "beat": "Chart subtitle 'after a model or prompt change (stated = 1)' on 'changed'"
         },
         {
           "id": "s04c16",
-          "text": "A separate preprint on text classification, first posted",
+          "text": "and listing every requirement didn’t reliably fix it.",
           "dur": 3.7,
-          "beat": "Phase 2 fades; a second study card 'Text classification preprint' appears on 'text classification'"
+          "beat": "Caution badge and 'Listing every requirement did not reliably fix it.' on 'listing'"
         },
         {
           "id": "s04c17",
-          "text": "in February twenty twenty-six, found that results varied more",
-          "dur": 4.1,
-          "beat": "Card line 'February 2026'; a scatter of dots widens on 'varied more'"
+          "text": "For the insurer, a prompt that works today can drift tomorrow,",
+          "dur": 4.9,
+          "beat": "Band 'A prompt that works today can drift tomorrow, so we state and test.' on 'drift'"
         },
         {
           "id": "s04c18",
-          "text": "when prompts left the task underspecified.",
-          "dur": 2.8,
-          "beat": "Label 'Underspecified prompts: wider spread' on 'underspecified'"
-        },
-        {
-          "id": "s04c19",
-          "text": "For the insurer, a prompt that works today can drift tomorrow,",
-          "dur": 4.9,
-          "beat": "Tile 'A prompt that works today can drift tomorrow.' on 'drift'"
-        },
-        {
-          "id": "s04c20",
           "text": "so we choose which requirements to state, and then we test.",
           "dur": 4.9,
-          "beat": "Green tick beside 'State, then test.' on 'test'"
+          "beat": "Green tick at the end of the band on 'test'"
         }
       ]
     },
@@ -313,7 +301,7 @@
       "cues": [
         {
           "id": "s05c1",
-          "text": "Context is where most of the writing lives,",
+          "text": "Choosing what to state starts with the context,",
           "dur": 3.7,
           "beat": "Four empty cell frames fade in on 'context'"
         },
@@ -321,41 +309,41 @@
           "id": "s05c2",
           "text": "and each piece is there because something goes wrong without it.",
           "dur": 4.9,
-          "beat": "The frames hold; a faint 'Context' label sits above the grid on 'each piece'"
+          "beat": "Label 'Four parts of the context' above the grid on 'each piece'"
         },
         {
           "id": "s05c3",
           "text": "We say who the answer is for, because a note for the regulator",
           "dur": 5.8,
-          "beat": "Cell 1 fills: head 'Audience' on 'who the answer is for'"
+          "beat": "Cell 1 fills: head 'Audience' on 'who the answer is for'; chip 'Regulator' on 'regulator'"
         },
         {
           "id": "s05c4",
           "text": "and a note for a claims handler are different pieces of writing.",
           "dur": 5.3,
-          "beat": "Two small reader chips 'Regulator' and 'Claims handler' appear in cell 1 on 'regulator' and 'claims handler'"
+          "beat": "Chip 'Claims handler' in cell 1 on 'claims handler'"
         },
         {
           "id": "s05c5",
-          "text": "We supply the facts we have verified and the pages it may use,",
+          "text": "The facts we’ve verified and the pages the model may use come next,",
           "dur": 5.8,
           "beat": "Cell 2 fills: head 'Facts and material' on 'facts'"
         },
         {
           "id": "s05c6",
-          "text": "so it works from the client’s own pages.",
+          "text": "so it works from the client’s own material.",
           "dur": 3.7,
-          "beat": "Two page icons appear in cell 2 on 'client's own pages'"
+          "beat": "Two page icons appear in cell 2 on 'own material'"
         },
         {
           "id": "s05c7",
-          "text": "We state constraints, such as using only the supplied text",
+          "text": "Constraints keep it inside the lines: only the supplied text,",
           "dur": 4.5,
           "beat": "Cell 3 fills: head 'Constraints' on 'constraints'"
         },
         {
           "id": "s05c8",
-          "text": "and keeping the answer to a stated length.",
+          "text": "and an answer kept to a stated length.",
           "dur": 3.7,
           "beat": "A length bar with an end stop appears in cell 3 on 'stated length'"
         },
@@ -367,33 +355,39 @@
         },
         {
           "id": "s05c10",
-          "text": "to answer not found when the pages do not say.",
-          "dur": 4.5,
+          "text": "to answer not found when the pages don’t say.",
+          "dur": 4.1,
           "beat": "Chip 'not found' appears in cell 4 on 'not found'"
         },
         {
           "id": "s05c11",
-          "text": "Microsoft’s prompt engineering guide recommends that out",
-          "dur": 3.3,
-          "beat": "Source caption fades in at the bottom on 'Microsoft'"
+          "text": "Microsoft’s Foundry guidance on system messages,",
+          "dur": 2.8,
+          "beat": "Source caption naming the Microsoft Learn page fades in at the bottom on 'Microsoft'"
         },
         {
           "id": "s05c12",
-          "text": "as a way to help a model avoid false answers.",
-          "dur": 4.5,
-          "beat": "Cell 4 takes a blue outline on 'false answers'"
+          "text": "updated in December twenty twenty-six,",
+          "dur": 2.4,
+          "beat": "Caption date 'updated 16 December 2026' appears on 'December'"
         },
         {
           "id": "s05c13",
-          "text": "It reduces them and guarantees nothing,",
-          "dur": 2.8,
-          "beat": "Caution badge and 'Reduces false answers; guarantees nothing.' under the grid on 'guarantees nothing'"
+          "text": "recommends that kind of fallback.",
+          "dur": 2.4,
+          "beat": "Cell 4 takes a blue outline on 'fallback'"
         },
         {
           "id": "s05c14",
+          "text": "It also says instructions like these aren’t a complete solution,",
+          "dur": 4.5,
+          "beat": "Caution badge and 'A fallback helps, and it still needs testing.' under the grid on 'complete solution'"
+        },
+        {
+          "id": "s05c15",
           "text": "which is why every answer still gets checked.",
           "dur": 3.7,
-          "beat": "Green tick beside 'Every answer is checked.' on 'checked'"
+          "beat": "Green tick beside 'Every answer is still checked.' on 'checked'"
         }
       ]
     },
@@ -499,141 +493,147 @@
     {
       "id": "s07",
       "title": "The insurer’s prompt, rewritten",
-      "tagline": "The same request, with its goal, context and success stated",
+      "tagline": "The same request, heading by heading, before and after",
       "bg": "bg-fde.png",
       "layout": "two_card",
       "cues": [
         {
           "id": "s07c1",
-          "text": "With those pieces in hand, we can rewrite the insurer’s prompt",
-          "dur": 4.9,
-          "beat": "Left card 'As typed' with the vague prompt appears on 'insurer's prompt'"
+          "text": "With the context and the criteria settled,",
+          "dur": 3.3,
+          "beat": "Row heads 'Goal', 'Context', 'Success' appear down the left on 'settled'"
         },
         {
           "id": "s07c2",
-          "text": "and compare it with the one we started from.",
-          "dur": 4.1,
-          "beat": "Right card frame 'Rewritten with GCS' appears on 'compare'"
+          "text": "we can rewrite the insurer’s prompt and compare it with the original,",
+          "dur": 5.3,
+          "beat": "Column head 'The rewrite' on 'rewrite'; the typed prompt strip and column head 'The original' on 'original'"
         },
         {
           "id": "s07c3",
-          "text": "The rewrite is illustrative, and it holds no facts about the insurer.",
-          "dur": 5.3,
-          "beat": "Grey pill 'Illustrative' on the right card header on 'illustrative'"
+          "text": "heading by heading.",
+          "dur": 1.6,
+          "beat": "Empty cells for both columns fade in on 'heading'"
         },
         {
           "id": "s07c4",
-          "text": "The goal comes first: list the stages a claim passes through,",
-          "dur": 4.9,
-          "beat": "Goal block: head pill 'Goal' on 'goal'; first line on 'list the stages'"
+          "text": "The rewrite is illustrative, and it holds no facts about the insurer.",
+          "dur": 5.3,
+          "beat": "Grey pill 'Illustrative' beside 'The rewrite' on 'illustrative'"
         },
         {
           "id": "s07c5",
-          "text": "as the attached files describe them,",
-          "dur": 2.8,
-          "beat": "Goal line 1 completes on 'attached files'"
+          "text": "The original asks why claims are slow,",
+          "dur": 3.3,
+          "beat": "Original goal cell: 'Asks why claims are slow.' on 'why claims'"
         },
         {
           "id": "s07c6",
-          "text": "and say where the files themselves report delay.",
+          "text": "a question with no answer we could check.",
           "dur": 3.7,
-          "beat": "Goal line 2 on 'report delay'"
+          "beat": "Original goal cell: 'No answer we could check.' on 'no answer'"
         },
         {
           "id": "s07c7",
-          "text": "The context follows: the answer is for the chief operating officer",
-          "dur": 4.9,
-          "beat": "Context block: head pill on 'context'; line 1 on 'chief operating officer'"
+          "text": "Our goal asks for the stages a claim passes through,",
+          "dur": 4.5,
+          "beat": "Arrow into the rewrite goal cell on 'our goal'; line 'List the stages a claim passes through,' on 'stages'"
         },
         {
           "id": "s07c8",
-          "text": "early in the engagement, the model may use only the pages we attach,",
-          "dur": 5.8,
-          "beat": "Context line 2 on 'only the pages'"
+          "text": "as the attached files describe them, and where they report delay.",
+          "dur": 4.9,
+          "beat": "Line 'as the attached files describe them,' on 'attached files'; 'and say where the files report delay.' on 'report delay'"
         },
         {
           "id": "s07c9",
-          "text": "and it answers not found when they do not say.",
-          "dur": 4.5,
-          "beat": "'not found' in the Context block lights on 'not found'"
+          "text": "For context, the original offers only these claim files.",
+          "dur": 4.1,
+          "beat": "Original context cell: 'These claim files, and nothing else.' on 'these claim files'"
         },
         {
           "id": "s07c10",
-          "text": "The success criteria close it: every statement cites its page,",
-          "dur": 4.5,
-          "beat": "Success block: head pill on 'success criteria'; line 1 on 'cites its page'"
+          "text": "The rewrite names the reader, the chief operating officer,",
+          "dur": 4.1,
+          "beat": "Arrow into the rewrite context cell on 'names'; line 'For the chief operating officer.' on 'reader'"
         },
         {
           "id": "s07c11",
-          "text": "unsupported statements go on a list marked unknown,",
-          "dur": 3.7,
-          "beat": "Success line 2 on 'listed as unknown'"
+          "text": "allows only the attached pages,",
+          "dur": 2.4,
+          "beat": "Line 'Use only the attached pages.' on 'only the attached'"
         },
         {
           "id": "s07c12",
-          "text": "and the answer fits on one page.",
-          "dur": 3.3,
-          "beat": "'One page' lights on 'one page'"
+          "text": "and asks for not found when they don’t say.",
+          "dur": 4.1,
+          "beat": "Line 'If they do not say, answer not found.' on 'not found'"
         },
         {
           "id": "s07c13",
-          "text": "The rewrite asks a smaller question than the original,",
-          "dur": 4.1,
-          "beat": "Left card note 'Asks why, with nothing to check against.' on 'original'"
+          "text": "On success, the original is silent.",
+          "dur": 2.8,
+          "beat": "Original success cell: 'Nothing stated.' on 'silent'"
         },
         {
           "id": "s07c14",
-          "text": "and that is deliberate, because it is a question we can check.",
-          "dur": 5.3,
-          "beat": "Green tick and 'A question we can check' on the right header on 'check'"
+          "text": "Ours requires every statement to cite its page,",
+          "dur": 3.7,
+          "beat": "Arrow into the rewrite success cell on 'ours'; line 'Every statement cites its page.' on 'cite'"
         },
         {
           "id": "s07c15",
-          "text": "Each part also has a home in discovery, the interviews and reading",
-          "dur": 5.3,
-          "beat": "Left card fades; card 'What discovery supplies' appears in its place on 'discovery'"
+          "text": "puts unsupported statements on a list marked unknown,",
+          "dur": 3.7,
+          "beat": "Line 'Unsupported statements go on a list marked unknown.' on 'marked unknown'"
         },
         {
           "id": "s07c16",
-          "text": "we do before we build anything.",
-          "dur": 2.8,
-          "beat": "Card subhead 'Interviews and reading, before building' on 'before anything'"
+          "text": "and keeps the answer to one page.",
+          "dur": 3.3,
+          "beat": "Line 'The answer fits on one page.' on 'one page'"
         },
         {
           "id": "s07c17",
-          "text": "What slow means to the sponsor sharpens the goal.",
-          "dur": 4.1,
-          "beat": "Row 1 'Still needed: [what slow means to the sponsor]' and an arrow into the Goal block on 'sharpens the goal'"
+          "text": "We made each of those choices, and discovery is where they come from.",
+          "dur": 5.8,
+          "beat": "The original's cells fade on 'we made'; column head changes to 'What discovery supplies' on 'discovery'"
         },
         {
           "id": "s07c18",
-          "text": "The files the client agrees to share become the context.",
-          "dur": 4.5,
-          "beat": "Row 2 '[the claim files the client will share]' and an arrow into the Context block on 'become the context'"
+          "text": "What slow means to the sponsor sharpens the goal,",
+          "dur": 4.1,
+          "beat": "Dashed cell '[What slow means to the sponsor]' in the goal row on 'sharpens the goal'"
         },
         {
           "id": "s07c19",
-          "text": "How the sponsor wants findings presented shapes success.",
-          "dur": 3.7,
-          "beat": "Row 3 '[how the sponsor wants findings shown]' and an arrow into the Success block on 'shapes success'"
+          "text": "the files the client agrees to share become the context,",
+          "dur": 4.5,
+          "beat": "Dashed cell '[The claim files the client agrees to share]' in the context row on 'become the context'"
         },
         {
           "id": "s07c20",
-          "text": "Until discovery supplies them, they sit in the prompt",
-          "dur": 4.1,
-          "beat": "Bracketed placeholder chips appear inside each block on 'sit in the prompt'"
+          "text": "and the way the sponsor wants findings presented shapes success.",
+          "dur": 4.5,
+          "beat": "Dashed cell '[How the sponsor wants findings presented]' in the success row on 'shapes success'"
         },
         {
           "id": "s07c21",
-          "text": "as marked placeholders, and the prompt tells the model",
+          "text": "Until discovery supplies them, they sit in the prompt",
           "dur": 4.1,
-          "beat": "Bracketed chips take a dashed outline on 'marked placeholders'"
+          "beat": "Bracketed placeholder tags appear on the top edge of each rewrite cell on 'sit in the prompt'"
         },
         {
           "id": "s07c22",
+          "text": "as marked placeholders, and the prompt tells the model",
+          "dur": 4.1,
+          "beat": "The tags take a dashed outline on 'marked placeholders'"
+        },
+        {
+          "id": "s07c23",
           "text": "to leave them alone.",
           "dur": 2.0,
-          "beat": "The three placeholder chips pulse once on 'leave them alone'; the finished comparison holds"
+          "beat": "The three tags pulse once on 'leave them alone'; the finished comparison holds"
         }
       ]
     },
@@ -863,7 +863,7 @@
   "voice_notes": [
     "Conversational pace, an experienced engineer explaining to a colleague. Plain sentences, no rush; let the rewritten prompt breathe.",
     "GCS is read as the letters G C S. \"Goal, Context and Success\" is read in full on first use. Carnegie Mellon University in full. Microsoft Foundry, Azure AI Foundry, OpenAI and Anthropic as spoken.",
-    "Dates in spoken form, \"May twenty twenty-five\". No figures beyond \"about twice as likely\"."
+    "Dates in spoken form, \"April twenty twenty-six\". No figures beyond \"about twice as likely\"."
   ],
   "pronounce": {
     "Chroma": "Kroma",

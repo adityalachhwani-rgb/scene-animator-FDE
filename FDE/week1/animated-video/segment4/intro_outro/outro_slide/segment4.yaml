@@ -18,32 +18,30 @@ slides:
   - head: Sort what we hear
     body: Observed, told and assumed each earn a different amount of trust.
   - head: Slow is a symptom
-    body: We branch the possible causes and treat each one as a hypothesis.
-  - head: Say what would refute it
-    body: A hypothesis names what confirms it, what refutes it and our confidence.
+    body: Several causes could explain it, and each stays a hypothesis.
+  - head: Name the evidence
+    body: A hypothesis says what evidence would support or challenge it.
   - head: Ask for a baseline
     body: Before any change, the client's own records show where we start.
-  narration: Every note is something we observed, were told or assumed, and each earns its own level of trust. Slow is a symptom, so we branch the possible causes and keep each one a hypothesis. Each says
-    what would confirm it and what would refute it, and stays a guess until evidence arrives. Then we ask for a baseline from the client's records. We tested this on the insurer's second review, and it
-    carries over to any slow process. A cause gets reported once the evidence backs it.
+  narration: Every note is something we observed, were told or assumed, and each earns its own level of trust. Slow is a symptom, and several causes could sit behind it. For one of them we write the evidence
+    that would support it and the evidence that would challenge it. Then we ask for a baseline from the client's records. We framed the insurer's second review this way, and it carries over to any slow
+    process. Now a guess comes with what would support or challenge it.
   cues:
   - text: Every note is something we observed, were told or assumed,
     beat: Principle card 1 rises in
   - text: and each earns its own level of trust.
     beat: Holds the finished picture
-  - text: Slow is a symptom, so we branch the possible causes
+  - text: Slow is a symptom, and several causes could sit behind it.
     beat: Principle card 2 rises in
-  - text: and keep each one a hypothesis.
-    beat: Holds the finished picture
-  - text: Each says what would confirm it and what would refute it,
+  - text: For one of them we write the evidence that would support it
     beat: Principle card 3 rises in
-  - text: and stays a guess until evidence arrives.
+  - text: and the evidence that would challenge it.
     beat: Holds the finished picture
   - text: Then we ask for a baseline from the client's records.
     beat: Principle card 4 rises in
-  - text: We tested this on the insurer's second review,
+  - text: We framed the insurer's second review this way,
     beat: The known card (Second review guess) appears top right
   - text: and it carries over to any slow process.
     beat: A dotted arrow leads down to a stack of cards labelled Any slow process
-  - text: A cause gets reported once the evidence backs it.
+  - text: Now a guess comes with what would support or challenge it.
     beat: All cards get a blue outline and a green check lands on the stack

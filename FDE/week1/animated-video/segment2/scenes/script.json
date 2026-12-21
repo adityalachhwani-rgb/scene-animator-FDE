@@ -13,204 +13,174 @@
       "cues": [
         {
           "id": "s01c1",
-          "text": "Each of those questions has a number behind it,",
-          "dur": 4.1,
-          "beat": "Three question pills appear down the left on 'questions': same answer, thinking, cost"
+          "text": "Of those three questions, reasoning comes first,",
+          "dur": 3.3,
+          "beat": "Three question pills appear down the left on 'questions'; the middle pill, 'Does more reasoning help?', takes a blue ring on 'reasoning'"
         },
         {
           "id": "s01c2",
-          "text": "and the thinking question comes first,",
-          "dur": 2.8,
-          "beat": "The middle pill, 'Would thinking help?', takes a blue ring on 'thinking'"
+          "text": "since a reasoning model generates tokens the answer never shows.",
+          "dur": 4.5,
+          "beat": "A model appears right on 'model'; dashed hidden-token chips appear above it on 'never shows'"
         },
         {
           "id": "s01c3",
-          "text": "since a model that thinks spends tokens we never see.",
-          "dur": 4.5,
-          "beat": "A model appears right on 'model'; dashed hidden-token chips appear above it on 'never see'"
-        },
-        {
-          "id": "s01c4",
-          "text": "Those hidden tokens change how much fits in one request,",
-          "dur": 4.5,
+          "text": "Those hidden tokens change what fits in one request,",
+          "dur": 4.1,
           "beat": "Effect tile 'How much fits' appears under the model on 'fits'"
         },
         {
-          "id": "s01c5",
-          "text": "what each answer costs,",
-          "dur": 2.0,
-          "beat": "Effect tile 'What it costs' appears on 'costs'"
-        },
-        {
-          "id": "s01c6",
-          "text": "and how many times we can afford to test it.",
+          "id": "s01c4",
+          "text": "what it costs, and how often we can test it.",
           "dur": 4.5,
-          "beat": "Effect tile 'How often we test' appears on 'test'"
+          "beat": "Effect tile 'What it costs' on 'costs'; 'How often we test' on 'test'"
         }
       ]
     },
     {
       "id": "s02",
       "title": "What we will cover",
-      "tagline": "Thinking, variation, price, then the design decision",
+      "tagline": "Reasoning, variation, price, then the design decision",
       "bg": "bg-fde.png",
       "layout": "agenda",
       "cues": [
         {
           "id": "s02c1",
-          "text": "So we take these questions in the order the arithmetic needs them.",
-          "dur": 5.3,
-          "beat": "Intro line on 'questions'; four number chips on 'order'"
+          "text": "The terms come first, since the arithmetic needs them.",
+          "dur": 4.1,
+          "beat": "Intro line and four number chips on 'terms'; item 1 appears beside chip 1 on 'come first'"
         },
         {
           "id": "s02c2",
-          "text": "First come the words for a model that thinks and its hidden work.",
-          "dur": 5.8,
-          "beat": "Item 1 appears beside chip 1 on 'words'"
-        },
-        {
-          "id": "s02c3",
-          "text": "Then we ask why one request can return different answers,",
-          "dur": 4.5,
+          "text": "Then we see why one prompt gives different answers,",
+          "dur": 4.1,
           "beat": "Item 2 appears beside chip 2 on 'different answers'"
         },
         {
-          "id": "s02c4",
-          "text": "which decides how we test anything.",
-          "dur": 2.8,
-          "beat": "Chip 2 pulses once on 'test'"
-        },
-        {
-          "id": "s02c5",
-          "text": "With both in hand, we price one request for the insurer,",
-          "dur": 4.9,
+          "id": "s02c3",
+          "text": "price one claims request with and without reasoning,",
+          "dur": 3.7,
           "beat": "Item 3 appears beside chip 3 on 'price'"
         },
         {
-          "id": "s02c6",
-          "text": "and then ask whether one well-written prompt already does the job.",
-          "dur": 4.9,
+          "id": "s02c4",
+          "text": "and decide when one well-written prompt is enough.",
+          "dur": 3.7,
           "beat": "Item 4 appears beside chip 4 on 'prompt'"
         }
       ]
     },
     {
       "id": "s03",
-      "title": "Three words for a model that thinks",
-      "tagline": "Hidden working, billed as output and held in the window",
+      "title": "Three terms for reasoning models",
+      "tagline": "Hidden tokens that are counted, billed and held in the window",
       "bg": "bg-fde.png",
       "layout": "three_column",
       "cues": [
         {
           "id": "s03c1",
-          "text": "Some models work through a problem before they answer.",
-          "dur": 4.1,
-          "beat": "Column 1: a model with a looping thought path on 'work through'"
+          "text": "A reasoning model generates extra tokens before it writes a reply.",
+          "dur": 4.9,
+          "beat": "Column 1: head 'Reasoning model' and a model on 'reasoning model'; a looping path on 'extra tokens'"
         },
         {
           "id": "s03c2",
-          "text": "Microsoft calls them reasoning models,",
-          "dur": 2.4,
-          "beat": "Head pill 'Reasoning model' and its sentence on 'reasoning models'"
-        },
-        {
-          "id": "s03c3",
-          "text": "and the working happens in reasoning tokens that the model generates",
-          "dur": 4.9,
+          "text": "These are reasoning tokens,",
+          "dur": 2.0,
           "beat": "Column 2: head 'Reasoning tokens'; four token chips fill a frame on 'reasoning tokens'"
         },
         {
+          "id": "s03c3",
+          "text": "and the visible reply we receive never shows them.",
+          "dur": 4.1,
+          "beat": "A solid 'Visible reply' block on 'visible reply'; the chips turn dashed with 'Hidden' on 'never shows'"
+        },
+        {
           "id": "s03c4",
-          "text": "before it writes the visible reply.",
+          "text": "Yet they’re billed as output tokens",
           "dur": 2.8,
-          "beat": "A solid 'Visible reply' block appears after the chips on 'visible reply'"
+          "beat": "Tag 'Billed as output' under the chips on 'billed'"
         },
         {
           "id": "s03c5",
-          "text": "Those tokens never appear in the message we receive,",
-          "dur": 4.1,
-          "beat": "The four chips turn dashed and a 'Hidden' label appears on 'never appear'"
-        },
-        {
-          "id": "s03c6",
-          "text": "yet Microsoft’s documentation says they are billed as output tokens",
-          "dur": 4.5,
-          "beat": "Tag 'Billed as output' appears under the chips on 'billed'"
-        },
-        {
-          "id": "s03c7",
-          "text": "and they take up space in the context window.",
-          "dur": 4.1,
+          "text": "and take space in the context window,",
+          "dur": 3.3,
           "beat": "The frame outline turns blue with label 'Context window' on 'context window'"
         },
         {
-          "id": "s03c8",
-          "text": "Each response reports how many were spent, so we can count them.",
-          "dur": 5.3,
+          "id": "s03c6",
+          "text": "as Microsoft documents for its Azure OpenAI reasoning models.",
+          "dur": 4.1,
+          "beat": "Grey scope label 'For Azure OpenAI reasoning models.' on 'Azure OpenAI'"
+        },
+        {
+          "id": "s03c7",
+          "text": "Each response reports how many were generated.",
+          "dur": 3.3,
           "beat": "A code chip 'reasoning_tokens' appears on 'reports'"
         },
         {
+          "id": "s03c8",
+          "text": "A parameter called reasoning effort sets how much reasoning",
+          "dur": 4.1,
+          "beat": "Column 3: head 'Reasoning effort' on 'reasoning effort'; a vertical scale draws on 'how much'"
+        },
+        {
           "id": "s03c9",
-          "text": "A setting called reasoning effort tells the model",
-          "dur": 3.7,
-          "beat": "Column 3: head 'Reasoning effort' on 'reasoning effort'"
+          "text": "the model applies, and its values run from none to max,",
+          "dur": 4.9,
+          "beat": "Value labels none to max appear up the scale on 'none'"
         },
         {
           "id": "s03c10",
-          "text": "how much of that working to do.",
-          "dur": 3.3,
-          "beat": "A vertical effort scale draws on 'how much'"
-        },
-        {
-          "id": "s03c11",
-          "text": "The documented values run from none up to extra high and a maximum,",
-          "dur": 5.8,
-          "beat": "Value labels none to max appear down the scale on 'none'"
-        },
-        {
-          "id": "s03c12",
-          "text": "and each model accepts only some of them.",
+          "text": "though each model accepts only some of them.",
           "dur": 3.7,
           "beat": "Caption 'Accepted values vary by model.' on 'only some'"
         },
         {
-          "id": "s03c13",
+          "id": "s03c11",
+          "text": "A higher setting generally produces more reasoning tokens.",
+          "dur": 3.7,
+          "beat": "An upward arrow beside the scale, 'More tokens', on 'more reasoning'"
+        },
+        {
+          "id": "s03c12",
           "text": "For a first estimate, Microsoft suggests reserving at least",
           "dur": 4.1,
           "beat": "Bottom tile appears on 'reserving'"
         },
         {
-          "id": "s03c14",
+          "id": "s03c13",
           "text": "twenty-five thousand tokens for reasoning and the answer together,",
           "dur": 4.1,
           "beat": "The tile's figure '25,000 tokens' lights on 'twenty-five'"
         },
         {
-          "id": "s03c15",
-          "text": "then tuning that room once we see what our prompts really use.",
-          "dur": 5.3,
+          "id": "s03c14",
+          "text": "then tuning that once we see what our prompts really use.",
+          "dur": 4.9,
           "beat": "Pill 'Then tune to real usage.' appears on 'tuning'"
         }
       ]
     },
     {
       "id": "s04",
-      "title": "Answering directly or thinking first",
-      "tagline": "Thinking adds tokens and time that vary by request",
+      "title": "Answering directly or reasoning first",
+      "tagline": "Reasoning adds tokens and time that vary by request",
       "bg": "bg-fde.png",
       "layout": "two_card",
       "cues": [
         {
           "id": "s04c1",
-          "text": "So thinking first changes the trade we make on every call.",
-          "dur": 4.9,
+          "text": "Reasoning tokens change the trade we make on every call.",
+          "dur": 4.5,
           "beat": "Two empty card frames fade in on 'trade'"
         },
         {
           "id": "s04c2",
           "text": "A model that answers directly usually responds quickly,",
           "dur": 3.7,
-          "beat": "Left card: head 'Answers directly' and a short time bar on 'answers directly'"
+          "beat": "Left card: head 'Answers directly' on 'answers directly'; a short time bar on 'quickly'"
         },
         {
           "id": "s04c3",
@@ -220,99 +190,69 @@
         },
         {
           "id": "s04c4",
-          "text": "A model that thinks first spends extra tokens and extra time",
+          "text": "A reasoning model spends extra tokens and time before its reply.",
           "dur": 4.9,
-          "beat": "Right card: head 'Thinks first'; a longer time bar on 'extra time'"
+          "beat": "Right card: head 'Reasoning first' on 'reasoning model'; a longer time bar on 'time'; dashed chips before the reply block on 'before'"
         },
         {
           "id": "s04c5",
-          "text": "before it writes anything.",
-          "dur": 2.0,
-          "beat": "Right: dashed hidden chips appear before the reply block on 'before'"
-        },
-        {
-          "id": "s04c6",
-          "text": "Microsoft notes that one request can spend anywhere",
+          "text": "Microsoft notes that one request can use anywhere",
           "dur": 3.7,
           "beat": "Right: an empty range bar for reasoning tokens on 'one request'"
         },
         {
-          "id": "s04c7",
+          "id": "s04c6",
           "text": "from a few hundred to tens of thousands of reasoning tokens,",
           "dur": 4.9,
           "beat": "Range ends 'A few hundred' and 'Tens of thousands' on their words"
         },
         {
-          "id": "s04c8",
+          "id": "s04c7",
           "text": "depending on how hard the problem is.",
           "dur": 3.3,
           "beat": "Caption 'Depends on the problem.' under the range on 'how hard'"
         },
         {
+          "id": "s04c8",
+          "text": "Both the bill and the wait get harder to predict.",
+          "dur": 4.5,
+          "beat": "Two caution badges on 'bill' and 'wait'"
+        },
+        {
           "id": "s04c9",
-          "text": "So both the bill and the wait become harder to predict.",
-          "dur": 4.9,
-          "beat": "Two caution chips, 'Bill' and 'Wait', on 'bill' and 'wait'"
+          "text": "Whether more reasoning improves our answer is something we measure,",
+          "dur": 4.5,
+          "beat": "Chip 'Better answer?' on 'improves'; tile 'Raise the setting when evaluations show a gain.' on 'measure'"
         },
         {
           "id": "s04c10",
-          "text": "Whether the extra thinking improves the answer on our task",
-          "dur": 4.5,
-          "beat": "A question chip 'Better answer?' between the cards on 'improves'"
+          "text": "and Microsoft ties its top settings to evaluations that show a gain.",
+          "dur": 5.3,
+          "beat": "The question chip takes a yellow caution badge on 'gain'"
         },
         {
           "id": "s04c11",
-          "text": "is something we measure, because more reasoning is a cost",
-          "dur": 4.5,
-          "beat": "Tile 'Measure the gain on our own task.' on 'measure'"
+          "text": "Some models run with or without reasoning, on that one setting.",
+          "dur": 4.9,
+          "beat": "Cards fade out; a two-position switch 'No reasoning' and 'With reasoning' on 'with or without'"
         },
         {
           "id": "s04c12",
-          "text": "with no guarantee of a gain.",
-          "dur": 2.8,
-          "beat": "The question chip takes a yellow caution badge on 'guarantee'"
+          "text": "Anthropic calls its current Claude Sonnet a hybrid reasoning model,",
+          "dur": 4.5,
+          "beat": "Date chip 'Anthropic, Claude Sonnet, 2026' on 'Anthropic'; pill 'Hybrid reasoning model' on 'hybrid'"
         },
         {
           "id": "s04c13",
-          "text": "You may hear the phrase hybrid reasoning model.",
-          "dur": 3.7,
-          "beat": "Cards fade out; pill 'Hybrid reasoning model' on 'hybrid'"
+          "text": "and several Azure OpenAI models accept a reasoning effort of none.",
+          "dur": 4.9,
+          "beat": "Card 'Several Azure OpenAI models accept none.' on 'Azure OpenAI'; the switch knob slides to 'No reasoning' on 'none'"
         },
         {
           "id": "s04c14",
-          "text": "Anthropic introduced it in February twenty twenty-five",
-          "dur": 3.3,
-          "beat": "Date chip 'Anthropic, February 2025' on 'Anthropic'"
-        },
-        {
-          "id": "s04c15",
-          "text": "for a model that can answer straight away or think for longer,",
-          "dur": 5.3,
-          "beat": "A two-position switch: 'Answer now' on 'straight away', 'Think longer' on 'think for longer'"
-        },
-        {
-          "id": "s04c16",
-          "text": "as the user chooses.",
-          "dur": 2.0,
-          "beat": "The switch knob slides to 'Think longer' on 'chooses'"
-        },
-        {
-          "id": "s04c17",
-          "text": "It’s one vendor’s term,",
-          "dur": 2.0,
-          "beat": "Grey label 'One vendor's term.' on 'vendor'"
-        },
-        {
-          "id": "s04c18",
-          "text": "and Microsoft describes reasoning effort settings without using it,",
-          "dur": 4.1,
-          "beat": "Right: card 'Microsoft names a reasoning effort setting.' on 'Microsoft'"
-        },
-        {
-          "id": "s04c19",
-          "text": "so with the insurer’s team we name the setting we actually chose.",
-          "dur": 5.3,
-          "beat": "Bottom tile 'With the client, name the setting we chose.' on 'name the setting'"
+          "text": "It’s a vendor’s label, so with the client we name the exact setting.",
+          "dur": 5.8,
+          "beat": "Grey label 'A vendor's label.' on 'label'; bottom tile 'With the client, we name the exact setting.' on 'name'"
         }
       ]
     },
@@ -325,110 +265,92 @@
       "cues": [
         {
           "id": "s05c1",
-          "text": "A model writes the likeliest next piece of text,",
-          "dur": 4.1,
-          "beat": "Token chips appear in a row, left to right, on 'next piece'"
+          "text": "Even with every setting fixed, a model writes one token at a time,",
+          "dur": 5.8,
+          "beat": "Token chips appear in a row, left to right, on 'one token'"
         },
         {
           "id": "s05c2",
-          "text": "one token after another, and small differences in how that happens",
-          "dur": 4.9,
-          "beat": "The row continues; a fork point appears on 'small differences'"
+          "text": "and small differences along the way can send the answer",
+          "dur": 4.5,
+          "beat": "The row continues on 'and'; a fork point appears on 'small differences'"
         },
         {
           "id": "s05c3",
-          "text": "can send the answer down a different path.",
-          "dur": 3.7,
+          "text": "down a different path.",
+          "dur": 2.0,
           "beat": "A second branch draws away from the fork on 'different path'"
         },
         {
           "id": "s05c4",
-          "text": "A setting called temperature controls how adventurous the choice is,",
+          "text": "Temperature sets how much randomness goes into each token choice,",
           "dur": 4.5,
           "beat": "A temperature dial appears on 'temperature'"
         },
         {
           "id": "s05c5",
-          "text": "and turning it to zero reduces the variation without removing it.",
+          "text": "and setting it to zero reduces the variation without removing it.",
           "dur": 4.9,
           "beat": "Needle turns to zero on 'zero'; the branch thins but stays on 'reduces'"
         },
         {
           "id": "s05c6",
-          "text": "In September twenty twenty-five, Horace He,",
-          "dur": 2.8,
-          "beat": "Phase 1 fades; chip 'Thinking Machines Lab, September 2025' on 'September'"
+          "text": "In September twenty twenty-five, Horace He at Thinking Machines Lab",
+          "dur": 4.5,
+          "beat": "Phase 1 fades; chip 'Horace He, Thinking Machines Lab, September 2025' on 'Horace'"
         },
         {
           "id": "s05c7",
-          "text": "writing at Thinking Machines Lab, sent the same prompt",
-          "dur": 4.1,
-          "beat": "A prompt card appears on 'same prompt'"
+          "text": "sent one prompt to an open model a thousand times at temperature zero",
+          "dur": 5.8,
+          "beat": "A prompt card on 'one prompt'; 'Open model' on 'open model'; label '1,000 runs at temperature 0' on 'thousand'"
         },
         {
           "id": "s05c8",
-          "text": "to an open model one thousand times at temperature zero",
-          "dur": 4.5,
-          "beat": "An 'Open model' block on 'open model'; label '1,000 runs at temperature 0' on 'thousand'"
-        },
-        {
-          "id": "s05c9",
-          "text": "and received eighty different completions.",
+          "text": "and got eighty different completions.",
           "dur": 2.4,
           "beat": "Big number counts up to 80 with its caption on 'eighty'"
         },
         {
+          "id": "s05c9",
+          "text": "He traced this to how the server batches requests as load changes.",
+          "dur": 5.3,
+          "beat": "A server icon on 'server'; batch boxes of different sizes on 'batches'"
+        },
+        {
           "id": "s05c10",
-          "text": "He traced the variation to the way the server",
-          "dur": 4.1,
-          "beat": "A server icon appears on 'server'"
+          "text": "That was an open model, so it shows what can happen",
+          "dur": 4.9,
+          "beat": "Phase 3: tile 'An open model gave 80 different completions.' on 'open model'"
         },
         {
           "id": "s05c11",
-          "text": "groups requests into batches, which change with load.",
-          "dur": 3.7,
-          "beat": "Batch boxes of different sizes appear on 'batches'"
-        },
-        {
-          "id": "s05c12",
-          "text": "That was an open model, so it shows what can happen",
-          "dur": 4.9,
-          "beat": "Grey label 'Shows what can happen.' on 'open model'"
-        },
-        {
-          "id": "s05c13",
-          "text": "without telling us what the insurer’s deployment does.",
-          "dur": 3.7,
+          "text": "and tells us nothing certain about the insurer’s deployment.",
+          "dur": 4.1,
           "beat": "Pill 'The insurer's deployment?' on 'insurer's'"
         },
         {
-          "id": "s05c14",
-          "text": "Microsoft’s guidance on its seed setting says",
-          "dur": 3.3,
-          "beat": "Phase 2: note card appears on 'seed'"
+          "id": "s05c12",
+          "text": "Microsoft’s guidance says determinism isn’t guaranteed",
+          "dur": 2.8,
+          "beat": "Note card 'Microsoft, seed setting' on 'Microsoft'; sentence 'Determinism is not guaranteed, even with a seed.' on 'guaranteed'"
         },
         {
-          "id": "s05c15",
-          "text": "determinism is not guaranteed, even with a seed,",
-          "dur": 3.7,
-          "beat": "Sentence 'Determinism is not guaranteed, even with a seed.' on 'not guaranteed'"
-        },
-        {
-          "id": "s05c16",
-          "text": "and it describes the seed as a best effort.",
-          "dur": 4.1,
+          "id": "s05c13",
+          "text": "even with a seed, which it calls a best effort.",
+          "dur": 4.5,
           "beat": "Pill 'Best effort' on 'best effort'"
         },
         {
-          "id": "s05c17",
-          "text": "Which settings a model accepts at all differs by model,",
-          "dur": 4.5,
-          "beat": "Line 'Accepted settings differ by model.' on 'differs'"
+          "id": "s05c14",
+          "text": "Accepted settings also differ by model,",
+          "dur": 2.8,
+          "beat": "Line 'Accepted settings differ by model.' on 'differ'"
         },
         {
-          "id": "s05c18",
-          "text": "so for the insurer we read the page for the deployment in front of us.",
-          "dur": 6.6,
+          "id": "s05c15",
+          "text": "so for the insurer we read the page for the deployment we use.",
+          "dur": 5.8,
           "beat": "Tile 'Read the page for the deployment we use.' on 'read the page'"
         }
       ]
@@ -436,33 +358,33 @@
     {
       "id": "s06",
       "title": "Judging a prompt by repeated runs",
-      "tagline": "Agreement over five runs says more than any single answer",
+      "tagline": "Agreement over repeated runs measures consistency",
       "bg": "bg-fde.png",
       "layout": "stat_hero",
       "cues": [
         {
           "id": "s06c1",
-          "text": "Answers vary, so one run proves little in either direction.",
+          "text": "Since answers vary, a single run proves little either way.",
           "dur": 4.5,
-          "beat": "A single run card with a question mark on 'one run'"
+          "beat": "A single run card with a question mark on 'single run'"
         },
         {
           "id": "s06c2",
-          "text": "Suppose, for illustration only, we ask the same question",
-          "dur": 4.1,
+          "text": "Suppose, for illustration, we ask the same question",
+          "dur": 3.7,
           "beat": "Pill 'Illustrative' on 'illustration'; question card on 'same question'"
         },
         {
           "id": "s06c3",
           "text": "about one claim letter five times:",
           "dur": 2.8,
-          "beat": "Five empty run slots appear on 'five times'"
+          "beat": "A letter icon on 'claim letter'; five empty run slots on 'five times'"
         },
         {
           "id": "s06c4",
           "text": "on what date did the insurer receive the claim?",
           "dur": 4.1,
-          "beat": "Question text 'Date the claim was received?' on 'what date'"
+          "beat": "The question card pulses on 'what date'"
         },
         {
           "id": "s06c5",
@@ -474,55 +396,61 @@
           "id": "s06c6",
           "text": "Agreement is four out of five, which is eighty percent.",
           "dur": 4.5,
-          "beat": "'4 of 5' on 'four out of five'; '= 80%' on 'eighty percent'"
+          "beat": "'4 of 5' on 'four out of five'; 'runs agree, so agreement is 80%.' on 'eighty percent'"
         },
         {
           "id": "s06c7",
-          "text": "That number tells us more than any single answer,",
-          "dur": 4.1,
-          "beat": "The single run card greys on 'single answer'"
+          "text": "That figure is something we can compare after each prompt change.",
+          "dur": 4.9,
+          "beat": "The single run card greys on 'that figure'; tile 'We compare this rate after each prompt change.' on 'compare'"
         },
         {
           "id": "s06c8",
-          "text": "and it gives us something to compare after we change the prompt.",
-          "dur": 5.3,
-          "beat": "Slot 'After a prompt change' with '? of 5' on 'compare'"
+          "text": "Agreement measures consistency.",
+          "dur": 1.6,
+          "beat": "Phase 2: tile 'Agreement measures consistency.' on 'consistency'"
         },
         {
           "id": "s06c9",
-          "text": "We write down the model, the version,",
-          "dur": 3.3,
-          "beat": "Phase 2: run record card; rows 'Model' on 'model', 'Version' on 'version'"
+          "text": "All five runs could agree on the wrong date,",
+          "dur": 4.1,
+          "beat": "Caution badge and 'Five runs can agree on a wrong date.' on 'wrong date'"
         },
         {
           "id": "s06c10",
-          "text": "the settings and the date of each run,",
-          "dur": 3.7,
-          "beat": "Rows 'Settings' on 'settings', 'Date' on 'date'"
+          "text": "so we also check the answers against the letter itself.",
+          "dur": 4.5,
+          "beat": "Tick and 'We check the answers against the letter.' on 'check'"
         },
         {
           "id": "s06c11",
-          "text": "since another version on another day is another experiment.",
-          "dur": 4.1,
-          "beat": "Label 'A new version is a new experiment.' on 'another experiment'"
+          "text": "Each run gets a record of the model, the version, the settings",
+          "dur": 5.3,
+          "beat": "Run record card; rows 'Model' on 'model', 'Version' on 'version', 'Settings' on 'settings'"
         },
         {
           "id": "s06c12",
-          "text": "And we never promise the insurer identical answers every time.",
-          "dur": 4.5,
-          "beat": "A stop badge beside 'Promise identical answers.' on 'never promise'"
+          "text": "and the date, because a new version is a new experiment.",
+          "dur": 4.9,
+          "beat": "Row 'Date' on 'date'; label 'A new version is a new experiment.' on 'new experiment'"
         },
         {
           "id": "s06c13",
-          "text": "We tell them how often the answers agreed in our tests,",
-          "dur": 4.9,
-          "beat": "Tile 'Agreed in 4 of 5 runs.' on 'how often'"
+          "text": "And we never promise the insurer identical answers.",
+          "dur": 3.7,
+          "beat": "A stop badge beside 'Promise identical answers.' on 'never promise'"
         },
         {
           "id": "s06c14",
-          "text": "and what a person checks before anything is relied on.",
-          "dur": 4.5,
-          "beat": "A person figure with a check tick on 'person checks'"
+          "text": "The insurer hears how often they agreed,",
+          "dur": 3.3,
+          "beat": "Tile 'We report how often the runs agreed.' on 'how often'"
+        },
+        {
+          "id": "s06c15",
+          "text": "and what a person checks before use.",
+          "dur": 3.3,
+          "beat": "Tick and 'A person checks the answer before use.' on 'person checks'"
         }
       ]
     },
@@ -535,15 +463,15 @@
       "cues": [
         {
           "id": "s07c1",
-          "text": "Every call costs exactly what its tokens cost,",
-          "dur": 3.7,
-          "beat": "Formula frame appears on 'tokens'"
+          "text": "Those test runs are all paid calls,",
+          "dur": 3.3,
+          "beat": "Formula frame appears on 'paid calls'"
         },
         {
           "id": "s07c2",
-          "text": "which is input tokens times the input rate,",
-          "dur": 3.7,
-          "beat": "Formula part 'Input tokens × input rate' on 'input tokens'"
+          "text": "and a call costs input tokens times the input rate,",
+          "dur": 4.5,
+          "beat": "Formula part 'input tokens × input rate' on 'input tokens'"
         },
         {
           "id": "s07c3",
@@ -559,9 +487,9 @@
         },
         {
           "id": "s07c5",
-          "text": "per million tokens, and the rates differ by model and deployment type.",
-          "dur": 5.3,
-          "beat": "Header 'Per 1M tokens' on 'per million'; rows 'Model and deployment type' on 'differ'"
+          "text": "per million tokens, and rates differ by model and deployment type.",
+          "dur": 4.9,
+          "beat": "Header 'Per 1M tokens' on 'per million'; rows 'Model, deployment type' on 'differ'"
         },
         {
           "id": "s07c6",
@@ -571,107 +499,101 @@
         },
         {
           "id": "s07c7",
-          "text": "To show the arithmetic without a real price,",
+          "text": "To show the arithmetic, suppose, for illustration only,",
           "dur": 3.7,
-          "beat": "Price list fades out on 'arithmetic'"
+          "beat": "Price list fades out on 'to show'; pill 'Illustrative rates' on 'illustration'"
         },
         {
           "id": "s07c8",
-          "text": "suppose, for illustration only, that input costs two cost units",
-          "dur": 4.5,
-          "beat": "Pill 'Illustrative rates'; chip '2 units per 1M input tokens' on 'two cost units'"
+          "text": "that input costs two units per million tokens and output costs eight.",
+          "dur": 5.3,
+          "beat": "Chip '2 units per 1M input tokens' on 'two units'; chip '8 units per 1M output tokens' on 'eight'"
         },
         {
           "id": "s07c9",
-          "text": "per million tokens and output costs eight.",
-          "dur": 3.3,
-          "beat": "Chip '8 units per 1M output tokens' on 'eight'"
-        },
-        {
-          "id": "s07c10",
-          "text": "Take one insurer request with instructions and claim paperwork:",
-          "dur": 4.1,
+          "text": "One insurer request with instructions and claim paperwork",
+          "dur": 3.7,
           "beat": "Request card 'One insurer request' on 'insurer request'"
         },
         {
-          "id": "s07c11",
-          "text": "sixty-two thousand input tokens and an answer of three thousand.",
-          "dur": 4.5,
+          "id": "s07c10",
+          "text": "has sixty-two thousand input tokens and an answer of three thousand.",
+          "dur": 4.9,
           "beat": "'Input 62,000' on 'sixty-two'; 'Answer 3,000' on 'three thousand'"
         },
         {
-          "id": "s07c12",
+          "id": "s07c11",
           "text": "Input is sixty-two thousand times two, divided by a million,",
           "dur": 4.5,
-          "beat": "Sum line 1 '62,000 × 2 ÷ 1,000,000' on 'input is'"
+          "beat": "Sum line 1 '62,000 × 2 ÷ 1,000,000' on 'sixty-two'"
         },
         {
-          "id": "s07c13",
+          "id": "s07c12",
           "text": "which is zero point one two four units.",
           "dur": 3.7,
           "beat": "'= 0.124' on 'zero point'"
         },
         {
-          "id": "s07c14",
+          "id": "s07c13",
           "text": "Output is three thousand times eight, divided by a million,",
           "dur": 4.5,
-          "beat": "Sum line 2 '3,000 × 8 ÷ 1,000,000' on 'output is'"
+          "beat": "Sum line 2 '3,000 × 8 ÷ 1,000,000' on 'three thousand'"
         },
         {
-          "id": "s07c15",
+          "id": "s07c14",
           "text": "which is zero point zero two four.",
           "dur": 3.3,
           "beat": "'= 0.024' on 'zero point'"
         },
         {
-          "id": "s07c16",
+          "id": "s07c15",
           "text": "The call costs zero point one four eight units.",
           "dur": 4.1,
           "beat": "Total line '0.124 + 0.024 = 0.148 units' on 'zero point'"
         },
         {
-          "id": "s07c17",
+          "id": "s07c16",
           "text": "At these rates an output token costs four times an input token,",
           "dur": 5.3,
-          "beat": "Rate chip 8 lights; label '4 × the input rate' on 'four times'"
+          "beat": "Rate chip 8 pulses; label '4 × the input rate' on 'four times'"
         },
         {
-          "id": "s07c18",
-          "text": "and that gap matters as soon as the model starts to think.",
-          "dur": 5.3,
-          "beat": "Output line takes a blue outline on 'think'"
+          "id": "s07c17",
+          "text": "and that gap matters once reasoning tokens join the output.",
+          "dur": 4.5,
+          "beat": "Output line takes a blue outline on 'reasoning tokens'"
         }
       ]
     },
     {
       "id": "s08",
-      "title": "Thinking and repetition multiply the cost",
+      "title": "Reasoning and repetition multiply the cost",
       "tagline": "Reasoning tokens are billed as output, and every run is paid for",
       "bg": "bg-fde.png",
       "layout": "two_number",
       "cues": [
         {
           "id": "s08c1",
-          "text": "Without thinking, that request costs zero point one four eight units.",
+          "text": "Without reasoning, that request costs zero point one four eight units.",
           "dur": 4.9,
-          "beat": "Before bar 'Without thinking 0.148' grows on 'zero point'"
+          "beat": "Before bar 'Without reasoning 0.148' grows on 'zero point'"
         },
         {
           "id": "s08c2",
-          "text": "Now suppose the model spends seven thousand reasoning tokens",
+          "text": "Now suppose the model generates seven thousand reasoning tokens,",
           "dur": 4.1,
           "beat": "An output stack: a dashed 'Reasoning 7,000' block on 'seven thousand'"
         },
         {
           "id": "s08c3",
-          "text": "on the same request, and the visible answer is still three thousand.",
-          "dur": 5.3,
+          "text": "and the visible answer is still three thousand.",
+          "dur": 3.7,
           "beat": "A solid 'Visible 3,000' block beside it on 'three thousand'"
         },
         {
           "id": "s08c4",
-          "text": "Those reasoning tokens are billed as output,",
-          "dur": 3.3,
+          "text": "On Azure OpenAI reasoning models, both are billed as output,",
+          "dur": 4.5,
           "beat": "A bracket 'Billed as output' over both blocks on 'billed'"
         },
         {
@@ -694,78 +616,66 @@
         },
         {
           "id": "s08c8",
-          "text": "Add the unchanged input cost of zero point one two four,",
+          "text": "Add the same input cost of zero point one two four,",
           "dur": 4.9,
-          "beat": "'+ 0.124 input' on 'input cost'"
+          "beat": "'+ 0.124 input = 0.204' on 'input cost'"
         },
         {
           "id": "s08c9",
           "text": "and the call costs zero point two zero four units,",
           "dur": 4.5,
-          "beat": "After bar 'With thinking 0.204' grows on the same scale on 'zero point'"
+          "beat": "After bar 'With reasoning 0.204' grows on the same scale on 'zero point'"
         },
         {
           "id": "s08c10",
-          "text": "about thirty-eight percent more,",
-          "dur": 2.0,
-          "beat": "Chip '+38%' at the end of the after bar on 'thirty-eight'"
+          "text": "about thirty-eight percent more for an answer of the same length.",
+          "dur": 4.9,
+          "beat": "Chip '+38%' on 'thirty-eight'; the 'Visible 3,000' block takes an outline on 'same length'"
         },
         {
           "id": "s08c11",
-          "text": "for an answer that looks the same length.",
-          "dur": 3.7,
-          "beat": "The 'Visible 3,000' block takes a blue outline on 'same length'"
+          "text": "Testing multiplies that:",
+          "dur": 1.6,
+          "beat": "Phase 1 fades out on 'testing'; a stack of run cards grows on 'multiplies'"
         },
         {
           "id": "s08c12",
-          "text": "Then comes repetition.",
-          "dur": 1.6,
-          "beat": "Phase 1 fades out on 'repetition'"
-        },
-        {
-          "id": "s08c13",
-          "text": "Testing a prompt means running it many times,",
+          "text": "twenty-five runs at zero point two zero four",
           "dur": 3.7,
-          "beat": "A stack of run cards grows on 'many times'"
-        },
-        {
-          "id": "s08c14",
-          "text": "so twenty-five runs cost twenty-five times zero point two zero four,",
-          "dur": 4.9,
           "beat": "'25 runs × 0.204' on 'twenty-five runs'"
         },
         {
-          "id": "s08c15",
-          "text": "which is five point one units.",
+          "id": "s08c13",
+          "text": "come to five point one units.",
           "dur": 2.8,
           "beat": "'= 5.1 units' on 'five point'"
         },
         {
-          "id": "s08c16",
-          "text": "Each run still has to fit in the window.",
+          "id": "s08c14",
+          "text": "Every run also has to fit in the window.",
           "dur": 4.1,
           "beat": "An empty window bar 'Illustrative window of 128,000 tokens' on 'window'"
         },
         {
-          "id": "s08c17",
+          "id": "s08c15",
           "text": "Sixty-two thousand input tokens plus twenty-five thousand reserved",
           "dur": 3.7,
           "beat": "'Input 62,000' fills on 'sixty-two'; 'Reserve 25,000' on 'twenty-five'"
         },
         {
-          "id": "s08c18",
-          "text": "for thinking and the answer makes eighty-seven thousand,",
+          "id": "s08c16",
+          "text": "for reasoning and the answer makes eighty-seven thousand,",
           "dur": 3.7,
           "beat": "Bracket 'Total 87,000' on 'eighty-seven'"
         },
         {
-          "id": "s08c19",
+          "id": "s08c17",
           "text": "which fits an illustrative window of one hundred twenty-eight thousand",
           "dur": 4.5,
           "beat": "A green tick at the end of the total on 'fits'"
         },
         {
-          "id": "s08c20",
+          "id": "s08c18",
           "text": "tokens with forty-one thousand to spare.",
           "dur": 2.8,
           "beat": "Block 'Spare 41,000' on 'forty-one'"
@@ -775,114 +685,96 @@
     {
       "id": "s09",
       "title": "When one prompt may be enough",
-      "tagline": "Start simple, and add complexity when the problem demands it",
+      "tagline": "Use the lowest level of complexity that meets the need",
       "bg": "bg-fde.png",
       "layout": "two_card",
       "cues": [
         {
           "id": "s09c1",
-          "text": "Before we build anything bigger than a prompt,",
-          "dur": 3.7,
-          "beat": "A small prompt card and a larger grey system outline appear on 'prompt'"
+          "text": "All of that cost is a reason to ask, before building anything bigger,",
+          "dur": 5.8,
+          "beat": "A larger grey system outline on 'bigger'"
         },
         {
           "id": "s09c2",
-          "text": "we ask whether a well-written prompt already does the job.",
-          "dur": 4.5,
-          "beat": "A question chip on the prompt card on 'already'"
+          "text": "whether one well-written prompt already does the job.",
+          "dur": 3.7,
+          "beat": "A small prompt card on 'prompt'; a question chip on 'already'"
         },
         {
           "id": "s09c3",
-          "text": "Anthropic’s engineering guidance from December twenty twenty-four",
+          "text": "Microsoft’s architecture guidance from December twenty twenty-six",
           "dur": 3.3,
-          "beat": "Source chip 'Anthropic, December 2024' on 'Anthropic'"
+          "beat": "Source chip 'Microsoft, December 2026' on 'Microsoft'"
         },
         {
           "id": "s09c4",
-          "text": "recommends finding the simplest solution possible",
-          "dur": 2.8,
-          "beat": "Step 1 of a three-step stair lights 'Simplest solution' on 'simplest'"
+          "text": "says to use the lowest level of complexity that meets the need.",
+          "dur": 5.3,
+          "beat": "Step 1 of a three-step stair lights and the rule sentence appears on 'lowest level'"
         },
         {
           "id": "s09c5",
-          "text": "and increasing complexity only when needed,",
-          "dur": 2.8,
-          "beat": "The higher steps appear grey, 'Only when needed', on 'complexity'"
+          "text": "The lowest level is a direct model call with a well-crafted prompt,",
+          "dur": 5.3,
+          "beat": "Step label 'Direct model call' on 'direct model call'; 'with a well-crafted prompt' on 'well-crafted'"
         },
         {
           "id": "s09c6",
-          "text": "and says that for many applications a single model call,",
-          "dur": 4.5,
-          "beat": "Chip 'Single model call' on step 1 on 'single model call'"
+          "text": "and above it sit an agent with tools and then several agents.",
+          "dur": 5.3,
+          "beat": "The higher steps draw with 'Agent with tools' on 'agent with tools' and 'Several agents' on 'several agents'"
         },
         {
           "id": "s09c7",
-          "text": "with retrieval and examples, is usually enough.",
-          "dur": 3.3,
-          "beat": "Chips 'Retrieval' and 'Examples' join it on 'retrieval'"
+          "text": "A prompt may be enough when text goes in and text comes out,",
+          "dur": 5.8,
+          "beat": "Phase 2: left card head on 'may be enough'; item 1 on 'text goes in'"
         },
         {
           "id": "s09c8",
-          "text": "A prompt may be enough when text goes in and text comes out,",
-          "dur": 5.8,
-          "beat": "Phase 2: left card head on 'prompt may be enough'; item 1 on 'text goes in'"
+          "text": "one step does the work, and a person reviews a volume they can manage.",
+          "dur": 6.2,
+          "beat": "Item 2 on 'one step'; item 3 on 'person reviews'; item 4 on 'volume'"
         },
         {
           "id": "s09c9",
-          "text": "when one step does the work, when a person reviews the result,",
-          "dur": 5.3,
-          "beat": "Item 2 on 'one step'; item 3 on 'person reviews'"
-        },
-        {
-          "id": "s09c10",
-          "text": "and when the volume is one a person could review.",
+          "text": "We need more when the answer depends on live data,",
           "dur": 4.5,
-          "beat": "Item 4 on 'volume'"
-        },
-        {
-          "id": "s09c11",
-          "text": "We need more when the answer depends on live data no prompt can hold,",
-          "dur": 6.2,
           "beat": "Right card head on 'need more'; item 1 on 'live data'"
         },
         {
-          "id": "s09c12",
-          "text": "when the work needs actions across several systems,",
-          "dur": 3.7,
+          "id": "s09c10",
+          "text": "when the work needs actions across systems,",
+          "dur": 3.3,
           "beat": "Item 2 on 'actions'"
         },
         {
+          "id": "s09c11",
+          "text": "or when the volume is beyond what any reviewer could check.",
+          "dur": 4.9,
+          "beat": "Item 3 on 'beyond'"
+        },
+        {
+          "id": "s09c12",
+          "text": "These are signals to weigh, and a problem need not show all of them.",
+          "dur": 6.2,
+          "beat": "Tile 'We weigh the signals together.' on 'weigh'"
+        },
+        {
           "id": "s09c13",
-          "text": "or when the volume is far beyond what any reviewer could check.",
+          "text": "For the insurer, reading one claim letter looks like a prompt’s job,",
           "dur": 5.3,
-          "beat": "Item 3 on 'far beyond'"
+          "beat": "Phase 3: a two-pan balance 'A prompt' and 'More than a prompt' on 'insurer'; chip 'Read one claim letter' on 'claim letter'"
         },
         {
           "id": "s09c14",
-          "text": "These are signals to weigh, and a problem need not show all of them.",
-          "dur": 6.2,
-          "beat": "A balance beam between the cards on 'weigh'"
-        },
-        {
-          "id": "s09c15",
-          "text": "Weighed for the insurer, the answer is still open.",
+          "text": "while tracking every claim across its systems needs more.",
           "dur": 4.1,
-          "beat": "Phase 3: a two-pan balance 'Prompt' and 'More' with 'The insurer' on 'insurer'"
-        },
-        {
-          "id": "s09c16",
-          "text": "Reading one claim letter for a handler looks like a prompt’s job,",
-          "dur": 5.3,
-          "beat": "Chip 'Read one claim letter' drops on the prompt side on 'claim letter'"
-        },
-        {
-          "id": "s09c17",
-          "text": "while tracking every claim across the insurer’s systems needs more.",
-          "dur": 4.5,
           "beat": "Chip 'Track every claim across systems' drops on the other side on 'tracking'"
         },
         {
-          "id": "s09c18",
+          "id": "s09c15",
           "text": "We don’t yet know which part is slow, so finding out comes first.",
           "dur": 5.8,
           "beat": "Pill 'Which part is slow?' on 'which part'; tile 'Find out first.' on 'finding out'"
@@ -892,7 +784,7 @@
   ],
   "voice_notes": [
     "Conversational pace, an experienced Forward Deployed Engineer talking a colleague through the numbers. Let the arithmetic breathe.",
-    "Thinking Machines Lab is read in full. Horace He is read as spoken, He as the name. Anthropic and hybrid as spoken.",
+    "Thinking Machines Lab is read in full. Horace He is read as spoken, He as the name. Anthropic, Claude Sonnet, Azure OpenAI and hybrid as spoken.",
     "Numbers in words; decimals digit by digit, zero point one four eight. Dates spoken, September twenty twenty-five."
   ],
   "pronounce": {

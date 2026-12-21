@@ -17,31 +17,29 @@ slides:
   items:
   - head: Fluent is still a guess
     body: A fluent answer stays a guess until someone checks it.
-  - head: Split, then sort
-    body: We break an answer into facts and sort each as correct, wrong or made up.
-  - head: Check against a gold set
-    body: Verified facts come from the client's files and a person who knows them.
+  - head: Sort every statement
+    body: Each statement is correct, wrong or unsupported against the gold set.
+  - head: Look for what's missing
+    body: A verified fact the answer never mentions is marked not found.
   - head: Test and evaluate
     body: A feature needs software tests and a check of what it says.
-  narration: A fluent answer stays a guess until we check it. So we break it into small facts and sort each one as correct, wrong or made up. We hold those facts against a gold set from the client's own
-    files, checked by someone who knows the work. And a feature needs software tests and this check of its answers. We did this with the insurer's claims summary, and it works on any answer we hand a client.
-    A polished answer earns trust once it passes the check.
+  narration: 'A fluent answer stays a guess until we check it. We break it into statements and hold each against a gold set from the client''s files: correct, wrong or unsupported. Then we turn it round
+    and look for verified facts it never mentions. And a feature needs software tests and this check of its answers. We did this with the insurer''s claims summary, and it works on any answer we hand a
+    client. A polished answer earns trust once it passes the check both ways.'
   cues:
   - text: A fluent answer stays a guess until we check it.
     beat: Principle card 1 rises in
-  - text: So we break it into small facts
+  - text: We break it into statements and hold each against a gold set
     beat: Principle card 2 rises in
-  - text: and sort each one as correct, wrong or made up.
+  - text: 'from the client''s files: correct, wrong or unsupported.'
     beat: Holds the finished picture
-  - text: We hold those facts against a gold set from the client's own files,
+  - text: Then we turn it round and look for verified facts it never mentions.
     beat: Principle card 3 rises in
-  - text: checked by someone who knows the work.
-    beat: Holds the finished picture
   - text: And a feature needs software tests and this check of its answers.
     beat: Principle card 4 rises in
   - text: We did this with the insurer's claims summary,
     beat: The known card (The insurer's summary) appears top right
   - text: and it works on any answer we hand a client.
     beat: A dotted arrow leads down to a stack of cards labelled Any answer to a client
-  - text: A polished answer earns trust once it passes the check.
+  - text: A polished answer earns trust once it passes the check both ways.
     beat: All cards get a blue outline and a green check lands on the stack

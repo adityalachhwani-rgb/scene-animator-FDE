@@ -2,7 +2,7 @@
  * Bottom-right 480 x 270 (x 1340-1836, y 740-1020) stays EMPTY for the speaker PIP. */
 (function () {
   const C = GL.C;
-  const CFG = {"points": [["Count in tokens", "Limits and charges are counted in tokens, never in pages."], ["Budget before sending", "Input plus the reserved answer must fit inside the window."], ["Track actual usage", "Each call is charged for the tokens it actually uses."], ["Test the middle", "Put key facts in the middle when we test a long prompt."]], "known": "The insurer's claims", "unknown": "Any long document", "q": {"p1": [0, 0.0], "p2": [1, 0.0], "p3": [2, 0.0], "p4": [3, 0.0], "known": [5, 0.0], "unknown": [6, 0.0], "output": [7, 0.0]}};
+  const CFG = {"points": [["Count in tokens", "Window limits and pay-per-token billing are both counted in tokens."], ["Budget before sending", "Input plus the room we leave for the answer has to fit the window."], ["Read the usage", "Where the API reports usage, we track what each call spends."], ["Test the middle", "Put key facts in the middle when we test a long prompt."]], "known": "The insurer's claims", "unknown": "Any long document", "q": {"p1": [0, 0.0], "p2": [1, 0.0], "p3": [2, 0.0], "p4": [3, 0.0], "known": [5, 0.0], "unknown": [6, 0.0], "output": [7, 0.0]}};
   const N = CFG.points.length;
   const ROW_X = 100, ROW_W = 1190, ROW_H = 140, GAP = 32;
   const ROW_Y0 = 225 + (4 - N) * (ROW_H + GAP) / 2;   // a three-card list sits centred on the same band

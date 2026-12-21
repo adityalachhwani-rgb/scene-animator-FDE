@@ -1,14 +1,14 @@
 INTRO: Scoring Answers Against Verified Facts
-Format: speaker full screen, talking to camera. About 30 seconds (81 words).
+Format: speaker full screen, talking to camera. About 28 seconds (71 words).
 Delivery: relaxed and conversational, like explaining something to a colleague.
-Status: DRAFT 1, awaiting script approval (references/intro-outro.md, step 2). Not recorded.
+Status: DRAFT 1.1, awaiting script approval (references/intro-outro.md, step 2). Not recorded.
 
 STRUCTURE
 1. Hello: Hi everyone.
-2. Why it matters: The sponsor reads a few of the model's answers about the insurer's claims and asks a fair question: are these good enough? Mostly right is the honest reply, and it helps nobody decide whether to go live.
-3. The easy way through: We need numbers a sponsor can hold us to, and two of them do most of the work. We'll score one answer about the insurer against a set of verified facts, statement by statement, and see what changes when the prompt improves.
+2. Why it matters: The sponsor reads a few model answers about the insurer's claims and asks a fair question: are these good enough? Mostly right is the honest reply, and it helps nobody decide whether to go live.
+3. The easy way through: Two numbers do most of the work. One checks what the answer said, and the other checks which verified facts it found. We'll score one answer and see what changes when the prompt improves.
 
 SCRIPT (as spoken)
-Hi everyone. The sponsor reads a few of the model's answers about the insurer's claims and asks a fair question: are these good enough? Mostly right is the honest reply, and it helps nobody decide whether to go live. We need numbers a sponsor can hold us to, and two of them do most of the work. We'll score one answer about the insurer against a set of verified facts, statement by statement, and see what changes when the prompt improves.
+Hi everyone. The sponsor reads a few model answers about the insurer's claims and asks a fair question: are these good enough? Mostly right is the honest reply, and it helps nobody decide whether to go live. Two numbers do most of the work. One checks what the answer said, and the other checks which verified facts it found. We'll score one answer and see what changes when the prompt improves.
 
 Check it: python module-animator/scripts/intro_outro.py check-intro <this file>

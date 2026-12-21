@@ -1,11 +1,11 @@
 # Video script: Segment 5
 
-Why a vague prompt leaves its decisions to the model, how goal, context and success take them back, and where the rewritten prompt for the insurer sits in a model call.
+Why a vague prompt leaves its decisions to the model, how the person designing the prompt takes them back with goal, context and success, and where the rewritten prompt for the insurer sits in a model call.
 
 Voice notes for TTS:
 - Conversational pace, an experienced engineer explaining to a colleague. Plain sentences, no rush; let the rewritten prompt breathe.
 - GCS is read as the letters G C S. "Goal, Context and Success" is read in full on first use. Carnegie Mellon University in full. Microsoft Foundry, Azure AI Foundry, OpenAI and Anthropic as spoken.
-- Dates in spoken form, "May twenty twenty-five". No figures beyond "about twice as likely".
+- Dates in spoken form, "April twenty twenty-six". No figures beyond "about twice as likely".
 
 Pronunciation map (applied to the spoken text only):
 - Chroma -> Kroma
@@ -18,23 +18,23 @@ Pronunciation map (applied to the spoken text only):
 
 ### Scene 1
 
-The prompt about slow claims comes straight from the insurer's chief operating officer, typed as an instruction, and it is the one we rewrite. So the first question is a practical one: what would a model have to guess before it could answer it?
+On this project, we design that prompt, working from what discovery finds in the interviews and reading we do before we build. First, though, it's worth seeing what a model would have to guess.
 
 ### Scene 2
 
-So we remove those guesses in the order a careful engineer would. First we name the three decisions a prompt has to make, and then we see what leaving them open costs us. Next we write each decision for the insurer's prompt, and we finish by judging an answer and placing the prompt in a model call.
+We'll define the three headings and who decides them, then see what a model guesses without them. After that we write each one for the insurer, compare the two prompts, judge an answer, and place the prompt in a model call.
 
 ### Scene 3
 
-Goal, Context and Success is the pattern we use to write a prompt, and we call it GCS for short. The goal states the result we want, in a sentence the sponsor, the person who asked for the work, would recognise as their own. The context gives the model what it cannot know alone: who the answer is for, the situation, the facts we have verified, and the material it may use. Success says what a good answer looks like, in terms we can check. The pattern is ours, and the advice behind it is widely shared. Microsoft's, OpenAI's and Google's prompting guides all ask for clear instructions, relevant context and a stated format. Anthropic's guidance goes further and asks for success criteria, and a way to test against them, before we refine any prompt.
+Goal, Context and Success is the pattern we use to write a prompt, and we call it GCS for short. The goal states the result we want, in a sentence the sponsor, the person who asked for the work, would recognise as their own. The context gives the model what it can't know alone: who the answer is for, the facts we've verified, and the material it may use. Success says what a good answer looks like, in terms we can check. All three are decisions, made by whoever designs the prompt. On this project that's us, working from discovery, and the model doesn't choose any of them. Vendor guidance points the same way. OpenAI's and Google's prompting guides ask for clear instructions, relevant context and a stated format. Anthropic's goes further and asks for success criteria, and a way to test them, before anyone refines a prompt.
 
 ### Scene 4
 
-A model reading that one sentence meets four gaps, and it fills each one with a guess of its own. It has to guess what slow is measured against: a target, last year, or another insurer. It has to guess which files count, and which pages of them, who reads the answer and in what form, and what to do when the files say nothing. Researchers at Carnegie Mellon University studied exactly this in a preprint posted in May twenty twenty-five and revised in April twenty twenty-six. Testing several versions of two model families, they found that prompts which left requirements unstated were about twice as likely to get worse when the model or the prompt changed. Simply listing every requirement did not reliably fix it. A separate preprint on text classification, first posted in February twenty twenty-six, found that results varied more when prompts left the task underspecified. For the insurer, a prompt that works today can drift tomorrow, so we choose which requirements to state, and then we test.
+Leave those three decisions open, and a model reading that one sentence meets four gaps, filling each one with a guess of its own. It has to guess what slow is measured against: a target, last year, or another insurer. It has to guess which files count, and which pages of them, who reads the answer and in what form, and what to do when the files say nothing. Guesses like these don't hold still. Researchers at Carnegie Mellon University tested this on versions of two model families, in a preprint revised in April twenty twenty-six. Prompts that left requirements unstated were about twice as likely to get worse when the model or the prompt changed, and listing every requirement didn't reliably fix it. For the insurer, a prompt that works today can drift tomorrow, so we choose which requirements to state, and then we test.
 
 ### Scene 5
 
-Context is where most of the writing lives, and each piece is there because something goes wrong without it. We say who the answer is for, because a note for the regulator and a note for a claims handler are different pieces of writing. We supply the facts we have verified and the pages it may use, so it works from the client's own pages. We state constraints, such as using only the supplied text and keeping the answer to a stated length. And we give the model an out, a sentence telling it to answer not found when the pages do not say. Microsoft's prompt engineering guide recommends that out as a way to help a model avoid false answers. It reduces them and guarantees nothing, which is why every answer still gets checked.
+Choosing what to state starts with the context, and each piece is there because something goes wrong without it. We say who the answer is for, because a note for the regulator and a note for a claims handler are different pieces of writing. The facts we've verified and the pages the model may use come next, so it works from the client's own material. Constraints keep it inside the lines: only the supplied text, and an answer kept to a stated length. And we give the model an out, a sentence telling it to answer not found when the pages don't say. Microsoft's Foundry guidance on system messages, updated in December twenty twenty-six, recommends that kind of fallback. It also says instructions like these aren't a complete solution, which is why every answer still gets checked.
 
 ### Scene 6
 
@@ -42,7 +42,7 @@ Success is the part of a prompt that is easiest to leave out, and it is the part
 
 ### Scene 7
 
-With those pieces in hand, we can rewrite the insurer's prompt and compare it with the one we started from. The rewrite is illustrative, and it holds no facts about the insurer. The goal comes first: list the stages a claim passes through, as the attached files describe them, and say where the files themselves report delay. The context follows: the answer is for the chief operating officer early in the engagement, the model may use only the pages we attach, and it answers not found when they do not say. The success criteria close it: every statement cites its page, unsupported statements go on a list marked unknown, and the answer fits on one page. The rewrite asks a smaller question than the original, and that is deliberate, because it is a question we can check. Each part also has a home in discovery, the interviews and reading we do before we build anything. What slow means to the sponsor sharpens the goal. The files the client agrees to share become the context. How the sponsor wants findings presented shapes success. Until discovery supplies them, they sit in the prompt as marked placeholders, and the prompt tells the model to leave them alone.
+With the context and the criteria settled, we can rewrite the insurer's prompt and compare it with the original, heading by heading. The rewrite is illustrative, and it holds no facts about the insurer. The original asks why claims are slow, a question with no answer we could check. Our goal asks for the stages a claim passes through, as the attached files describe them, and where they report delay. For context, the original offers only these claim files. The rewrite names the reader, the chief operating officer, allows only the attached pages, and asks for not found when they don't say. On success, the original is silent. Ours requires every statement to cite its page, puts unsupported statements on a list marked unknown, and keeps the answer to one page. We made each of those choices, and discovery is where they come from. What slow means to the sponsor sharpens the goal, the files the client agrees to share become the context, and the way the sponsor wants findings presented shapes success. Until discovery supplies them, they sit in the prompt as marked placeholders, and the prompt tells the model to leave them alone.
 
 ### Scene 8
 

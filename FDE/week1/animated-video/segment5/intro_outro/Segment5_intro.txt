@@ -1,14 +1,14 @@
 INTRO: Writing a Prompt That Says What Success Is
-Format: speaker full screen, talking to camera. About 30 seconds (86 words).
+Format: speaker full screen, talking to camera. About 28 seconds (70 words).
 Delivery: relaxed and conversational, like explaining something to a colleague.
-Status: DRAFT 1, awaiting script approval (references/intro-outro.md, step 2). Not recorded.
+Status: DRAFT 1.1, awaiting script approval (references/intro-outro.md, step 2). Not recorded.
 
 STRUCTURE
 1. Hello: Hi everyone.
-2. Why it matters: Most of us have written a prompt like this one: look at these claim files and tell me why claims are slow. The model will answer fluently, and quietly decide for itself what slow means, who the answer is for and what to do when the files say nothing.
-3. The easy way through: Those decisions belong to us. Three short headings, the goal, the context and what success looks like, are enough to take them back. We'll rewrite that one prompt for the insurer and compare the two.
+2. Why it matters: Most of us have typed a prompt like this: look at these claim files and tell me why claims are slow. The answer comes back fluent, with its own guesses about what slow means and who it is for. Those calls belong to whoever designs the prompt.
+3. The easy way through: Three headings take them back: the goal, the context and what success looks like. We'll rewrite that prompt for the insurer.
 
 SCRIPT (as spoken)
-Hi everyone. Most of us have written a prompt like this one: look at these claim files and tell me why claims are slow. The model will answer fluently, and quietly decide for itself what slow means, who the answer is for and what to do when the files say nothing. Those decisions belong to us. Three short headings, the goal, the context and what success looks like, are enough to take them back. We'll rewrite that one prompt for the insurer and compare the two.
+Hi everyone. Most of us have typed a prompt like this: look at these claim files and tell me why claims are slow. The answer comes back fluent, with its own guesses about what slow means and who it is for. Those calls belong to whoever designs the prompt. Three headings take them back: the goal, the context and what success looks like. We'll rewrite that prompt for the insurer.
 
 Check it: python module-animator/scripts/intro_outro.py check-intro <this file>

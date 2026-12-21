@@ -15,29 +15,29 @@ slides:
   title: Key principles
   subheader: Writing a Prompt That Says What Success Is
   items:
-  - head: Goal, context, success
-    body: A prompt decides the goal, the context and what success looks like.
+  - head: We set the three headings
+    body: Whoever designs the prompt sets the goal, the context and success.
   - head: Vague prompts are fragile
     body: Unstated requirements leave the model guessing and break on change.
   - head: Give the model an out
-    body: Context, limits and a way to say not found narrow what it invents.
+    body: Context, limits and a not found fallback help, and still get tested.
   - head: Criteria we can check
     body: Success criteria steer the model, and acceptance criteria judge it.
-  narration: A good prompt decides the goal, the context and what success looks like, on purpose. Leave them out and the model guesses, and guesses break when the model or the prompt changes. Context, constraints
-    and a way to say not found narrow what it can invent. Success criteria steer the model, and acceptance criteria let a person judge the answer. We rewrote the insurer's claims prompt this way, and any
-    client prompt takes the same headings. Each answer now gets checked against what we said success is.
+  narration: Whoever designs the prompt sets its goal, its context and what success looks like, on purpose. Leave them out and the model guesses, and guesses shift when the model or prompt changes. Context,
+    constraints and a way to say not found help, and still get tested. Success criteria steer the model, and acceptance criteria let a person judge the answer. We rewrote the insurer's claims prompt this
+    way, and any client prompt takes the same headings. Each answer now gets checked against what we said success is.
   cues:
-  - text: A good prompt decides the goal, the context
+  - text: Whoever designs the prompt sets its goal, its context
     beat: Principle card 1 rises in
   - text: and what success looks like, on purpose.
     beat: Holds the finished picture
   - text: Leave them out and the model guesses,
     beat: Principle card 2 rises in
-  - text: and guesses break when the model or the prompt changes.
+  - text: and guesses shift when the model or prompt changes.
     beat: Holds the finished picture
   - text: Context, constraints and a way to say not found
     beat: Principle card 3 rises in
-  - text: narrow what it can invent.
+  - text: help, and still get tested.
     beat: Holds the finished picture
   - text: Success criteria steer the model,
     beat: Principle card 4 rises in

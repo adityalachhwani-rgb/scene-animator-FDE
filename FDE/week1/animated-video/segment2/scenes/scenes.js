@@ -91,68 +91,70 @@
   /* ------------------------------------------------------------------ the anchor table */
   const SYNC = {
     s01: {
-      qs: [0, 'questions', .7], ring: [1, 'thinking', .6, 0.52], bot: [2, 'model', .6], hidden: [2, 'never see', .6, -0.42],
-      e1: [3, 'fits', .6, -0.27], e2: [4, 'costs', .6, -0.36], e3: [5, 'test', .6, -0.44]
+      qs: [0, 'questions', .7], ring: [0, 'reasoning', .6], bot: [1, 'model', .6], hidden: [1, 'never shows', .6, -0.36],
+      e1: [2, 'fits', .6], e2: [3, 'costs', .6], e3: [3, 'test', .6, -0.3]
     },
     s02: {
-      intro: [0, 'questions', .6, -0.34], nums: [0, 'order', .5, -0.34], i1: [1, 'words', .6, -0.33], i2: [2, 'different answers', .6],
-      pulse: [3, 'test', .8, -0.36], i3: [4, 'price', .6], i4: [5, 'prompt', .6]
+      intro: [0, 'terms', .6], nums: [0, 'terms', .5], i1: [0, 'come first', .6], i2: [1, 'different answers', .6],
+      i3: [2, 'price', .6], i4: [3, 'prompt', .6]
     },
     s03: {
-      bot1: [0, 'models', .6], loop: [0, 'work through', .9], head1: [1, 'reasoning models', .5],
-      head2: [2, 'reasoning tokens', .5], chips: [2, 'generates', .6], reply: [3, 'visible reply', .6, -0.28],
-      hidden: [4, 'never appear', .6], billed: [5, 'billed', .6, -0.72], win: [6, 'context window', .6, -0.42], usage: [7, 'reports', .6],
-      head3: [8, 'reasoning effort', .5], scale: [9, 'how much', .8], vals: [10, 'none', .6, -0.34], only: [11, 'only some', .6],
-      reserve: [12, 'reserving', .6, 0.35], k25: [13, 'twenty-five', .6], tune: [14, 'tuning', .6]
+      bot1: [0, 'reasoning model', .6], head1: [0, 'reasoning model', .5], loop: [0, 'extra tokens', .9],
+      head2: [1, 'reasoning tokens', .5], chips: [1, 'reasoning tokens', .6], reply: [2, 'visible reply', .6],
+      hidden: [2, 'never shows', .6], billed: [3, 'billed', .6, -0.41], win: [4, 'context window', .6, -0.32], scope: [5, 'azure openai', .6, -0.46],
+      usage: [6, 'reports', .6], head3: [7, 'reasoning effort', .5], scale: [7, 'how much', .8], vals: [8, 'none', .6],
+      only: [9, 'only some', .6], more: [10, 'more reasoning', .7],
+      reserve: [11, 'reserving', .6, 0.29], k25: [12, 'twenty-five', .6], tune: [13, 'tuning', .6]
     },
     s04: {
-      frames: [0, 'trade', .6], lhead: [1, 'answers directly', .5], lbar: [1, 'quickly', .7, -0.26], lcost: [2, 'cost', .6],
-      rhead: [3, 'thinks first', .5], rbar: [3, 'extra time', .8], rchips: [4, 'before', .6], range: [5, 'one request', .8],
-      lo: [6, 'few hundred', .5], hi: [6, 'tens of thousands', .5], dep: [7, 'how hard', .6],
-      bill: [8, 'bill', .5], wait: [8, 'wait', .5], q: [9, 'improves', .6], meas: [10, 'measure', .6], warn: [11, 'guarantee', .5],
-      p2: [12, 'may', .35], hyb: [12, 'hybrid', .6], anth: [13, 'anthropic', .6], now: [14, 'straight away', .5],
-      longer: [14, 'think for longer', .5], knob: [15, 'chooses', .6, -0.27], vendor: [16, 'vendor', .6], ms: [17, 'microsoft', .6],
-      name: [18, 'name the setting', .6]
+      frames: [0, 'trade', .6], lhead: [1, 'answers directly', .5], lbar: [1, 'quickly', .7, -0.27], lcost: [2, 'cost', .6],
+      rhead: [3, 'reasoning model', .5], rbar: [3, 'time', .8], rchips: [3, 'before', .6], range: [4, 'one request', .8],
+      lo: [5, 'few hundred', .5], hi: [5, 'tens of thousands', .5], dep: [6, 'how hard', .6],
+      bill: [7, 'bill', .5], wait: [7, 'wait', .5], q: [8, 'improves', .6], meas: [8, 'measure', .6, -0.36], warn: [9, 'gain', .5, -0.33],
+      p2: [10, 'some', .35], now: [10, 'with or without', .5], anth: [11, 'anthropic', .6], hyb: [11, 'hybrid', .6],
+      ms: [12, 'azure openai', .6], knob: [12, 'none', .6, -0.26], vendor: [13, 'label', .6], name: [13, 'name', .6, -0.31]
     },
     s05: {
-      chips: [0, 'next piece', .6], up: [1, 'another', .6, 0.38], fork: [1, 'small differences', .5, 0.58], down: [2, 'different path', .8],
-      dial: [3, 'temperature', .6], zero: [4, 'zero', .8, -0.28], reduce: [4, 'reduces', .8],
-      p2: [5, 'in september', .4], src: [5, 'horace', .6, -0.44], prompt: [6, 'same prompt', .6], model: [7, 'open model', .6],
-      runs: [7, 'thousand', .6, 0.44], n80: [8, 'eighty', 1.0], server: [9, 'server', .6], batch: [10, 'batches', .6],
-      p3: [11, 'that', .4], open: [11, 'open model', .6], dep: [12, "insurer's", .6, -0.26], seed: [13, 'seed', .6],
-      nog: [14, 'not guaranteed', .6], best: [15, 'best effort', .6, -0.32], diff: [16, 'differs', .6], read: [17, 'read the page', .6]
+      chips: [0, 'one token', .6], up: [1, 'and', .6], fork: [1, 'small differences', .5], down: [2, 'different path', .8],
+      dial: [3, 'temperature', .6], zero: [4, 'zero', .8, -0.35], reduce: [4, 'reduces', .8],
+      p2: [5, 'in september', .4], src: [5, 'horace', .6, 0.28], prompt: [6, 'one prompt', .6], model: [6, 'open model', .6, 0.28],
+      runs: [6, 'thousand', .6], n80: [7, 'eighty', 1.0], server: [8, 'server', .6, -0.5], batch: [8, 'batches', .6, -0.59],
+      p3: [9, 'that', .4], open: [9, 'open model', .6], dep: [10, "insurer's", .6, -0.26], seed: [11, 'microsoft', .6],
+      nog: [11, 'guaranteed', .6], best: [12, 'best effort', .6, -0.38], diff: [13, 'differ', .6], read: [14, 'read the page', .6]
     },
     s06: {
-      one: [0, 'one run', .6, 0.29], illus: [1, 'illustration', .5], q: [1, 'same question', .6], letter: [2, 'claim letter', .6],
-      slots: [2, 'five times', .6, -0.47], qring: [3, 'what date', .6], a: [4, 'four answers', .6], b: [4, 'different one', .6],
-      four: [5, 'four out of five', .6], pct: [5, 'eighty percent', .6], grey: [6, 'single answer', .6], cmp: [7, 'compare', .6, -0.4],
-      p2: [8, 'write', .4], rec: [8, 'model', .6, -0.52], ver: [8, 'version', .5], set: [9, 'settings', .5], date: [9, 'date', .5, -0.5],
-      exp: [10, 'another experiment', .6], stop: [11, 'never promise', .6], often: [12, 'how often', .6, -0.26], person: [13, 'person checks', .6]
+      one: [0, 'single run', .6, 0.32], illus: [1, 'illustration', .5], q: [1, 'same question', .6], letter: [2, 'claim letter', .6],
+      slots: [2, 'five times', .6, -0.49], qring: [3, 'what date', .6], a: [4, 'four answers', .6], b: [4, 'different one', .6],
+      four: [5, 'four out of five', .6], pct: [5, 'eighty percent', .6], grey: [6, 'that figure', .6], cmp: [6, 'compare', .6, -0.56],
+      p2: [7, 'agreement', .4], cons: [7, 'consistency', .6, -0.26], wrong: [8, 'wrong date', .6, -0.29], check: [9, 'check', .6],
+      rec: [10, 'model', .6, -0.49], ver: [10, 'version', .5], set: [10, 'settings', .5], date: [11, 'date', .5],
+      exp: [11, 'new experiment', .6, -0.29], stop: [12, 'never promise', .6], often: [13, 'how often', .6], person: [14, 'person checks', .6, -0.33]
     },
     s07: {
-      frame: [0, 'tokens', .6], f1: [1, 'input tokens', .6], f2: [2, 'output tokens', .6], list: [3, 'price list', .6],
-      hdr: [4, 'per million', .6], rows: [4, 'differ', .6], cal: [5, 'day we quote', .6, -0.29],
-      p2: [6, 'to show', .4], rates: [7, 'illustration', .6, 0.43], r2: [7, 'two cost units', .6], r8: [8, 'eight', .6],
-      req: [9, 'insurer request', .6], in62: [10, 'sixty-two', .6], a3: [10, 'three thousand', .6],
-      s1: [11, 'sixty-two', .6], e1: [12, 'zero point', .6], s2: [13, 'three thousand', .6], e2: [14, 'zero point', .6],
-      tot: [15, 'zero point', .6], x4: [16, 'four times', .6], ol: [17, 'think', .6, -0.49]
+      frame: [0, 'paid calls', .6], f1: [1, 'input tokens', .6], f2: [2, 'output tokens', .6], list: [3, 'price list', .6],
+      hdr: [4, 'per million', .6], rows: [4, 'differ', .6], cal: [5, 'day we quote', .6, -0.26],
+      p2: [6, 'to show', .4], rates: [6, 'illustration', .6], r2: [7, 'two units', .6], r8: [7, 'eight', .6],
+      req: [8, 'insurer request', .6], in62: [9, 'sixty-two', .6], a3: [9, 'three thousand', .6],
+      s1: [10, 'sixty-two', .6], e1: [11, 'zero point', .6], s2: [12, 'three thousand', .6], e2: [13, 'zero point', .6],
+      tot: [14, 'zero point', .6], x4: [15, 'four times', .6, -0.26], ol: [16, 'reasoning tokens', .6]
     },
     s08: {
-      before: [0, 'zero point', .9], reas: [1, 'seven thousand', .8], vis: [2, 'three thousand', .6], billed: [3, 'billed', .6, -0.47],
-      o10: [4, 'ten thousand', .6], sum: [5, 'ten thousand', .6], e08: [6, 'zero point', .6], plus: [7, 'input cost', .6],
-      after: [8, 'zero point', 1.0], pct: [9, 'thirty-eight', .6], same: [10, 'same length', .6, -0.55],
-      p2: [11, 'then', .4], runs: [12, 'many times', .8, -0.33], mult: [13, 'twenty-five runs', .6, 0.43], e51: [14, 'five point', .6, -0.26],
-      win: [15, 'window', .6, -0.32], inp: [16, 'sixty-two', .8], res: [16, 'twenty-five', .8, 0.49], tot: [17, 'eighty-seven', .6],
-      fit: [18, 'fits', .5], spare: [19, 'forty-one', .6]
+      before: [0, 'zero point', .9], reas: [1, 'seven thousand', .8], vis: [2, 'three thousand', .6], billed: [3, 'billed', .6],
+      o10: [4, 'ten thousand', .6, -0.3], sum: [5, 'ten thousand', .6], e08: [6, 'zero point', .6], plus: [7, 'input cost', .6],
+      after: [8, 'zero point', 1.0], pct: [9, 'thirty-eight', .6], same: [9, 'same length', .6, -0.44],
+      p2: [10, 'testing', .4], runs: [10, 'multiplies', .8], mult: [11, 'twenty-five runs', .6], e51: [12, 'five point', .6],
+      win: [13, 'window', .6], inp: [14, 'sixty-two', .8], res: [14, 'twenty-five', .8, 0.33], tot: [15, 'eighty-seven', .6, 0.29],
+      fit: [16, 'fits', .5], spare: [17, 'forty-one', .6]
     },
     s09: {
-      big: [0, 'bigger', .6], prompt: [0, 'prompt', .6], q: [1, 'already', .5], src: [2, 'anthropic', .6],
-      s1: [3, 'simplest', .6], s2: [4, 'complexity', .9, -0.29], single: [5, 'single model call', .6, -0.28], rex: [6, 'retrieval', .6],
-      p2: [7, 'a prompt', .35], lh: [7, 'may be enough', .5], l1: [7, 'text goes in', .6], l2: [8, 'one step', .6],
-      l3: [8, 'person reviews', .6], l4: [9, 'volume', .6, -0.28], rh: [10, 'need more', .5], r1: [10, 'live data', .6, -0.67],
-      r2: [11, 'actions', .6], r3: [12, 'far beyond', .6], weigh: [13, 'weigh', .6],
-      p3: [14, 'weighed', .4], bal: [14, 'insurer', .6, -0.48], c1: [15, 'claim letter', .6], c2: [16, 'tracking', .6],
-      slow: [17, 'which part', .6, -0.37], first: [17, 'finding out', .6]
+      big: [0, 'bigger', .6], prompt: [1, 'prompt', .6], q: [1, 'already', .5], src: [2, 'microsoft', .6],
+      s1: [3, 'lowest level', .6], single: [4, 'direct model call', .6], rex: [4, 'well-crafted', .6, -0.27],
+      s2: [5, 'agent with tools', .9, -0.38], s3: [5, 'several agents', .6],
+      p2: [6, 'a prompt', .35], lh: [6, 'may be enough', .5], l1: [6, 'text goes in', .6], l2: [7, 'one step', .6],
+      l3: [7, 'person reviews', .6], l4: [7, 'volume', .6], rh: [8, 'need more', .5], r1: [8, 'live data', .6, -0.32],
+      r2: [9, 'actions', .6], r3: [10, 'beyond', .6], weigh: [11, 'weigh', .6, -0.28],
+      p3: [12, 'for the insurer', .4], bal: [12, 'insurer', .6], c1: [12, 'claim letter', .6], c2: [13, 'tracking', .6],
+      slow: [14, 'which part', .6, -0.33], first: [14, 'finding out', .6]
     }
   };
   window.__SYNC__ = SYNC;
@@ -161,7 +163,7 @@
   SCENES.s01 = {
     build(h) {
       const s = {}, Y = [380, 520, 660];
-      s.qs = ['Same answer every time?', 'Would thinking help?', 'What will it cost?']
+      s.qs = ['Same answer every time?', 'Does more reasoning help?', 'What will it cost?']
         .map((t, i) => pill(h, 430, Y[i], 560, 90, t, { fill: i === 1 ? C.navy : C.tint2, color: i === 1 ? C.white : C.navy, size: 30, shadow: false }));
       s.ring = ring(h, 430, Y[1], 590, 118, { color: C.blue, w: 5 });
       s.link = h.dotted('M720,520 C860,520 980,470 1130,470', { w: 6 });
@@ -201,7 +203,7 @@
       s.n = Y.map((y, i) => numChip(h, 200, y, i + 1));
       s.items = ['Define reasoning model, reasoning tokens and reasoning effort.',
         'Measure how often repeated runs of one prompt agree.',
-        'Price one insurer request, with and without thinking.',
+        'Price one insurer request, with and without reasoning tokens.',
         'Decide when a single well-written prompt is enough.'].map((t, i) => txt(h, t, 270, Y[i], { size: 34 }));
       return s;
     },
@@ -210,8 +212,7 @@
       show(h, s.intro, P(h, T, 'intro'), { dy: 10 });
       const sp = PS(h, T, 'nums', 0, 'inOut');
       drawIn(h, s.spine, sp);
-      const pulse = Math.sin(Math.PI * P(h, T, 'pulse', 'inOut'));
-      s.n.forEach((el, i) => { const p = PS(h, T, 'nums', i * .12); h.set(el, { o: p, s: (.6 + .4 * p) * (i === 1 ? 1 + .25 * pulse : 1) }); });
+      s.n.forEach((el, i) => { const p = PS(h, T, 'nums', i * .12); h.set(el, { o: p, s: .6 + .4 * p }); });
       ['i1', 'i2', 'i3', 'i4'].forEach((k, i) => show(h, s.items[i], P(h, T, k), { dx: -20 }));
     }
   };
@@ -221,17 +222,17 @@
     build(h) {
       const s = {}, X = [340, 960, 1580];
       s.head1 = pill(h, X[0], 268, 400, 66, 'Reasoning model');
-      s.body1 = lines(h, ['A model that works through', 'a problem before it replies.'], X[0], 340, { size: 24 });
+      s.body1 = lines(h, ['It generates reasoning tokens', 'before the visible reply.'], X[0], 340, { size: 24 });
       s.head2 = pill(h, X[1], 268, 400, 66, 'Reasoning tokens');
-      s.body2 = lines(h, ['The working, billed as output', 'and held in the window.'], X[1], 340, { size: 24 });
+      s.body2 = lines(h, ['Unseen in the reply, billed as', 'output and held in the window.'], X[1], 340, { size: 24 });
       s.head3 = pill(h, X[2], 268, 400, 66, 'Reasoning effort');
-      s.body3 = lines(h, ['A setting for how much', 'working the model does.'], X[2], 340, { size: 24 });
+      s.body3 = lines(h, ['A parameter that sets how much', 'reasoning the model applies.'], X[2], 340, { size: 24 });
       // column 1: a model with a looping thought path
       s.bot1 = h.group(); h.bot(X[0], 600, 1.25, { parent: s.bot1 });
       s.loop = h.group();
       h.el('path', { d: 'M230,470 C190,410 260,400 300,440 C340,480 410,460 438,418', fill: 'none', stroke: C.blue, 'stroke-width': 6, 'stroke-linecap': 'round' }, s.loop);
       h.el('path', { d: 'M452,398 L428,412 L446,428 Z', fill: C.blue, stroke: C.blue, 'stroke-width': 3, 'stroke-linejoin': 'round' }, s.loop);
-      s.loopL = h.label('Works it through first', X[0], 760, { size: 24, weight: 600, color: C.navy });
+      s.loopL = h.label('Reasoning before the reply', X[0], 760, { size: 24, weight: 600, color: C.navy });
       // column 2: hidden chips then the visible reply, inside the window
       s.frame = h.el('rect', { x: 760, y: 428, width: 400, height: 222, rx: 18, fill: C.white, stroke: C.tint2, 'stroke-width': 4 });
       s.winL = h.label('Context window', X[1], 408, { size: 24, weight: 700, color: C.navy });
@@ -240,17 +241,23 @@
       s.hidL = h.label('Hidden', 1110, 490, { size: 22, weight: 600, color: C.grey });
       s.reply = tile(h, X[1], 590, 340, 60, 'Visible reply', { size: 24, weight: 700, color: C.white, fill: C.blue, stroke: C.blue, shadow: false });
       s.billed = pill(h, X[1], 695, 300, 50, 'Billed as output', { fill: C.tint2, color: C.navy, size: 24, shadow: false });
-      s.usage = tile(h, X[1], 760, 380, 50, '"reasoning_tokens"', { size: 24, weight: 600, color: C.white, fill: C.navy, stroke: C.navy, shadow: false });
+      s.scope = h.label('For Azure OpenAI reasoning models.', X[1], 742, { size: 22, weight: 600, color: C.grey });
+      s.usage = tile(h, X[1], 790, 380, 44, '"reasoning_tokens"', { size: 24, weight: 600, color: C.white, fill: C.navy, stroke: C.navy, shadow: false });
       // column 3: the effort scale
       const vals = ['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'];
       s.scale = h.line('M1490,760 L1490,430', { w: 6, color: C.tint3 });
       s.vals = vals.map((v, i) => { const g = h.group(), y = 760 - i * 55;
         h.circle(1490, y, 10, { fill: C.blue, parent: g }); txt(h, v, 1520, y, { size: 24, weight: 600, color: C.ink, parent: g }); return g; });
       s.only = h.label('Accepted values vary by model.', X[2], 805, { size: 24, weight: 600, color: C.grey });
+      s.more = h.group();
+      h.line('M1760,740 L1760,500', { w: 5, color: C.navy, parent: s.more });
+      h.el('path', { d: 'M1760,478 L1746,502 L1774,502 Z', fill: C.navy, stroke: C.navy, 'stroke-width': 3, 'stroke-linejoin': 'round' }, s.more);
+      h.label('More', 1760, 428, { size: 22, weight: 700, color: C.navy, parent: s.more });
+      h.label('tokens', 1760, 454, { size: 22, weight: 700, color: C.navy, parent: s.more });
       s.reserve = tile(h, 760, 868, 1100, 56, 'Reserve at least 25,000 tokens for reasoning and the answer.', { size: 26, weight: 700, color: C.navy, fill: C.tint1, stroke: C.blue, sw: 3 });
       s.k25 = ring(h, 760, 868, 1114, 66, { color: C.navy, w: 4, r: 30 });
       s.tune = pill(h, 1590, 868, 400, 56, 'Then tune to real usage.', { fill: C.navy, size: 24 });
-      s.note = caption(h, 'Microsoft Learn, Reasoning models in Microsoft Foundry, updated 16 December 2026.');
+      s.note = caption(h, 'Microsoft Learn, Azure OpenAI reasoning models (Microsoft Foundry), updated 16 December 2026. Values and billing as documented there.');
       return s;
     },
     update(h, s) {
@@ -268,11 +275,13 @@
       show(h, s.billed, P(h, T, 'billed'), { dy: 10 });
       const w = P(h, T, 'win');
       s.frame.setAttribute('stroke', w > .5 ? C.blue : C.tint2); show(h, s.winL, w);
+      show(h, s.scope, P(h, T, 'scope'));
       show(h, s.usage, P(h, T, 'usage'), { dy: 10 });
       show(h, s.head3, P(h, T, 'head3'), { dy: 10 }); show(h, s.body3, P(h, T, 'head3'), { dy: 8 });
       drawIn(h, s.scale, P(h, T, 'scale', 'inOut'));
       s.vals.forEach((g, i) => show(h, g, PS(h, T, 'vals', i * .07), { dx: -10 }));
       show(h, s.only, P(h, T, 'only'));
+      show(h, s.more, P(h, T, 'more'), { dy: 12 });
       show(h, s.reserve, P(h, T, 'reserve'), { dy: 10 });
       show(h, s.k25, P(h, T, 'k25'), { from: 1 });
       show(h, s.tune, P(h, T, 'tune'), { dx: -16 });
@@ -287,7 +296,7 @@
       s.p1 = h.group();
       s.frames = [LX, RX].map(x => h.card(x, 515, 780, 470, { fill: C.white, stroke: C.tint2, parent: s.p1 }));
       s.lhead = pill(h, LX, 330, 340, 62, 'Answers directly', { parent: s.p1 });
-      s.rhead = pill(h, RX, 330, 300, 62, 'Thinks first', { parent: s.p1 });
+      s.rhead = pill(h, RX, 330, 320, 62, 'Reasoning first', { parent: s.p1 });
       // time bars on one scale
       s.ltl = txt(h, 'Time', LX - 330, 425, { size: 24, weight: 700, color: C.navy, parent: s.p1 });
       s.lbar = h.el('rect', { x: LX - 240, y: 405, width: 0, height: 40, rx: 10, fill: C.blue }, s.p1);
@@ -307,22 +316,22 @@
       s.bill = h.badge(RX + 360, 617, 'warn', 20); s.p1.appendChild(s.bill);
       s.q = pill(h, 360, 840, 300, 60, 'Better answer?', { fill: C.tint2, color: C.navy, size: 26, shadow: false, parent: s.p1 });
       s.warnQ = h.badge(530, 840, 'warn', 20); s.p1.appendChild(s.warnQ);
-      s.meas = tile(h, 1150, 840, 880, 64, 'Measure the gain on our own task.', { size: 28, weight: 700, color: C.navy, fill: C.tint1, stroke: C.blue, sw: 3, parent: s.p1 });
+      s.meas = tile(h, 1150, 840, 880, 64, 'Raise the setting when evaluations show a gain.', { size: 28, weight: 700, color: C.navy, fill: C.tint1, stroke: C.blue, sw: 3, parent: s.p1 });
       // phase 2: the vendor term
       s.p2 = h.group();
       s.hyb = pill(h, LX, 300, 520, 66, 'Hybrid reasoning model', { parent: s.p2 });
-      s.anth = tile(h, LX, 385, 460, 56, 'Anthropic, February 2025', { size: 24, fill: C.tint1, stroke: C.tint2, shadow: false, parent: s.p2 });
+      s.anth = tile(h, LX, 385, 520, 56, 'Anthropic, Claude Sonnet, 2026', { size: 24, fill: C.tint1, stroke: C.tint2, shadow: false, parent: s.p2 });
       s.track = h.el('rect', { x: LX - 260, y: 490, width: 520, height: 84, rx: 42, fill: C.tint1, stroke: C.tint2, 'stroke-width': 3 }, s.p2);
       s.knob = h.el('rect', { x: LX - 252, y: 498, width: 248, height: 68, rx: 34, fill: C.tint3 }, s.p2);
-      s.now = h.label('Answer now', LX - 128, 532, { size: 26, weight: 700, color: C.navy, parent: s.p2 });
-      s.longer = h.label('Think longer', LX + 128, 532, { size: 26, weight: 700, color: C.navy, parent: s.p2 });
-      s.vendor = h.label('One vendor\u2019s term.', LX, 640, { size: 26, weight: 600, color: C.grey, parent: s.p2 });
+      s.now = h.label('With reasoning', LX - 128, 532, { size: 26, weight: 700, color: C.navy, parent: s.p2 });
+      s.longer = h.label('No reasoning', LX + 128, 532, { size: 26, weight: 700, color: C.navy, parent: s.p2 });
+      s.vendor = h.label('A vendor\u2019s label.', LX, 640, { size: 26, weight: 600, color: C.grey, parent: s.p2 });
       s.ms = h.group(s.p2);
-      tile(h, RX, 400, 700, 120, ['Microsoft names a', 'reasoning effort setting.'], { size: 28, lh: 40, weight: 700, color: C.navy, fill: C.white, stroke: C.blue, sw: 3, parent: s.ms });
+      tile(h, RX, 400, 700, 120, ['Several Azure OpenAI', 'models accept none.'], { size: 28, lh: 40, weight: 700, color: C.navy, fill: C.white, stroke: C.blue, sw: 3, parent: s.ms });
       h.line(`M${RX - 260},560 L${RX + 260},560`, { w: 6, color: C.tint3, parent: s.ms });
       ['none', 'max'].forEach((t, i) => { h.circle(RX - 260 + i * 520, 560, 10, { fill: C.blue, parent: s.ms }); h.label(t, RX - 260 + i * 520, 600, { size: 24, weight: 600, color: C.ink, parent: s.ms }); });
-      s.name = tile(h, 960, 790, 1100, 70, 'With the client, we name the setting we chose.', { size: 30, weight: 700, color: C.navy, fill: C.tint1, stroke: C.blue, sw: 3, parent: s.p2 });
-      s.note = caption(h, 'Microsoft Learn, Reasoning models in Microsoft Foundry, updated 16 December 2026. Anthropic announcement, 24 February 2025.');
+      s.name = tile(h, 960, 790, 1100, 70, 'With the client, we name the exact setting.', { size: 30, weight: 700, color: C.navy, fill: C.tint1, stroke: C.blue, sw: 3, parent: s.p2 });
+      s.note = caption(h, 'Microsoft Learn, Azure OpenAI reasoning models, updated 16 December 2026. Anthropic, Claude Sonnet page (Sonnet 5.5, 28 September 2026).');
       return s;
     },
     update(h, s) {
@@ -344,7 +353,7 @@
       show(h, s.hyb, P(h, T, 'hyb'), { dy: 10 });
       show(h, s.anth, P(h, T, 'anth'), { dy: 8 });
       const nw = P(h, T, 'now'); show(h, s.track, nw, { from: 1 }); show(h, s.now, nw);
-      show(h, s.longer, P(h, T, 'longer'));
+      show(h, s.longer, nw);
       const kb = P(h, T, 'knob', 'inOut');
       s.knob.setAttribute('x', LX - 252 + 256 * kb); h.set(s.knob, { o: nw });
       show(h, s.vendor, P(h, T, 'vendor'));
@@ -399,7 +408,7 @@
       s.best = pill(h, 1360, 540, 260, 56, 'Best effort', { fill: C.tint2, color: C.navy, size: 26, shadow: false, parent: s.p3 });
       s.diff = h.label('Accepted settings differ by model.', 960, 690, { size: 28, weight: 600, color: C.ink, parent: s.p3 });
       s.read = tile(h, 960, 820, 1000, 70, 'Read the page for the deployment we use.', { size: 30, weight: 700, color: C.navy, fill: C.tint1, stroke: C.blue, sw: 3, parent: s.p3 });
-      s.note = caption(h, 'Thinking Machines Lab, 10 September 2025, open model. Microsoft Learn, reproducible output, updated 5 June 2026.');
+      s.note = caption(h, 'Thinking Machines Lab, 10 September 2025, open model. Microsoft Learn, reproducible output (Foundry classic), updated 5 June 2026.');
       return s;
     },
     update(h, s) {
@@ -465,11 +474,13 @@
       s.rows = R.map((t, i) => { const g = h.group(s.p2), y = 460 + i * 80;
         into(g, h.badge(260, y, 'ok', 20)); txt(h, t, 300, y, { size: 30, weight: 600, parent: g }); return g; });
       s.exp = h.label('A new version is a new experiment.', 480, 840, { size: 26, weight: 600, color: C.grey, parent: s.p2 });
-      s.stop = h.group(s.p2); into(s.stop, h.badge(1080, 380, 'stop', 24)); txt(h, 'Promise identical answers.', 1125, 380, { size: 30, weight: 600, parent: s.stop });
-      s.often = tile(h, 1380, 530, 700, 74, 'The answers agreed in 4 of 5 runs.', { size: 30, weight: 700, color: C.navy, fill: C.tint1, stroke: C.blue, sw: 3, parent: s.p2 });
+      s.cons = tile(h, 1380, 360, 760, 70, 'Agreement measures consistency.', { size: 30, weight: 700, color: C.white, fill: C.navy, stroke: C.navy, parent: s.p2 });
+      s.wrong = h.group(s.p2); into(s.wrong, h.badge(1050, 460, 'warn', 22)); txt(h, 'Five runs can agree on a wrong date.', 1090, 460, { size: 28, weight: 600, parent: s.wrong });
+      s.check = h.group(s.p2); into(s.check, h.badge(1050, 545, 'ok', 22)); txt(h, 'We check the answers against the letter.', 1090, 545, { size: 28, weight: 600, parent: s.check });
+      s.stop = h.group(s.p2); into(s.stop, h.badge(1050, 640, 'stop', 22)); txt(h, 'Promise identical answers.', 1090, 640, { size: 28, weight: 600, parent: s.stop });
+      s.often = tile(h, 1380, 740, 760, 70, 'We report how often the runs agreed.', { size: 28, weight: 700, color: C.navy, fill: C.tint1, stroke: C.blue, sw: 3, parent: s.p2 });
+      s.person = h.group(s.p2); into(s.person, h.badge(1050, 840, 'ok', 22)); txt(h, 'A person checks the answer before use.', 1090, 840, { size: 28, weight: 600, parent: s.person });
       s.note = caption(h, 'Illustrative example: five runs of one question about one claim letter.');
-      s.person = h.group(s.p2); h.person(1160, 700, 0.8, { parent: s.person }); into(s.person, h.badge(1215, 650, 'ok', 20));
-      txt(h, 'A person checks before use.', 1250, 705, { size: 30, weight: 600, parent: s.person });
       return s;
     },
     update(h, s) {
@@ -488,9 +499,12 @@
       show(h, s.rec, P(h, T, 'rec'), { dy: 10, from: .97 });
       ['rec', 'ver', 'set', 'date'].forEach((k, i) => show(h, s.rows[i], P(h, T, k), { dx: -14 }));
       show(h, s.exp, P(h, T, 'exp'));
+      show(h, s.cons, P(h, T, 'cons'), { dy: 10 });
+      show(h, s.wrong, P(h, T, 'wrong'), { dx: -14 });
+      show(h, s.check, P(h, T, 'check'), { dx: -14 });
       show(h, s.stop, P(h, T, 'stop'), { dx: -14 });
       show(h, s.often, P(h, T, 'often'), { dy: 10 });
-      show(h, s.person, P(h, T, 'person'), { dy: 10 });
+      show(h, s.person, P(h, T, 'person'), { dx: -14 });
       show(h, s.note, P(h, T, 'illus'));
     }
   };
@@ -577,10 +591,10 @@
       const s = {}, X0 = 420, US = 5000;            // 1 unit = 5000 px on the cost scale
       s.p1 = h.group();
       s.axis = txt(h, 'Cost of one call, in illustrative cost units', X0, 250, { size: 24, weight: 600, color: C.grey, parent: s.p1 });
-      s.bL = h.label('Without thinking', X0 - 24, 320, { size: 26, weight: 700, color: C.navy, anchor: 'end', parent: s.p1 });
+      s.bL = h.label('Without reasoning', X0 - 24, 320, { size: 26, weight: 700, color: C.navy, anchor: 'end', parent: s.p1 });
       s.bBar = h.el('rect', { x: X0, y: 290, width: 0, height: 60, rx: 12, fill: C.tint3 }, s.p1);
       s.bV = txt(h, '0.148 units', X0 + 0.148 * US + 20, 320, { size: 30, weight: 800, color: C.ink, parent: s.p1 });
-      s.aL = h.label('With thinking', X0 - 24, 410, { size: 26, weight: 700, color: C.navy, anchor: 'end', parent: s.p1 });
+      s.aL = h.label('With reasoning', X0 - 24, 410, { size: 26, weight: 700, color: C.navy, anchor: 'end', parent: s.p1 });
       s.aBar = h.el('rect', { x: X0, y: 380, width: 0, height: 60, rx: 12, fill: C.navy }, s.p1);
       s.aV = txt(h, '0.204 units', X0 + 0.204 * US + 20, 410, { size: 30, weight: 800, color: C.ink, parent: s.p1 });
       s.pct = pill(h, X0 + 0.204 * US + 300, 410, 140, 54, '+38%', { fill: C.blue, size: 28, parent: s.p1 });
@@ -620,7 +634,7 @@
       s.fit = h.badge(B0 + 87000 * BS, 740, 'ok', 26);
       s.p2.appendChild(s.fit);
       s.eq = tile(h, 960, 850, 1060, 64, '62,000 + 25,000 = 87,000, within 128,000.', { size: 30, weight: 700, color: C.navy, fill: C.tint1, stroke: C.blue, sw: 3, parent: s.p2 });
-      s.note = caption(h, 'Illustrative rates and token counts. Reasoning tokens are billed as output: Microsoft Learn, updated 16 December 2026.');
+      s.note = caption(h, 'Illustrative rates and token counts. Reasoning tokens billed as output on Azure OpenAI reasoning models: Microsoft Learn, updated 16 December 2026.');
       s.K = { X0, US, B0, BS };
       return s;
     },
@@ -666,7 +680,7 @@
       const s = {}, LX = 520, RX = 1400;
       // phase 1: the guidance
       s.p1 = h.group();
-      s.src = tile(h, 960, 270, 520, 60, 'Anthropic, December 2024', { size: 26, fill: C.tint1, stroke: C.tint2, shadow: false, parent: s.p1 });
+      s.src = tile(h, 960, 270, 520, 60, 'Microsoft, December 2026', { size: 26, fill: C.tint1, stroke: C.tint2, shadow: false, parent: s.p1 });
       s.prompt = h.group(s.p1); h.doc(300, 500, 170, 130, { parent: s.prompt }); h.label('Prompt', 300, 600, { size: 26, weight: 700, color: C.navy, parent: s.prompt });
       s.q = pill(h, 400, 430, 64, 64, '?', { fill: C.blue, size: 34, parent: s.p1 });
       s.big = h.group(s.p1);
@@ -675,12 +689,11 @@
       [[1360, 500], [1520, 500], [1680, 500], [1440, 620], [1600, 620]].forEach(([x, y]) => h.card(x, y, 110, 70, { fill: C.tint1, stroke: C.tint3, shadow: false, parent: s.big }));
       s.stair = h.line('M520,780 L720,780 L720,680 L920,680 L920,580 L1120,580', { w: 8, color: C.tint3, parent: s.p1 });
       s.step1 = h.line('M520,780 L720,780', { w: 10, color: C.blue, parent: s.p1 });
-      s.s1L = h.label('Simplest solution', 620, 820, { size: 24, weight: 700, color: C.navy, parent: s.p1 });
-      s.s2L = h.label('More complexity only when needed', 920, 530, { size: 24, weight: 600, color: C.grey, parent: s.p1 });
-      s.single = pill(h, 300, 690, 300, 54, 'Single model call', { fill: C.navy, size: 24, parent: s.p1 });
-      s.rex = h.group(s.p1);
-      pill(h, 225, 765, 150, 48, 'Retrieval', { fill: C.tint2, color: C.navy, size: 22, shadow: false, parent: s.rex });
-      pill(h, 385, 765, 150, 48, 'Examples', { fill: C.tint2, color: C.navy, size: 22, shadow: false, parent: s.rex });
+      s.rule = h.label('Use the lowest level of complexity that meets the need.', 960, 350, { size: 26, weight: 600, color: C.ink, parent: s.p1 });
+      s.s1L = h.label('Direct model call', 620, 815, { size: 24, weight: 700, color: C.navy, parent: s.p1 });
+      s.rexL = h.label('with a well-crafted prompt', 620, 847, { size: 22, weight: 600, color: C.ink, parent: s.p1 });
+      s.s2L = h.label('Agent with tools', 836, 714, { size: 22, weight: 700, color: C.grey, parent: s.p1 });
+      s.s3L = h.label('Several agents', 1022, 612, { size: 22, weight: 700, color: C.grey, parent: s.p1 });
       // phase 2: the signals
       s.p2 = h.group();
       s.cards = [LX, RX].map(x => h.card(x, 520, 800, 470, { fill: C.white, stroke: C.tint2, parent: s.p2 }));
@@ -706,7 +719,7 @@
       s.c2 = pill(h, 1420, 655, 560, 60, 'Track every claim across systems', { fill: C.white, color: C.navy, stroke: C.navy, sw: 3, size: 26, parent: s.p3 });
       s.illus = h.label('Illustrative examples', 960, 745, { size: 22, weight: 500, color: C.grey, parent: s.p3 });
       s.first = tile(h, 960, 850, 600, 66, 'Find out first.', { size: 32, weight: 800, color: C.navy, fill: C.tint1, stroke: C.blue, sw: 3, parent: s.p3 });
-      s.note = caption(h, 'Anthropic, Building effective agents, 19 December 2024. The signals are practice, weighed together.');
+      s.note = caption(h, 'Microsoft Azure Architecture Center, AI agent orchestration patterns, updated 9 December 2026. The signals are practice, weighed together.');
       return s;
     },
     update(h, s) {
@@ -716,10 +729,10 @@
       show(h, s.prompt, P(h, T, 'prompt'), { dy: 10 });
       show(h, s.q, P(h, T, 'q'), { from: .5 });
       show(h, s.src, P(h, T, 'src'), { dy: 8 });
-      const a1 = P(h, T, 's1', 'inOut'); drawIn(h, s.step1, a1); show(h, s.s1L, P(h, T, 's1'));
+      const a1 = P(h, T, 's1', 'inOut'); drawIn(h, s.step1, a1); show(h, s.rule, P(h, T, 's1'), { dy: 8 });
+      show(h, s.s1L, P(h, T, 'single'), { dy: 8 }); show(h, s.rexL, P(h, T, 'rex'), { dy: 8 });
       const a2 = P(h, T, 's2', 'inOut'); drawIn(h, s.stair, a2); show(h, s.s2L, P(h, T, 's2'));
-      show(h, s.single, P(h, T, 'single'), { dy: 8 });
-      show(h, s.rex, P(h, T, 'rex'), { dy: 8 });
+      show(h, s.s3L, P(h, T, 's3'));
       h.set(s.p2, { o: gone(h, T, 'p3') });
       s.cards.forEach((c, i) => show(h, c, i ? P(h, T, 'rh') : P(h, T, 'lh'), { from: .97 }));
       show(h, s.lh, P(h, T, 'lh'), { dy: 8 }); show(h, s.rh, P(h, T, 'rh'), { dy: 8 });

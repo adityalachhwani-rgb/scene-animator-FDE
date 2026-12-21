@@ -7,7 +7,7 @@ Scene numbers match the scenes in the video. Agreement counts how many documents
 
 | Scene | Claim | Documents | Agreement | Source as cited | Contradiction | MONITOR | Human check |
 |---|---|---|---|---|---|---|---|
-| 5 | RAND interviewed 65 experienced AI engineers and researchers (50 industry, 15 academia), each with at least five years building AI/ML models; the first root cause named: industry stakeholders often misunderstand or miscommunicate what problem needs to be solved, leading to models optimized for the wrong metrics or that do not fit the business workflow | research-brief-claude, research-brief-chatgpt | 2 | https://www.rand.org/pubs/research_reports/RRA2680-1.html 2024-08-13 |  | yes | |
+| 5 | RAND interviewed 65 experienced data scientists and engineers, each with at least five years building AI/ML models in industry or academia; the first root cause named: industry stakeholders often misunderstand or miscommunicate what problem needs to be solved, leading to models optimized for the wrong metrics or that do not fit the business workflow | research-brief-claude, research-brief-chatgpt | 2 | https://www.rand.org/pubs/research_reports/RRA2680-1.html 2024-08-13 |  | yes | |
 
 ## Single-source claims
 
@@ -19,7 +19,7 @@ None.
 
 ## MONITOR flags
 
-- Scene 5: RAND interviewed 65 experienced AI engineers and researchers (50 industry, 15 academia), each with at least five years building AI/ML models; the first root cause named: industry stakeholders often misunderstand or miscommunicate what problem needs to be solved, leading to models optimized for the wrong metrics or that do not fit the business workflow
+- Scene 5: RAND interviewed 65 experienced data scientists and engineers, each with at least five years building AI/ML models in industry or academia; the first root cause named: industry stakeholders often misunderstand or miscommunicate what problem needs to be solved, leading to models optimized for the wrong metrics or that do not fit the business workflow
 
 ## Topic and learning outcomes
 

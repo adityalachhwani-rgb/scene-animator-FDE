@@ -86,3 +86,83 @@ No number about the insurer appears. The only figures are dates and the count of
 - `pronounce` map: `Chroma: Kroma` (shared), `BMJ: B M J`.
 - To confirm by ear: "BMJ Quality and Safety", "Ministry of Housing, Communities and Local Government", "Local AI Incubation team" (A I as letters), "Five Whys", "error-prone", "summarise". The first scene has not been listened to by a person; it needs a listen before review.
 - "Forward Deployed Engineer" and "FDE" are not spoken in this video.
+
+---
+
+# Draft 1.1 (21 December 2026)
+
+**Status:** internal review draft, rebuilt with voice and `--ignore-gates`. Gates remain pending. Automated results are "Automated Pass" at most.
+
+## 1.1-1 Build, opening and runtime
+
+| Item | Draft 1 | Draft 1.1 |
+|---|---|---|
+| Scenes | 10 | 10 (unchanged structure; baseline scene kept) |
+| Subtitle lines | 135 | 130, longest 70 characters |
+| Narration words | 1,265 | 1,196 |
+| Cover + agenda | 16.9 + 27.0 = 43.9 s | 16.2 + 18.0 = **34.2 s** (target 28 to 38) |
+| Main video | 9:11.3 | **8:43.2** (target about 8:50 or less) |
+| Scene lengths (s) | 16.9, 27.0, 59.7, 75.8, 68.7, 57.7, 72.9, 61.6, 53.3, 58.4 | 16.2, 18.0, 59.5, 63.3, 70.7, 57.6, 68.9, 59.6, 53.3, 56.2 |
+
+Assembled estimate: intro about 0:29 + main 8:43 + outro about 0:40 = about 9:52. Intro + cover + agenda about 63 s (target 55 to 70).
+
+## 1.1-2 Commands run and results (final build)
+
+| Command | Result | Status |
+|---|---|---|
+| `build_scenes.py ... --ignore-gates` (with voice) | 10 scenes; s01 to s08 and s10 re-voiced (wording changed), s09 from cache | Automated Pass |
+| `check_animate.py ... --review` | 0 errors, 16 warnings (justified below) | Automated Pass |
+| `verify.py check ... --strict` | 5,236 frames: no overlaps, nothing outside GL.AREA, no scene errors; subtitle band clear, no negative sizes, no unsupported glyphs | Automated Pass |
+| `verify.py sheets ...` | 10 sheets regenerated (old frames deleted first); changed scenes 1, 2, 3, 4, 5, 6, 7, 8, 10 read | Automated Pass (generated); visual judgment pending a person |
+| `sync_matrix.py ...` | 155 anchors, 0 FAIL, 0 CHECK, 0 page errors; every media row OK; largest drift +0.34 s (s10 `foot`) | Automated Pass |
+
+Sync history: first voiced 1.1 build had 0 FAIL, 0 CHECK and 14 anchors between 0.35 and 0.53 s; nudges equal to minus the measured drift were set on those anchors (and nudges on reworded lines from Draft 1 were removed). Final largest drift 0.34 s.
+
+## 1.1-3 Warnings justified
+
+| Warning | Justification |
+|---|---|
+| Cover 17 s under 30 s floor; agenda 14 s of words under 20 s floor | Required by the Draft 1.1 brief (cover + agenda 28 to 38 s). |
+| Agenda opener "First we sort the notes." reads as a label | It is the first agenda item, said as a plain step. |
+| No top-level `motif` | Not used in Week 1 specs. |
+| First lines without a connector (scenes 2 to 10) | Advisory. Each scene opens from the previous one's last point in plain words (for example s06 "Evidence needs a starting point" after "Until that evidence is in"; s10 "Once that's settled" after the confidentiality point). Adding "So" would break the at-most-two "So" openers rule. |
+| Passive voice: "is called", "are recorded", "is written" | Term introduction and natural usage; no agent worth naming. |
+
+## 1.1-4 Changes, with reasons
+
+| Scene | Before | After | Reason |
+|---|---|---|---|
+| 1 | "...write the guess in a form the evidence can test." | "...write the guess so evidence can support it or challenge it." | Support/challenge language (correction 2); picks up the intro's last line. |
+| 2 | Six lines, preamble "We take things in the order the work itself runs"; item 2 "...and test the Five Whys"; item 3 "with its evidence" | Four lines, no preamble; item 2 "Separate the symptom from its possible causes."; item 3 "Write one hypothesis, the evidence it needs and a baseline." | Opening length; "test the Five Whys" and "its evidence" implied testing or evidence in hand. |
+| 3 | Ends "nothing in our notes yet says where it comes from" | "we don't yet know what produces it" | Repeated the cover's point. |
+| 4 | BMJ Quality and Safety 2017 paper (two lines, source chip, red stop badge, caption) | Removed; limitation stated as practice: "A single chain of whys can oversimplify, though, since a slow claims process can have several causes at once." New caution tile "One line of reasons, when there may be several." | S17 outside the 12-month window, primary still unreadable, no recent primary found; the teaching point is program practice (profile writing.md). Saves about 12 s. |
+| 4 | "so we keep the habit of asking why and let the answers branch"; "we test it against evidence"; tile "Each branch is tested against evidence." | "The habit of asking why stays; it just runs down several branches."; "it needs evidence of its own"; tile "Each branch needs its own evidence." | Repeated branching construction (correction 3); no implication of testing (correction 1). |
+| 5 | "Confirmed if / Refuted if" rows with green tick and red stop badges; "It is confirmed if...", "It is refuted if..."; three "So" openers | "Would support / Would challenge" rows, no tick or stop badges; "Claims waiting longest at that review would support it", "A long wait at another stage would challenge it"; "how confident we are"; "Until that evidence is in, it isn't a finding, and we never report it as the cause" with a yellow outline on the Proposed cause row; tagline "...so evidence can support or challenge it"; "Not a finding yet." kept | Corrections 1 and 2; "So" tic. The green tick and red badge read as results. |
+| 6 | "We would ask...", "We want recent months", no contractions | "we'd ask", "It should come split by claim type", "it should cover recent months"; contractions | Repeated "We" openers; plain speech. |
+| 7 | Title "An assumption tested by discovery"; "faced the same question"; "The assumption was reasonable, and..."; "For the insurer, our second review sits in exactly that position" | Title "Another team's guess about a slow step"; "made the same kind of guess about a different process"; one-clause bridge; "Our second review for the insurer is in that position now, a reasonable guess still waiting for its evidence." | Keeps "tested" off the screen near the insurer's hypothesis; trims; "For the insurer" opener. |
+| 8 | "the hypothesis with its confidence and evidence"; section "Hypothesis, confidence, evidence" | "the hypothesis and the evidence it still needs"; section "Hypothesis and evidence needed" | No evidence is in hand yet (correction 1). |
+| 10 | "So everything we gathered ends up as..."; "With a hypothesis, its evidence and a baseline in hand, most of the prompt is written..." | "Once that's settled, what we gathered feeds a prompt..."; "A hypothesis, the evidence it needs and a baseline to ask for write most of the prompt before anyone types a word." | "So" and "With ... in hand" tics; no evidence in hand. |
+| Spec | `pronounce: BMJ`, BMJ voice note, S17 `sources` entry | Removed | BMJ no longer spoken. |
+
+Opener check (narration, first two words): none appears more than twice; "So" opens one sentence (s09). "Forward Deployed Engineer" and "FDE" are not spoken.
+
+Nothing in narration or on screen now says or implies that the insurer's hypothesis was tested, confirmed or refuted, or that a cause is established. "Confirmed" appears only for the MHCLG team's own findings (its wording).
+
+## 1.1-5 Visual check of changed scenes (sheets)
+
+- s02: new item texts fit on one line; connector and Prompt pill as before.
+- s04: phase 1 now ends with the navy chain outline, a caution badge and the yellow-edged tile; the space the source chip used is filled by the tile; no stray elements from the removed chip and stop badge; phase 2 tile reads "Each branch needs its own evidence."
+- s05: "Would challenge" label ends about 50 px before the value column; two-line challenge value aligned; no badges; yellow outline on Proposed cause appears last, after the Confidence outline fades.
+- s07, s08, s10: new title, section text and end states read correctly; no overlaps.
+- s01, s03, s06: wording only; end frames unchanged.
+
+## 1.1-6 Arithmetic
+
+No number about the insurer. Figures on screen: "9" local housing authorities and dates from S18, consistent between narration, screen and caption. No calculation.
+
+## 1.1-7 Open items (Draft 1.1)
+
+1. S17 removed from narration and screen. If the academic owners want the 2017 critique back, it needs a person with journal access to read it, and stays "Exception pending academic approval" (outside the 12-month window).
+2. "A single chain of whys can oversimplify" is now stated as practice with no outside source; confirm.
+3. Earlier open items 1, 3, 4, 5, 6 stand.
+4. Pronunciation: listen to scene 1 and "Ministry of Housing, Communities and Local Government", "Local AI Incubation team" (W1-20).

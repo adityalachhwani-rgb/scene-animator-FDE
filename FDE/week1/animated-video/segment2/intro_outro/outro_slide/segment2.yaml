@@ -14,29 +14,29 @@ slides:
   title: Key principles
   subheader: Reasoning, Repeatability and Cost
   items:
-  - head: Thinking costs tokens
-    body: Reasoning tokens are billed as output and take room in the window.
-  - head: Judge by agreement
-    body: Answers vary between runs, so we count how often repeated runs agree.
+  - head: Reasoning tokens cost
+    body: Reasoning tokens use window space and, on many models, bill as output.
+  - head: Agreement is consistency
+    body: Runs that agree show consistency; correctness needs its own check.
   - head: Price every call
     body: Input tokens times their rate, plus output tokens times theirs.
   - head: Start with one prompt
     body: We add complexity only when a clear signal calls for it.
-  narration: When a model thinks, it spends tokens we never see, billed as output and taking window space. Answers vary between runs, even at temperature zero, so we judge a prompt by how often runs agree.
-    Each call costs its tokens at their own rates, and thinking and extra runs multiply the bill. One good prompt comes first, and complexity waits for a reason. We priced one claims call for the insurer,
-    and the sums work for any model request. We measure before we promise consistency or a budget.
+  narration: A higher reasoning effort allows more reasoning tokens, and on many models those bill as output and use window space. Agreement across repeated runs shows consistency, and whether the answer
+    is right needs its own check. Each call costs its tokens at that model's rates, and every extra run multiplies the bill. One good prompt comes first, and complexity waits for a reason. We priced one
+    claims call for the insurer, and the sums work for any model request. We measure before we promise consistency or a budget.
   cues:
-  - text: When a model thinks, it spends tokens we never see,
+  - text: A higher reasoning effort allows more reasoning tokens,
     beat: Principle card 1 rises in
-  - text: billed as output and taking window space.
+  - text: and on many models those bill as output and use window space.
     beat: Holds the finished picture
-  - text: Answers vary between runs, even at temperature zero,
+  - text: Agreement across repeated runs shows consistency,
     beat: Principle card 2 rises in
-  - text: so we judge a prompt by how often runs agree.
+  - text: and whether the answer is right needs its own check.
     beat: Holds the finished picture
-  - text: Each call costs its tokens at their own rates,
+  - text: Each call costs its tokens at that model's rates,
     beat: Principle card 3 rises in
-  - text: and thinking and extra runs multiply the bill.
+  - text: and every extra run multiplies the bill.
     beat: Holds the finished picture
   - text: One good prompt comes first, and complexity waits for a reason.
     beat: Principle card 4 rises in

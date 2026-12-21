@@ -116,50 +116,51 @@
   /* ------------------------------------------------------------------ the anchor table */
   const SYNC = {
     s01: {
-      notes: [0, 'notes', .6, -0.31], path: [0, 'which step', .8], slow: [0, 'slow', .5, -0.58], why: [1, 'what makes', .5],
-      saw: [2, 'saw', .6], heard: [3, 'heard', .6], guess: [4, 'guess', .6], test: [4, 'test', .9, -0.53]
+      notes: [0, 'notes', .6], path: [0, 'which step', .8], slow: [0, 'slow', .5, -0.51], why: [1, 'what makes', .5],
+      saw: [2, 'saw', .6], heard: [3, 'heard', .6], guess: [4, 'guess', .6], test: [4, 'challenge', .9]
     },
     s02: {
-      intro: [0, 'we take', .6], chips: [0, 'order', .5], i1: [1, 'notes', .6], i2: [2, 'symptom', .6],
-      i3: [3, 'hypothesis', .6], i4: [4, 'open question', .6], spine: [5, 'help', 1.0], prompt: [5, 'prompt', .5, -0.43]
+      intro: [0, 'first', .6], chips: [0, 'first', .5], i1: [0, 'notes', .6, -0.45], i2: [1, 'symptom', .6, -0.44],
+      i3: [2, 'hypothesis', .6], i4: [3, 'open question', .6], spine: [3, 'feeds', 1.0], prompt: [3, 'prompt', .5, -0.36]
     },
     s03: {
       disc: [0, 'discovery', .6], frames: [1, 'three kinds', .7], trust: [2, 'trust', .9, -0.52],
       c1: [3, 'observation', .6], e1: [4, 'dates', .6], c2: [5, 'told', .6, -0.32], e2: [6, 'chief', .6], tag: [7, 'checked', .5],
       c3: [8, 'assumption', .6], e3: [9, 'every claim', .6], div: [10, 'apart', .8], warn: [11, 'feel like', .6],
-      ringT: [12, 'slow', .6], t1: [13, 'starts', .6, -0.39], t2: [14, 'where', .6]
+      ringT: [12, 'slow', .6], t1: [13, 'starts', .6, -0.46], t2: [14, 'know', .6]
     },
     s04: {
       sym: [0, 'symptom', .6], cause: [1, 'cause', .6], why5: [2, 'five whys', .6], mfg: [3, 'manufacturing', .6],
       w1: [4, 'ask why', .6], w2: [4, 'again', .6], w3: [5, 'past', .6], five: [6, 'five', .6],
-      src: [7, 'bmj', .6], src2: [8, 'healthcare', .5], chain: [9, 'single chain', .6, -0.31], over: [10, 'oversimplifies', .5],
-      stop: [11, 'should not', .5], p2: [12, 'a slow', .5], br: [12, 'several causes', 1.2], whyL: [13, 'branch', .6, -0.51],
-      ill: [14, 'illustration', .5], b1: [14, 'second review', .6], b2: [15, 'documents', .6], b3: [16, 'queue', .6],
-      hyp: [17, 'hypothesis', .5, -0.33], ev: [18, 'evidence', .6]
+      chain: [7, 'single chain', .6], over: [7, 'oversimplify', .5, -0.37],
+      p2: [8, 'since', .5], br: [8, 'several causes', 1.2], whyL: [9, 'branches', .6, -0.35],
+      ill: [10, 'illustration', .5], b1: [10, 'second review', .6], b2: [11, 'documents', .6], b3: [12, 'queue', .6],
+      hyp: [13, 'hypothesis', .5, -0.38], ev: [14, 'evidence', .6]
     },
     s05: {
-      form: [0, 'hypothesis', .7, -0.52], sub: [1, 'proposed', .6], stamp: [2, 'illustration', .5], r1: [3, 'review stage', .6],
-      r2: [4, 'second review', .6], l3: [5, 'confirm', .5], l4: [6, 'refute', .5], r3: [7, 'confirmed', .6],
-      ev: [8, 'each stage', .6], r4: [9, 'refuted', .6], r4b: [10, 'quick', .5, -0.43], conf: [11, 'low', .6, -0.43],
-      why: [12, 'one conversation', .6], oRef: [13, 'refute', .5], oConf: [14, 'certain', .5], nf: [15, 'never report', .6]
+      form: [0, 'hypothesis', .7, -0.39], sub: [1, 'proposed', .6], stamp: [2, 'illustration', .5, 0.53], r1: [3, 'review stage', .6],
+      r2: [4, 'second review', .6], l3: [5, 'support', .5], l4: [6, 'challenge', .5], r3: [7, 'longest', .6],
+      ev: [8, 'each stage', .6], r4: [9, 'another stage', .6, 0.38], r4b: [10, 'quick', .5, -0.45], conf: [11, 'low', .6, -0.42],
+      why: [12, 'one conversation', .6], oRef: [13, 'challenge', .5], oConf: [14, 'certain', .5], nf: [15, 'finding', .6, -0.43],
+      cRing: [16, 'the cause', .6]
     },
     s06: {
       path: [0, 'starting point', 1.0], base: [1, 'baseline', .6, -0.48], def: [2, 'today', .6, -0.34], ask: [3, 'ask', .6],
-      i1: [4, 'time', .6, -0.31], marks: [4, 'every stage', .6], brk: [5, 'payment', .8], i2: [6, 'claim type', .6, -0.35],
-      i2b: [7, 'simple', .6], i3: [8, 'recent', .6], pulse: [9, 'guess', .6, 0.31], t1: [10, 'no figure', .6],
+      i1: [4, 'time', .6, -0.31], marks: [4, 'every stage', .6], brk: [5, 'payment', .8], i2: [6, 'claim type', .6],
+      i2b: [7, 'simple', .6], i3: [8, 'recent', .6], pulse: [9, 'guess', .6], t1: [10, 'no figure', .6],
       t2: [11, 'collecting', .6], p2: [12, 'without', .5], ba: [12, 'faster', .7, -0.34], q: [13, 'faster than', .6, -0.4]
     },
     s07: {
       gov: [0, 'government', .6], proc: [1, 'different process', .6], date: [2, 'december', .6], team: [3, 'ministry', .6],
       nine: [4, 'nine', .6], june: [5, 'june', .6], p2: [6, 'the team', .45], asm: [6, 'assumed', .6], slow: [7, 'slow', .5],
-      found: [8, 'partly', .6, -0.41], f1: [9, 'scale', .6, -0.51], f2: [10, 'main pain point', .6, -0.46],
+      found: [8, 'partly', .6, -0.41], f1: [9, 'scale', .6, -0.51], f2: [10, 'main pain point', .6, -0.43],
       ch1: [11, 'fragmented', .5], ch2: [11, 'patchy', .5, 0.33], ch3: [11, 'paperwork', .5], ticks: [12, 'confirmed', .5],
       arr: [13, 'interviews', .8], held: [14, 'held', .5], t1: [15, 'second review', .6], t2: [16, 'waiting', .6]
     },
     s08: {
-      i1: [0, 'open questions', .6], why: [1, 'reason', .6], who: [1, 'person', .6], q: [2, 'handling times', .6],
+      i1: [0, 'open questions', .6, -0.37], why: [1, 'reason', .6], who: [1, 'person', .6], q: [2, 'handling times', .6],
       v1: [3, 'recorded', .6], v2: [4, 'claims system', .6], i2: [5, 'assumptions', .6], warn: [6, 'findings', .5, -0.4],
-      p2: [7, 'a stakeholder', .4], person: [7, 'anyone', .6], doc: [8, 'discovery summary', .6, 0.35], s1: [9, 'hypothesis', .6, 0.64],
+      p2: [7, 'a stakeholder', .4], person: [7, 'anyone', .6], doc: [8, 'discovery summary', .6, 0.35], s1: [9, 'hypothesis', .6],
       s2: [10, 'facts', .6], s3: [11, 'questions', .6], rule: [12, 'trace', .6], ok: [13, 'solid', .5],
       g: [14, 'guess', .5], next: [14, 'next', .6]
     },
@@ -170,11 +171,11 @@
       lock: [12, 'allows', .6], conf: [13, 'confidential', .5, -0.35]
     },
     s10: {
-      stack: [0, 'gathered', .7], frame: [0, 'prompt', .6], cap: [1, 'instructions', .6], goal: [2, 'goal', .8],
+      stack: [0, 'gathered', .7], frame: [0, 'prompt', .6, -0.35], cap: [1, 'instructions', .6], goal: [2, 'goal', .8],
       gv: [3, 'faster', .6, -0.56], ctx: [4, 'context', .8], f1: [5, 'facts', .5], f2: [5, 'hypothesis', .5],
       f3: [6, 'open questions', .5], f4: [6, 'files', .5], suc: [7, 'success', .8], sv: [8, 'baseline', .6, -0.63],
       slot: [9, 'never told', .6], foot: [10, 'thin prompt', .6], pulse: [11, 'however', .6],
-      o1: [12, 'with a', .5], o2: [12, 'evidence', .5], o3: [12, 'baseline', .5], tick: [13, 'before anyone', .5, -0.42]
+      o1: [12, 'a hypothesis', .5], o2: [12, 'evidence', .5, 0.38], o3: [12, 'baseline', .5], tick: [13, 'before anyone', .5]
     }
   };
   window.__SYNC__ = SYNC;
@@ -236,8 +237,8 @@
       s.spine = h.line('M200,384 L200,840', { w: 6, color: C.tint3 });
       s.n = Y.map((y, i) => numChip(h, 200, y, i + 1));
       s.items = ['Sort the notes into what we saw, were told and assume.',
-        'Separate the symptom from its causes, and test the Five Whys.',
-        'Write one hypothesis with its evidence and its baseline.',
+        'Separate the symptom from its possible causes.',
+        'Write one hypothesis, the evidence it needs and a baseline.',
         'List open questions, use a model with care, and feed a prompt.'].map((t, i) => txt(h, t, 270, Y[i], { size: 34 }));
       s.prompt = pill(h, 200, 868, 200, 52, 'Prompt', { fill: C.blue, size: 26 });
       return s;
@@ -340,14 +341,12 @@
         return g;
       });
       s.five = h.label('Five is a common starting point.', 960, 640, { size: 26, weight: 600, color: C.ink, parent: s.p1 });
-      s.src = h.group(s.p1);
-      h.card(960, 770, 760, 110, { stroke: C.tint3, parent: s.src });
-      h.label('BMJ Quality and Safety, 2017', 960, 748, { size: 28, weight: 700, color: C.navy, parent: s.src });
-      s.src2 = h.label('Root cause analysis in healthcare.', 960, 792, { size: 24, weight: 600, color: C.ink, parent: s.p1 });
       s.chain = ring(h, 590, 462, 740, 116, C.navy, s.p1, 24);
-      s.over = h.badge(1330, 462, 'warn', 22); s.p1.appendChild(s.over);
-      s.stop = h.group(s.p1); into(s.stop, h.badge(1385, 770, 'stop', 24));
-      txt(h, 'Advises against it there.', 1420, 770, { size: 24, weight: 700, color: C.ink, parent: s.stop });
+      s.over = h.group(s.p1);
+      into(s.over, h.badge(1330, 462, 'warn', 22));
+      h.card(960, 760, 860, 84, { r: 42, fill: C.white, stroke: C.yellow, sw: 3, parent: s.over });
+      into(s.over, h.badge(578, 760, 'warn', 20));
+      h.label('One line of reasons, when there may be several.', 990, 760, { size: 24, weight: 700, color: C.ink, parent: s.over });
       // phase 2: branches
       s.p2 = h.group();
       const BY = [330, 520, 710];
@@ -363,8 +362,8 @@
         return g;
       });
       s.hyp = BY.map(y => pill(h, 1660, y, 190, 44, 'Hypothesis', { fill: C.tint2, color: C.navy, size: 22, shadow: false, parent: s.p2 }));
-      s.ev = tile(h, 1270, 842, 820, 62, 'Each branch is tested against evidence.', { size: 28, weight: 700, color: C.navy, fill: C.tint1, stroke: C.blue, sw: 2, r: 31, parent: s.p2 });
-      s.note = caption(h, 'BMJ Quality and Safety, vol. 26, 2017, on root cause analysis in healthcare. The three causes shown are illustrative.');
+      s.ev = tile(h, 1270, 842, 820, 62, 'Each branch needs its own evidence.', { size: 28, weight: 700, color: C.navy, fill: C.tint1, stroke: C.blue, sw: 2, r: 31, parent: s.p2 });
+      s.note = caption(h, 'The three causes shown are illustrative.');
       return s;
     },
     update(h, s) {
@@ -377,11 +376,8 @@
       show(h, s.mfg, P(h, T, 'mfg'));
       ['w1', 'w2', 'w3'].forEach((k, i) => show(h, s.w[i], P(h, T, k), { dx: -20 }));
       show(h, s.five, P(h, T, 'five'), { dy: 8 });
-      show(h, s.src, P(h, T, 'src'), { dy: 12 });
-      show(h, s.src2, P(h, T, 'src2'));
       show(h, s.chain, P(h, T, 'chain'), { from: 1.03 });
-      show(h, s.over, P(h, T, 'over'), { from: .6 });
-      show(h, s.stop, P(h, T, 'stop'), { from: .6 });
+      show(h, s.over, P(h, T, 'over'), { dy: 10 });
       const br = P(h, T, 'br', 'inOut');
       s.br.forEach((p, i) => drawIn(h, p, clamp01(br * 1.3 - i * 0.15)));
       s.brH.forEach((p, i) => h.set(p, { o: clamp01(br * 1.3 - i * 0.15) > .98 ? 1 : 0 }));
@@ -405,11 +401,9 @@
       const row = (y, lab) => txt(h, lab, LX, y, { size: 26, weight: 700, color: C.navy });
       s.l1 = row(400, 'Told'); s.v1 = para(h, 'The chief operating officer mentions a review stage.', VX, 400, VW, { size: 26 });
       s.l2 = row(475, 'Proposed cause'); s.v2 = para(h, 'Claims wait for a second review before payment.', VX, 475, VW, { size: 26, weight: 700, color: C.navy });
-      s.l3 = row(550, 'Confirmed if'); s.v3 = para(h, 'Claims wait longest at that review.', VX, 550, VW, { size: 26 });
-      s.ok = h.badge(1290, 550, 'ok', 22);
-      s.l4 = row(635, 'Refuted if'); s.v4 = para(h, 'The long wait sits at another stage.', VX, 620, VW, { size: 26 });
-      s.v4b = para(h, 'Or the review is quick.', VX, 655, VW, { size: 26 });
-      s.no = h.badge(1290, 635, 'stop', 22);
+      s.l3 = row(550, 'Would support'); s.v3 = para(h, 'Claims wait longest at that review.', VX, 550, VW, { size: 26 });
+      s.l4 = row(635, 'Would challenge'); s.v4 = para(h, 'A long wait at another stage.', VX, 620, VW, { size: 26 });
+      s.v4b = para(h, 'Or a review that is quick.', VX, 655, VW, { size: 26 });
       s.l5 = row(740, 'Confidence');
       s.meter = [0, 1, 2].map(k => h.el('rect', { x: VX + k * 78, y: 727, width: 70, height: 26, rx: 8, fill: C.white, stroke: C.tint3, 'stroke-width': 3 }));
       s.low = h.el('rect', { x: VX, y: 727, width: 70, height: 26, rx: 8, fill: C.yellow });
@@ -417,6 +411,7 @@
       s.why = txt(h, 'One conversation produced it.', VX + 330, 740, { size: 24, weight: 600, color: C.grey });
       s.oRef = ring(h, 160, 596, 1160, 80, C.navy, undefined, 16);
       s.oConf = ring(h, 160, 702, 1160, 76, C.navy, undefined, 16);
+      s.cRing = ring(h, 160, 440, 1160, 70, C.yellow, undefined, 16);
       s.ev = h.group();
       h.card(1620, 550, 340, 120, { stroke: C.blue, sw: 2, parent: s.ev });
       h.label('Evidence needed', 1620, 525, { size: 26, weight: 700, color: C.navy, parent: s.ev });
@@ -439,9 +434,9 @@
       const r2 = P(h, T, 'r2'); show(h, s.l2, r2); show(h, s.v2, r2, { dx: -16 });
       show(h, s.l3, P(h, T, 'l3'));
       show(h, s.l4, P(h, T, 'l4'));
-      const r3 = P(h, T, 'r3'); show(h, s.v3, r3, { dx: -16 }); show(h, s.ok, r3, { from: .6 });
+      show(h, s.v3, P(h, T, 'r3'), { dx: -16 });
       show(h, s.ev, P(h, T, 'ev'), { dx: 20 });
-      const r4 = P(h, T, 'r4'); show(h, s.v4, r4, { dx: -16 }); show(h, s.no, r4, { from: .6 });
+      show(h, s.v4, P(h, T, 'r4'), { dx: -16 });
       show(h, s.v4b, P(h, T, 'r4b'), { dx: -16 });
       const c = P(h, T, 'conf');
       show(h, s.l5, c); s.meter.forEach(m => show(h, m, c, { from: 1 }));
@@ -450,6 +445,7 @@
       show(h, s.oRef, P(h, T, 'oRef') * gone(h, T, 'oConf'), { from: 1 });
       show(h, s.oConf, P(h, T, 'oConf') * gone(h, T, 'nf'), { from: 1 });
       show(h, s.nf, P(h, T, 'nf'), { dy: 10 });
+      show(h, s.cRing, P(h, T, 'cRing'), { from: 1 });
     }
   };
 
@@ -519,7 +515,7 @@
     }
   };
 
-  /* ================================================================== s07 an assumption tested by discovery */
+  /* ================================================================== s07 another team's guess about a slow step */
   SCENES.s07 = {
     build(h) {
       const s = {};
@@ -619,7 +615,7 @@
       h.card(1050, 530, 760, 400, { r: 20, stroke: C.blue, sw: 3, parent: s.doc });
       h.line('M660,530 L470,530', { w: 5, color: C.blue, parent: s.doc }); head(h, 452, 530, 180, C.blue, s.doc, 20);
       h.label('Discovery summary', 1050, 375, { size: 30, weight: 700, color: C.navy, parent: s.doc });
-      const SY = [450, 550, 650], sec = ['Hypothesis, confidence, evidence', 'Verified facts', 'Open questions'];
+      const SY = [450, 550, 650], sec = ['Hypothesis and evidence needed', 'Verified facts', 'Open questions'];
       s.sec = SY.map((y, i) => tile(h, 1030, y, 640, 76, sec[i], { size: 28, weight: 700, color: C.ink, fill: C.tint1, stroke: C.tint3, sw: 2, r: 16, parent: s.p2 }));
       s.ok = h.badge(1385, 550, 'ok', 22); s.p2.appendChild(s.ok);
       s.g = h.badge(1385, 450, 'warn', 22); s.p2.appendChild(s.g);

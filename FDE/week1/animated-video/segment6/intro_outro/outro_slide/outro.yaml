@@ -1,4 +1,4 @@
-# Outro for Week 1, Video 6. DRAFT 1, awaiting script approval (not built).
+# Outro for Week 1, Video 6. DRAFT 1.1, awaiting script approval (not built).
 profile: fde
 module: Prompting, Discovery and Evaluations
 segment: 6
@@ -6,33 +6,32 @@ video_title: Why a Fluent Answer Can Still Be Wrong
 
 points:
   - head: Fluent is still a guess
-    body: A fluent answer stays a guess until someone checks it.
-  - head: Split, then sort
-    body: We break an answer into facts and sort each as correct, wrong or made up.
-  - head: Check against a gold set
-    body: Verified facts come from the client's files and a person who knows them.
+    body: "A fluent answer stays a guess until someone checks it."
+  - head: Sort every statement
+    body: "Each statement is correct, wrong or unsupported against the gold set."
+  - head: Look for what's missing
+    body: "A verified fact the answer never mentions is marked not found."
   - head: Test and evaluate
-    body: A feature needs software tests and a check of what it says.
+    body: "A feature needs software tests and a check of what it says."
 
-known: The insurer's summary
-unknown: Any answer to a client
+known: "The insurer's summary"
+unknown: "Any answer to a client"
 
 pronounce: {}
 
 cues:
-  - text: A fluent answer stays a guess until we check it.
+  - text: "A fluent answer stays a guess until we check it."
     show: p1
-  - text: So we break it into small facts
+  - text: "We break it into statements and hold each against a gold set"
     show: p2
-  - text: and sort each one as correct, wrong or made up.
-  - text: We hold those facts against a gold set from the client's own files,
+  - text: "from the client's files: correct, wrong or unsupported."
+  - text: "Then we turn it round and look for verified facts it never mentions."
     show: p3
-  - text: checked by someone who knows the work.
-  - text: And a feature needs software tests and this check of its answers.
+  - text: "And a feature needs software tests and this check of its answers."
     show: p4
-  - text: We did this with the insurer's claims summary,
+  - text: "We did this with the insurer's claims summary,"
     show: known
-  - text: and it works on any answer we hand a client.
+  - text: "and it works on any answer we hand a client."
     show: unknown
-  - text: A polished answer earns trust once it passes the check.
+  - text: "A polished answer earns trust once it passes the check both ways."
     show: output

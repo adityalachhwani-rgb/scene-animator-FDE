@@ -2,7 +2,7 @@
  * Bottom-right 480 x 270 (x 1340-1836, y 740-1020) stays EMPTY for the speaker PIP. */
 (function () {
   const C = GL.C;
-  const CFG = {"points": [["Fluent is still a guess", "A fluent answer stays a guess until someone checks it."], ["Split, then sort", "We break an answer into facts and sort each as correct, wrong or made up."], ["Check against a gold set", "Verified facts come from the client's files and a person who knows them."], ["Test and evaluate", "A feature needs software tests and a check of what it says."]], "known": "The insurer's summary", "unknown": "Any answer to a client", "q": {"p1": [0, 0.0], "p2": [1, 0.0], "p3": [3, 0.0], "p4": [5, 0.0], "known": [6, 0.0], "unknown": [7, 0.0], "output": [8, 0.0]}};
+  const CFG = {"points": [["Fluent is still a guess", "A fluent answer stays a guess until someone checks it."], ["Sort every statement", "Each statement is correct, wrong or unsupported against the gold set."], ["Look for what's missing", "A verified fact the answer never mentions is marked not found."], ["Test and evaluate", "A feature needs software tests and a check of what it says."]], "known": "The insurer's summary", "unknown": "Any answer to a client", "q": {"p1": [0, 0.0], "p2": [1, 0.0], "p3": [3, 0.0], "p4": [4, 0.0], "known": [5, 0.0], "unknown": [6, 0.0], "output": [7, 0.0]}};
   const N = CFG.points.length;
   const ROW_X = 100, ROW_W = 1190, ROW_H = 140, GAP = 32;
   const ROW_Y0 = 225 + (4 - N) * (ROW_H + GAP) / 2;   // a three-card list sits centred on the same band

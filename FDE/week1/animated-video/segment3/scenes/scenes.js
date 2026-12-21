@@ -98,14 +98,14 @@
   /* ------------------------------------------------------------------ the anchor table */
   const SYNC = {
     s01: {
-      coo: [0, 'written', .7], sheet: [0, 'request', .7], slots: [1, 'four statements', .7],
-      st1: [2, 'claims', .6], st2: [3, 'complaints', .6], st3: [4, 'regulator', .6], st4: [5, 'board', .6],
-      fact: [6, 'fact', .5, -0.57], q: [7, 'what to fix', .5]
+      coo: [0, 'the request', .7], sheet: [0, 'request', .7], slots: [0, 'holds', .7],
+      st1: [0, 'slow claims', .6], st4: [0, "board's deadline", .6], st2: [1, 'complaints', .6], st3: [1, 'regulator', .6],
+      q: [2, 'what to fix', .5]
     },
     s02: {
-      intro: [0, 'gaps', .6, -0.44], nums: [1, 'order', .5], i1: [2, 'three words', .6], t1: [2, 'discovery', .5],
-      t2: [2, 'stakeholder', .5], t3: [2, 'executive sponsor', .5], i2: [3, 'each gap', .6], i3: [4, 'separate', .6],
-      res: [4, 'result', .5], meth: [5, 'method', .5], i4: [6, 'sponsor interview', .6], spine: [7, 'four kinds', 1.2]
+      intro: [0, "we'll", .6], nums: [0, "we'll", .5], i1: [0, 'define', .6], t1: [0, 'discovery', .5],
+      t2: [0, 'stakeholder', .5], t3: [0, 'executive sponsor', .5], i2: [1, 'each gap', .6], i3: [2, 'keep', .6],
+      res: [2, 'said', .5], meth: [2, 'assumptions', .5], i4: [3, 'sponsor interview', .6], spine: [3, 'four kinds', 1.2]
     },
     s03: {
       frames: [0, 'three words', .7], strip: [1, 'different things', .6], clash: [2, 'arguing', .5],
@@ -116,55 +116,56 @@
       link: [13, 'part of discovery', 1.0], vary: [14, 'shift', .6], ask: [15, 'ask', .6]
     },
     s04: {
-      stm: [0, 'four statements', .6], fields: [1, 'write', .9], q1: [2, 'compared with what', .6],
+      note: [0, 'request', .6], stm: [1, 'four statements', .6], fields: [1, 'write down', .9], q1: [2, 'compared with what', .6],
       q2: [3, 'complaints', .6], q3: [4, 'regulator', .6], q4: [5, 'ai solution', .6],
       p1out: [6, 'three things', .5], boxes: [6, 'missing', .6], b1: [7, 'no numbers', .5],
       b2: [7, 'description', .5], b3: [8, 'owner', .5], blank: [9, 'blank', .6], guess: [10, 'supplied', .6],
-      take: [11, 'hear it back', .7, -0.46]
+      take: [11, 'hear it back', .7]
     },
     s05: {
-      req: [0, 'requests', .6], cost: [1, 'costs', .5, -0.68], src: [2, 'rand', .6], num: [3, 'sixty-five', 1.2],
-      ind: [4, 'fifty', .8], aca: [4, 'fifteen', .6], yrs: [5, 'five years', .6, -0.6], cap: [6, 'fail', .6],
-      p1out: [7, 'the first', .5], rc: [7, 'first', .6], rcT: [8, 'misunderstanding', .7], ul: [9, 'solve', .7],
-      k1: [10, 'wrong measure', .6, -0.46], k2: [11, 'workflow', .6], n1: [12, 'accounts', .6], n2: [13, 'associate', .6],
-      n3: [14, 'how often', .6, -0.47], p2out: [15, 'for the insurer', .5], back: [15, 'insurer', .6],
-      start: [16, 'starting point', .6], und: [17, 'understand', .6]
+      req: [0, 'that gap', .6], cost: [0, 'costs', .5, -0.44], src: [1, 'rand', .6], num: [2, 'sixty-five', 1.2],
+      cap: [3, 'fail', .6], p1out: [4, 'the first', .5], rc: [4, 'first', .6], rcT: [4, 'misunderstood', .7],
+      ul: [5, 'asked', .7], k1: [6, 'wrong measure', .6], k2: [7, 'workflow', .6], n1: [8, 'accounts', .6],
+      n2: [8, 'associated', .6], n3: [9, 'how often', .6], p2out: [10, 'for the insurer', .5], back: [10, 'insurer', .6],
+      start: [11, 'starting point', .6], und: [11, 'problem comes first', .6]
     },
     s06: {
-      panels: [0, 'expectation', .7], people: [1, 'each stakeholder', .6], lhead: [2, "board's sentence", .6],
-      quote: [2, 'ai solution', .6], meth: [3, 'method', .5, -0.48], dead: [3, 'deadline', .5], result: [4, 'result', .6, -0.44],
-      rhead: [5, 'ask', .6], whom: [6, 'success', .5, -0.59], illus: [7, 'examples', .5], r1: [8, 'faster', .6, -0.48],
-      r2: [9, 'evidence', .6], r3: [10, 'rework', .6, -0.51], diff: [11, 'three different', 1.0], tool: [12, 'one tool', .6],
-      links: [12, 'badly', .7, -0.53], toolOut: [13, 'we write', .5], quotes: [13, 'own words', .6], heard: [14, 'heard', .5],
-      guessed: [15, 'guessing', .5, -0.27], warn: [16, 'guess', .6, -0.55]
+      panels: [0, 'understanding', .7], people: [0, 'who will judge', .6], lhead: [1, 'words', .6, -0.67],
+      attr: [2, 'chief operating officer', .5], quote: [2, 'board wants', .6, -0.54], asSaid: [3, 'exactly as said', .5],
+      meth: [4, 'method', .5, -0.32], dead: [4, 'deadline', .5, -0.41], result: [4, 'no result', .6], whom: [5, 'success', .5],
+      rhead: [6, 'assumption', .6], illus: [6, 'anything we write', .5], w1: [7, 'chief operating officer', .5],
+      r1: [7, 'faster', .6, -0.45], w2: [8, 'regulator', .5], r2: [9, 'complaints', .6], w3: [10, 'people who handle', .5],
+      r3: [10, 'rework', .6, -0.44], diff: [11, 'three different', 1.0], tool: [12, 'one tool', .6], links: [12, 'badly', .7, -0.44],
+      toolOut: [13, "that's why", .5], two: [13, 'two places', 1.0], outL: [14, 'actually said', .6], attrUl: [15, 'name', .6],
+      outR: [16, 'assumptions', .6, -0.38], conf: [17, 'confirm', .5], warn: [18, 'nothing moves', .6]
     },
     s07: {
-      who: [0, 'turning', .6], lab: [1, 'interview', .6], n1: [2, 'preparation', .6], pub: [3, 'public', .6],
+      who: [0, 'hearing', .6], lab: [1, 'interview', .6], n1: [2, 'preparation', .6], pub: [3, 'public', .6],
       time: [4, "sponsor's time", .6], b1: [5, 'the process', .5], b2: [5, 'the measures', .5], b3: [6, 'owner', .5],
-      b4: [6, 'tried', .5, -0.48], b5: [7, 'good outcome', .5], bandOut: [8, 'when we ask', .5], n2: [8, 'ask', .6],
-      agree: [8, 'agree', .6], use: [9, "what we'll do", .6], n3: [10, 'listen', .6], slow: [11, 'slow', .5, -0.63],
-      names: [12, 'names', .5], n4: [13, 'write up', .6], fact: [14, 'facts', .4], opin: [14, 'opinions', .4, 0.33],
-      guess: [14, 'guesses', .4], summ: [15, 'summary', .6], pulse: [16, 'corrections', 1.0], loop: [17, 'next conversation', 1.4]
+      b4: [6, 'tried', .5], b5: [7, 'good outcome', .5], bandOut: [8, 'when we ask', .5], n2: [8, 'ask', .6],
+      agree: [8, 'agree', .6], use: [9, "what we'll do", .6], n3: [10, 'listen', .6], slow: [11, 'slow', .5, -0.53],
+      names: [12, 'names', .5], n4: [13, 'write up', .6], said: [13, 'what each person said', .5], ours: [14, 'assumptions', .5],
+      summ: [15, 'summary', .6], pulse: [16, 'corrections', 1.0], loop: [17, 'next conversation', 1.4]
     },
     s08: {
       cells: [0, 'questions', .7], lift: [1, 'four kinds', .6], slots: [2, 'gap', .6],
-      g1: [3, 'process', .6, -0.5], h1: [4, 'open', .6], b1: [5, 'story', .6],
-      g2: [6, 'slow', .6, -0.55], h2: [7, 'probing', .6], b2: [8, 'deeper', .6],
-      g3: [9, 'numbers', .6], h3: [10, 'quantifying', .6], b3: [11, 'number', .6, -1.05],
-      m1: [11, 'how many', .4, -0.73], m2: [11, 'how long', .4, -0.44], m3: [11, 'how often', .4],
-      g4: [12, 'owner', .6], h4: [13, 'confirming', .6], b4: [14, 'says back', .6], tick: [15, 'catching', .5],
+      g1: [3, 'process', .6, -0.4], h1: [4, 'open', .6], b1: [5, 'story', .6, -0.35],
+      g2: [6, 'slow', .6, -0.65], h2: [7, 'probing', .6], b2: [8, 'deeper', .6],
+      g3: [9, 'numbers', .6], h3: [10, 'quantifying', .6], b3: [11, 'number', .6, -1.0],
+      m1: [11, 'how many', .4, -0.66], m2: [11, 'how long', .4, -0.41], m3: [11, 'how often', .4],
+      g4: [12, 'owner', .6], h4: [13, 'confirming', .6], b4: [14, 'saying back', .6], tick: [15, 'catching', .5],
       take: [16, 'none of them', .7]
     },
     s09: {
-      legend: [0, 'rehearse', .6], illus: [1, 'illustration', .5], capt: [2, 'none of the answers', .6],
-      o1a: [3, 'walk us through', .6], o1b: [4, 'claim arrives', .5], o1c: [5, 'hears back', .5],
+      legend: [0, 'rehearsal', .6], illus: [1, 'illustration', .5], capt: [2, 'none of the answers', .6],
+      o1a: [3, 'walk us through', .6], o1b: [4, 'claim arrives', .5, -0.37], o1c: [5, 'hears back', .5],
       r1: [6, 'slow everywhere', .6, -0.66], op: [7, 'feeling', .5], o2: [8, 'which claims', .6], r2: [9, 'slower', .6],
       p1out: [10, 'so we quantify', .5], o3a: [11, 'how many', .6], o3b: [12, 'how long', .5], r3: [13, 'find out', .6, -0.5],
-      oq3: [14, 'open question', .5, -0.56], o4a: [15, 'say back', .6], o4b: [16, 'deadline', .5], o4c: [17, 'who owns', .5],
+      oq3: [14, 'open question', .5, -0.56], o4a: [15, 'say back', .6], o4b: [16, 'deadline', .5], o4c: [17, 'who owns', .5, 0.41],
       r4: [18, 'partly', .6], oq4: [19, 'stays open', .5], p2out: [20, 'that rehearsal', .5], head: [20, 'question set', .6],
-      rows: [21, 'real interview', .6], q1: [22, 'open', .5], q2: [22, 'probing', .5], q3: [22, 'quantifying', .5],
-      q4: [22, 'confirming', .5], narrow: [23, 'narrow', 1.0], fields: [24, 'assumes none', .6],
-      tf: [25, 'fact', .4, -0.69], to: [25, 'opinion', .4], tg: [25, 'guess', .4, -0.53], blankQ: [26, 'show us the number', .6]
+      rows: [20, 'real interview', .6], q1: [21, 'open', .5], q2: [21, 'probing', .5], q3: [21, 'quantifying', .5],
+      q4: [21, 'confirming', .5], narrow: [22, 'narrow', 1.0], fields: [23, 'answers', .6],
+      tSaid: [23, 'as said', .4], tOurs: [24, 'assumptions', .4], blankQ: [25, 'show us the number', .6]
     }
   };
   window.__SYNC__ = SYNC;
@@ -180,9 +181,8 @@
       h.card(1080, 590, 1180, 580, { fill: C.white, stroke: C.tint2, parent: s.sheet });
       txt(h, 'The request', 540, 350, { size: 30, weight: 700, color: C.navy, parent: s.sheet });
       s.slots = Y.map(y => h.card(1060, y, 1060, 84, { fill: C.tint1, stroke: C.tint2, shadow: false }));
-      const st = ['Claims are too slow.', 'Complaints are rising.', 'The regulator has started asking questions.', 'The board wants an AI solution within the quarter.'];
+      const st = ['Claims are too slow.', 'Complaints are rising.', 'The regulator has started asking questions.', 'The board wants an AI solution this quarter.'];
       s.st = st.map((t, i) => txt(h, t, 570, Y[i], { size: 30, weight: 600 }));
-      s.fact = h.label('Sounds like a fact', 1580, 350, { size: 26, weight: 600, color: C.grey, anchor: 'end' });
       s.q = Y.map(y => qmark(h, 1540, y, 26));
       return s;
     },
@@ -192,7 +192,6 @@
       show(h, s.sheet, P(h, T, 'sheet'), { from: .97 });
       s.slots.forEach((el, i) => show(h, el, Pd(h, T, 'slots', i * .12), { from: 1 }));
       ['st1', 'st2', 'st3', 'st4'].forEach((k, i) => show(h, s.st[i], P(h, T, k), { dx: -16 }));
-      show(h, s.fact, P(h, T, 'fact'));
       s.q.forEach((el, i) => show(h, el, Pd(h, T, 'q', i * .12), { from: .5 }));
     }
   };
@@ -205,13 +204,13 @@
       s.spine = h.line(`M200,${Y[0] + 36} L200,${Y[3] - 36}`, { w: 6, color: C.tint3 });
       s.n = Y.map((y, i) => numChip(h, 200, y, i + 1));
       s.items = ['Define discovery, stakeholder and executive sponsor.', 'Turn each gap in the request into a question.',
-        'Separate the result wanted from the method proposed.',
+        'Keep what stakeholders said apart from what we assume.',
         'Prepare the sponsor interview with open, probing, quantifying and confirming questions.']
         .map((t, i) => txt(h, t, 270, Y[i], { size: 28 }));
       s.terms = [['Discovery', 380, 200], ['Stakeholder', 620, 230], ['Executive sponsor', 900, 290]]
         .map(([t, x, w]) => pill(h, x, Y[0] + 64, w, 50, t, { fill: C.tint2, color: C.navy, size: 22, shadow: false }));
-      s.res = pill(h, 370, Y[2] + 64, 180, 50, 'Result', { fill: C.tint2, color: C.navy, size: 22, shadow: false });
-      s.meth = pill(h, 570, Y[2] + 64, 180, 50, 'Method', { fill: C.tint1, color: C.ink, size: 22, shadow: false });
+      s.res = pill(h, 370, Y[2] + 64, 180, 50, 'Said', { fill: C.tint2, color: C.navy, size: 22, shadow: false });
+      s.meth = pill(h, 570, Y[2] + 64, 180, 50, 'Assumed', { fill: C.tint1, color: C.ink, size: 22, shadow: false });
       return s;
     },
     update(h, s) {
@@ -332,7 +331,7 @@
       s.blank.forEach((el, i) => show(h, el, Pd(h, T, 'blank', i * .12), { from: .8 }));
       show(h, s.guess, P(h, T, 'guess'), { dy: 12 });
       show(h, s.take, P(h, T, 'take'), { dy: 12 });
-      show(h, s.note, P(h, T, 'stm'));
+      show(h, s.note, P(h, T, 'note'));
     }
   };
 
@@ -344,21 +343,14 @@
       s.req = tile(h, 380, 320, 460, 76, 'Claims are too slow.', { size: 28, fill: C.tint1, stroke: C.tint2, parent: s.p1 });
       s.cost = h.badge(610, 290, 'warn', 22); s.p1.appendChild(s.cost);
       s.src = tile(h, 1320, 320, 640, 76, 'RAND Corporation, August 2024', { size: 28, weight: 700, color: C.navy, fill: C.white, stroke: C.blue, sw: 3, parent: s.p1 });
-      s.num = h.label('0', 440, 560, { size: 170, weight: 700, color: C.navy, parent: s.p1 });
-      s.numLab = h.label('people interviewed', 440, 670, { size: 26, weight: 600, color: C.grey, parent: s.p1 });
-      const B0 = 860, BS = 900 / 65;
-      s.B = { B0, BS };
-      s.barI = h.el('rect', { x: B0, y: 500, width: 0, height: 60, rx: 10, fill: C.blue }, s.p1);
-      s.barA = h.el('rect', { x: B0 + 50 * BS + 4, y: 500, width: 0, height: 60, rx: 10, fill: C.navy }, s.p1);
-      s.labI = txt(h, '50 from industry', B0, 600, { size: 26, weight: 700, color: C.blue, parent: s.p1 });
-      s.labA = h.label('15 from academia', B0 + 900, 600, { size: 26, weight: 700, color: C.navy, anchor: 'end', parent: s.p1 });
-      s.yrs = pill(h, 1310, 690, 420, 56, 'At least five years each', { fill: C.tint2, color: C.navy, size: 24, shadow: false, parent: s.p1 });
-      s.cap = h.label('Experienced AI engineers and researchers interviewed about why AI projects fail.', 960, 810, { size: 28, weight: 600, color: C.ink, parent: s.p1 });
+      s.num = h.label('0', 960, 560, { size: 170, weight: 700, color: C.navy, parent: s.p1 });
+      s.numLab = h.label('people interviewed', 960, 670, { size: 26, weight: 600, color: C.grey, parent: s.p1 });
+      s.cap = h.label('Experienced data scientists and engineers interviewed about why AI projects fail.', 960, 790, { size: 28, weight: 600, color: C.ink, parent: s.p1 });
       // phase 2: the first root cause
       s.p2 = h.group();
       s.rc = pill(h, 960, 290, 420, 60, 'First root cause named', { size: 26, parent: s.p2 });
-      s.rcT = tile(h, 960, 400, 1560, 96, 'Business leaders misunderstand or miscommunicate the problem the AI should solve.', { size: 28, weight: 700, color: C.navy, fill: C.tint1, stroke: C.tint2, parent: s.p2 });
-      s.ul = h.line('M260,462 L1660,462', { w: 5, color: C.blue, parent: s.p2 });
+      s.rcT = tile(h, 960, 400, 1320, 96, 'Stakeholders misunderstand or miscommunicate the problem to be solved.', { size: 28, weight: 700, color: C.navy, fill: C.tint1, stroke: C.tint2, parent: s.p2 });
+      s.ul = h.line('M380,462 L1540,462', { w: 5, color: C.blue, parent: s.p2 });
       s.k1 = h.group(s.p2); into(s.k1, h.badge(520, 545, 'warn', 20)); txt(h, 'Models optimised for the wrong measure.', 555, 545, { size: 28, parent: s.k1 });
       s.k2 = h.group(s.p2); into(s.k2, h.badge(520, 615, 'warn', 20)); txt(h, 'Tools that do not fit the real workflow.', 555, 615, { size: 28, parent: s.k2 });
       s.noteBox = h.card(960, 775, 1200, 160, { fill: C.white, stroke: C.tint3, sw: 3, shadow: false, parent: s.p2 });
@@ -376,7 +368,7 @@
       return s;
     },
     update(h, s) {
-      const T = SYNC.s05, { B0, BS } = s.B;
+      const T = SYNC.s05;
       h.set(s.p1, { o: gone(h, T, 'p1out') });
       show(h, s.req, P(h, T, 'req'), { dy: 10 });
       show(h, s.cost, P(h, T, 'cost'), { from: .5 });
@@ -384,11 +376,6 @@
       const n = P(h, T, 'num', 'inOut');
       s.num.textContent = String(Math.round(65 * n));
       h.set(s.num, { o: n > .001 ? 1 : 0 }); show(h, s.numLab, n);
-      const bi = P(h, T, 'ind', 'inOut'), ba = P(h, T, 'aca', 'inOut');
-      s.barI.setAttribute('width', Math.max(0, 50 * BS * bi)); h.set(s.barI, { o: bi > .001 ? 1 : 0 });
-      s.barA.setAttribute('width', Math.max(0, 15 * BS * ba - 4)); h.set(s.barA, { o: ba > .001 ? 1 : 0 });
-      show(h, s.labI, P(h, T, 'ind')); show(h, s.labA, P(h, T, 'aca'));
-      show(h, s.yrs, P(h, T, 'yrs'), { dy: 8 });
       show(h, s.cap, P(h, T, 'cap'));
       h.set(s.p2, { o: Pd(h, T, 'rc', .4) * gone(h, T, 'p2out') });
       show(h, s.rc, Pd(h, T, 'rc', .4), { dy: 8 });
@@ -405,55 +392,66 @@
     }
   };
 
-  /* ================================================================== s06 result wanted, method proposed */
+  /* ================================================================== s06 stakeholder expectations: said, kept apart from assumed */
   SCENES.s06 = {
     build(h) {
       const s = {}, RY = [500, 630, 760];
       s.panels = [h.card(520, 575, 760, 640, { fill: C.white, stroke: C.tint2 }), h.card(1390, 575, 860, 640, { fill: C.white, stroke: C.tint2 })];
+      s.outL = h.el('rect', { x: 140, y: 255, width: 760, height: 640, rx: 22, fill: 'none', stroke: C.navy, 'stroke-width': 5 });
+      s.outR = h.el('rect', { x: 960, y: 255, width: 860, height: 640, rx: 22, fill: 'none', stroke: C.blue, 'stroke-width': 5 });
       s.people = RY.map(y => h.group());
       RY.forEach((y, i) => h.person(1040, y + 8, .42, { parent: s.people[i] }));
-      s.lhead = pill(h, 520, 315, 420, 60, 'Method already named', { size: 26 });
-      s.quote = tile(h, 520, 440, 620, 110, ['\u201CAn AI solution', 'within the quarter.\u201D'], { size: 30, lh: 42, weight: 700, color: C.navy, fill: C.tint1, stroke: C.tint2, shadow: false });
-      s.meth = pill(h, 410, 570, 200, 52, 'Method', { fill: C.tint2, color: C.navy, size: 24, shadow: false });
-      s.dead = pill(h, 630, 570, 200, 52, 'Deadline', { fill: C.tint2, color: C.navy, size: 24, shadow: false });
+      // left: what was said, as said, with its source
+      s.lhead = pill(h, 520, 315, 360, 60, 'What was said', { size: 26 });
+      s.quote = tile(h, 520, 430, 640, 110, ['\u201CThe board wants an AI', 'solution this quarter.\u201D'], { size: 30, lh: 42, weight: 700, color: C.navy, fill: C.tint1, stroke: C.tint2, shadow: false });
+      s.asSaid = pill(h, 770, 372, 150, 40, 'As said', { fill: C.navy, size: 20 });
+      s.attr = h.label('Chief operating officer, in the request', 520, 512, { size: 22, weight: 600, color: C.navy });
+      s.attrUl = h.line('M300,530 L740,530', { w: 3, color: C.navy });
+      s.meth = pill(h, 410, 595, 200, 52, 'Method', { fill: C.tint2, color: C.navy, size: 24, shadow: false });
+      s.dead = pill(h, 630, 595, 200, 52, 'Deadline', { fill: C.tint2, color: C.navy, size: 24, shadow: false });
       s.result = h.group();
-      dashBox(h, 520, 680, 260, 60, { stroke: C.grey, parent: s.result });
-      h.label('Result?', 520, 680, { size: 26, weight: 700, color: C.grey, parent: s.result });
-      s.tool = pill(h, 520, 810, 260, 56, 'AI solution', { fill: C.blue, size: 24 });
-      s.links = RY.map(y => h.line(`M650,810 L1000,${y}`, { w: 4, color: C.tint3 }));
+      dashBox(h, 520, 690, 260, 60, { stroke: C.grey, parent: s.result });
+      h.label('Result?', 520, 690, { size: 26, weight: 700, color: C.grey, parent: s.result });
+      s.tool = pill(h, 520, 815, 260, 56, 'AI solution', { fill: C.blue, size: 24 });
+      s.links = RY.map(y => h.line(`M650,815 L1000,${y}`, { w: 4, color: C.tint3 }));
       s.marks = RY.map((y, i) => h.badge(1690, y, i === 0 ? 'ok' : 'warn', 20));
-      s.rhead = pill(h, 1390, 315, 520, 60, 'Results stakeholders may want', { size: 26 });
+      // right: our assumptions, each to confirm with that person
+      s.rhead = pill(h, 1390, 315, 560, 60, 'Our assumptions, to confirm', { size: 26 });
       s.whom = txt(h, 'Success for whom?', 1000, 390, { size: 26, weight: 600, color: C.grey });
       s.illus = pill(h, 1680, 390, 180, 44, 'Illustrative', { fill: C.grey, size: 20 });
       const R = [['Chief operating officer', 'Claims settled faster.'], ['Regulator', 'Complaints handled properly.'], ['Claims handlers', 'Less rework.']];
-      s.rows = R.map(([who, what], i) => { const g = h.group(); txt(h, who, 1090, RY[i] - 20, { size: 24, weight: 700, color: C.navy, parent: g });
-        txt(h, what, 1112, RY[i] + 18, { size: 26, weight: 600, parent: g }); return g; });
+      s.who = R.map(([w], i) => txt(h, w, 1090, RY[i] - 20, { size: 24, weight: 700, color: C.navy }));
+      s.what = R.map(([, t], i) => txt(h, t, 1090, RY[i] + 18, { size: 26, weight: 600 }));
       s.rings = RY.map(y => h.el('rect', { x: 1000, y: y - 52, width: 600, height: 104, rx: 18, fill: 'none', stroke: C.blue, 'stroke-width': 3 }));
-      s.qm = RY.map(y => txt(h, '\u201C', 1092, y + 24, { size: 30, weight: 700, color: C.blue }));
-      s.heard = RY.map(y => pill(h, 1690, y, 160, 46, 'Heard', { fill: C.white, stroke: C.tint3, color: C.grey, size: 22, shadow: false }));
-      s.guessed = RY.map(y => pill(h, 1690, y, 160, 46, 'Guessed', { fill: C.white, stroke: C.tint3, color: C.ink, size: 22, shadow: false }));
-      s.warn = RY.map(y => h.el('rect', { x: 1610, y: y - 23, width: 160, height: 46, rx: 23, fill: 'none', stroke: C.yellow, 'stroke-width': 4 }));
+      s.conf = RY.map(y => pill(h, 1700, y, 180, 46, 'To confirm', { fill: C.white, stroke: C.tint3, color: C.ink, size: 20, shadow: false }));
+      s.warn = RY.map(y => h.el('rect', { x: 1610, y: y - 23, width: 180, height: 46, rx: 23, fill: 'none', stroke: C.yellow, 'stroke-width': 4 }));
       return s;
     },
     update(h, s) {
       const T = SYNC.s06;
       s.panels.forEach((p, i) => show(h, p, Pd(h, T, 'panels', i * .2), { from: .97 }));
       s.people.forEach((p, i) => show(h, p, Pd(h, T, 'people', i * .15), { dy: 10 }));
-      show(h, s.lhead, P(h, T, 'lhead'), { dy: 8 }); show(h, s.quote, P(h, T, 'quote'), { dy: 10 });
+      show(h, s.lhead, P(h, T, 'lhead'), { dy: 8 });
+      show(h, s.attr, P(h, T, 'attr')); show(h, s.quote, P(h, T, 'quote'), { dy: 10 });
+      show(h, s.asSaid, P(h, T, 'asSaid'), { from: .7 });
+      drawIn(h, s.attrUl, P(h, T, 'attrUl', 'inOut'));
       show(h, s.meth, P(h, T, 'meth'), { dy: 8 }); show(h, s.dead, P(h, T, 'dead'), { dy: 8 });
       show(h, s.result, P(h, T, 'result'), { dy: 8 });
-      show(h, s.rhead, P(h, T, 'rhead'), { dy: 8 }); show(h, s.whom, P(h, T, 'whom'));
-      show(h, s.illus, P(h, T, 'illus'), { from: .8 });
-      ['r1', 'r2', 'r3'].forEach((k, i) => show(h, s.rows[i], P(h, T, k), { dx: -14 }));
-      s.rings.forEach((r, i) => { const a = Pd(h, T, 'diff', i * .15, 'inOut'); show(h, r, a * (1 - P(h, T, 'quotes')), { from: 1 }); });
+      show(h, s.whom, P(h, T, 'whom'));
+      show(h, s.rhead, P(h, T, 'rhead'), { dy: 8 }); show(h, s.illus, P(h, T, 'illus'), { from: .8 });
+      ['w1', 'w2', 'w3'].forEach((k, i) => show(h, s.who[i], P(h, T, k), { dx: -14 }));
+      ['r1', 'r2', 'r3'].forEach((k, i) => show(h, s.what[i], P(h, T, k), { dx: -14 }));
       const tOut = gone(h, T, 'toolOut');
+      s.rings.forEach((r, i) => show(h, r, Pd(h, T, 'diff', i * .15, 'inOut') * tOut, { from: 1 }));
       show(h, s.tool, P(h, T, 'tool') * tOut, { dy: 8 });
       s.links.forEach((l, i) => drawIn(h, l, Pd(h, T, 'links', i * .12, 'inOut'), tOut));
-      const hd = P(h, T, 'heard'), gs = P(h, T, 'guessed');
-      s.marks.forEach((m, i) => show(h, m, Pd(h, T, 'links', .3 + i * .1) * gone(h, T, 'toolOut'), { from: .5 }));
-      s.qm.forEach(q => show(h, q, P(h, T, 'quotes')));
-      s.heard.forEach(el => show(h, el, hd * (1 - h.seg(15, Math.max(0, at(h, 15, 'guessing', T.guessed[3]) - .4), .3, 'inOut')), { from: 1 }));
-      s.guessed.forEach(el => show(h, el, gs, { from: 1 }));
+      s.marks.forEach((m, i) => show(h, m, Pd(h, T, 'links', .3 + i * .1) * tOut, { from: .5 }));
+      // both outlines pulse on 'two places', then each holds on its own words
+      const pulse = Math.sin(Math.PI * P(h, T, 'two', 'inOut'));
+      const oL = Math.max(pulse * (1 - P(h, T, 'outL')), P(h, T, 'outL'));
+      const oR = Math.max(pulse * (1 - P(h, T, 'outR')), P(h, T, 'outR'));
+      show(h, s.outL, oL, { from: 1 }); show(h, s.outR, oR, { from: 1 });
+      s.conf.forEach((el, i) => show(h, el, Pd(h, T, 'conf', i * .12), { from: .8 }));
       s.warn.forEach(el => show(h, el, P(h, T, 'warn'), { from: 1 }));
     }
   };
@@ -472,7 +470,9 @@
       s.agree = sub('Agree the time.', X[1], 530); s.use = sub('Say how we use it.', X[1], 575);
       s.slow = pill(h, X[2], 530, 340, 48, 'Loaded words, like slow', { fill: C.tint2, color: C.navy, size: 22, shadow: false });
       s.names = pill(h, X[2], 592, 340, 48, 'Names to follow up', { fill: C.tint2, color: C.navy, size: 22, shadow: false });
-      s.tags = ['Fact', 'Opinion', 'Guess'].map((t, i) => pill(h, X[3] - 135 + i * 135, 530, 124, 46, t, { fill: C.tint1, stroke: C.tint3, color: C.navy, size: 22, shadow: false }));
+      s.said = pill(h, X[3] - 120, 530, 200, 46, 'Said, with name', { fill: C.tint2, stroke: C.tint2, color: C.navy, size: 20, shadow: false });
+      s.ours = h.group(); dashBox(h, X[3] + 102, 530, 220, 46, { stroke: C.grey, r: 23, parent: s.ours });
+      h.label('Our assumptions', X[3] + 102, 530, { size: 20, weight: 700, color: C.grey, parent: s.ours });
       s.summ = h.group(); page(h, X[3] - 120, 600, .55, { parent: s.summ }); txt(h, 'Summary to correct.', X[3] - 90, 600, { size: 22, weight: 600, parent: s.summ });
       // what we most need to learn
       s.band = h.group();
@@ -494,7 +494,7 @@
       show(h, s.pub, P(h, T, 'pub')); show(h, s.time, P(h, T, 'time'));
       show(h, s.agree, P(h, T, 'agree')); show(h, s.use, P(h, T, 'use'));
       show(h, s.slow, P(h, T, 'slow'), { dy: 8 }); show(h, s.names, P(h, T, 'names'), { dy: 8 });
-      ['fact', 'opin', 'guess'].forEach((k, i) => show(h, s.tags[i], P(h, T, k), { dy: 8 }));
+      show(h, s.said, P(h, T, 'said'), { dy: 8 }); show(h, s.ours, P(h, T, 'ours'), { dy: 8 });
       show(h, s.summ, P(h, T, 'summ'), { dx: -12 });
       const bo = gone(h, T, 'bandOut');
       h.set(s.band, { o: bo });
@@ -572,7 +572,7 @@
       s.o1b = line('from the moment a claim arrives', 345, 410, s.p1);
       s.o1c = line('to the moment the policyholder hears back.', 345, 448, s.p1);
       s.r1 = h.group(s.p1); theirs(1290, 535, 940, 64, s.r1); line("It's slow everywhere, honestly.", 850, 535, s.r1, C.navy);
-      s.op = pill(h, 1660, 535, 150, 40, 'Opinion', { fill: C.white, stroke: C.yellow, color: C.ink, size: 20, shadow: false, parent: s.p1 });
+      s.op = pill(h, 1650, 535, 190, 40, 'Their opinion', { fill: C.white, stroke: C.yellow, color: C.ink, size: 20, shadow: false, parent: s.p1 });
       s.o2 = h.group(s.p1); ours(835, 640, 1040, 64, s.o2); typeTag('Probing', 640, s.o2); line('Which claims feel slowest, and slow compared with what?', 345, 640, s.o2);
       s.r2 = h.group(s.p1); theirs(1290, 745, 940, 64, s.r2); line('Slower than customers expect. Complaints are up.', 850, 745, s.r2, C.navy);
       // phase 2
@@ -597,13 +597,14 @@
       s.qrows = QT.map(([t, q], i) => { const g = h.group(s.p3); pill(h, 290, RY[i], 210, 50, t, { size: 22, parent: g });
         txt(h, q, 410, RY[i], { size: 26, weight: 600, parent: g }); return g; });
       s.fields = RY.map(y => dashBox(h, 1600, y, 300, 64, { parent: s.p3 }));
-      s.fieldLab = h.label('Answer as heard', 1600, 330, { size: 22, weight: 700, color: C.grey, parent: s.p3 });
+      s.fieldLab = h.label('Answer as said', 1600, 330, { size: 22, weight: 700, color: C.grey, parent: s.p3 });
       s.narrow = h.line(`M120,${RY[0] - 30} L120,${RY[3] + 6}`, { w: 6, color: C.blue, parent: s.p3 });
       s.narrowHead = headD(h, 120, RY[3] + 30, C.blue, s.p3);
       s.broadL = txt(h, 'Broad', 90, RY[0] - 58, { size: 22, weight: 700, color: C.blue, parent: s.p3 });
       s.narrowL = txt(h, 'Narrow', 90, RY[3] + 62, { size: 22, weight: 700, color: C.blue, parent: s.p3 });
-      s.tags = ['Fact', 'Opinion', 'Guess'].map((t, i) => pill(h, 1465 + i * 135, 830, 124, 46, t, { fill: C.tint1, stroke: C.tint3, color: C.navy, size: 22, shadow: false, parent: s.p3 }));
-      s.tagLab = h.label('Each answer marked', 1385, 830, { size: 22, weight: 600, color: C.grey, anchor: 'end', parent: s.p3 });
+      s.tSaid = pill(h, 1250, 830, 320, 46, 'As said, with name', { fill: C.tint2, stroke: C.tint2, color: C.navy, size: 22, shadow: false, parent: s.p3 });
+      s.tOurs = h.group(s.p3); dashBox(h, 1620, 830, 380, 46, { stroke: C.grey, r: 23, parent: s.tOurs });
+      h.label('Our assumptions, kept apart', 1620, 830, { size: 22, weight: 700, color: C.grey, parent: s.tOurs });
       s.blankQ = qmark(h, 1600, RY[2], 22, s.p3);
       return s;
     },
@@ -632,8 +633,7 @@
       show(h, s.broadL, nw); show(h, s.narrowL, nw > .98 ? 1 : 0, { from: 1 });
       s.fields.forEach((f, i) => show(h, f, Pd(h, T, 'fields', i * .1), { from: .97 }));
       show(h, s.fieldLab, P(h, T, 'fields'));
-      ['tf', 'to', 'tg'].forEach((k, i) => show(h, s.tags[i], P(h, T, k), { dy: 8 }));
-      show(h, s.tagLab, P(h, T, 'tf'));
+      show(h, s.tSaid, P(h, T, 'tSaid'), { dy: 8 }); show(h, s.tOurs, P(h, T, 'tOurs'), { dy: 8 });
       show(h, s.blankQ, P(h, T, 'blankQ'), { from: .5 });
     }
   };

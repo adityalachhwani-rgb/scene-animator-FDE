@@ -1,4 +1,4 @@
-# Outro for Week 1, Video 4. DRAFT 1, awaiting script approval (not built).
+# Outro for Week 1, Video 4. DRAFT 1.1, awaiting script approval (not built).
 profile: fde
 module: Prompting, Discovery and Evaluations
 segment: 4
@@ -8,9 +8,9 @@ points:
   - head: Sort what we hear
     body: "Observed, told and assumed each earn a different amount of trust."
   - head: Slow is a symptom
-    body: "We branch the possible causes and treat each one as a hypothesis."
-  - head: Say what would refute it
-    body: "A hypothesis names what confirms it, what refutes it and our confidence."
+    body: "Several causes could explain it, and each stays a hypothesis."
+  - head: Name the evidence
+    body: "A hypothesis says what evidence would support or challenge it."
   - head: Ask for a baseline
     body: "Before any change, the client's own records show where we start."
 
@@ -23,17 +23,16 @@ cues:
   - text: "Every note is something we observed, were told or assumed,"
     show: p1
   - text: "and each earns its own level of trust."
-  - text: "Slow is a symptom, so we branch the possible causes"
+  - text: "Slow is a symptom, and several causes could sit behind it."
     show: p2
-  - text: "and keep each one a hypothesis."
-  - text: "Each says what would confirm it and what would refute it,"
+  - text: "For one of them we write the evidence that would support it"
     show: p3
-  - text: "and stays a guess until evidence arrives."
+  - text: "and the evidence that would challenge it."
   - text: "Then we ask for a baseline from the client's records."
     show: p4
-  - text: "We tested this on the insurer's second review,"
+  - text: "We framed the insurer's second review this way,"
     show: known
   - text: "and it carries over to any slow process."
     show: unknown
-  - text: "A cause gets reported once the evidence backs it."
+  - text: "Now a guess comes with what would support or challenge it."
     show: output

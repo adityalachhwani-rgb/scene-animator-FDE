@@ -1,14 +1,14 @@
-# Outro for Week 1, Video 2. DRAFT 1, awaiting script approval (not built).
+# Outro for Week 1, Video 2. DRAFT 1.1, awaiting script approval (not built).
 profile: fde
 module: Prompting, Discovery and Evaluations
 segment: 2
 video_title: Reasoning, Repeatability and Cost
 
 points:
-  - head: Thinking costs tokens
-    body: "Reasoning tokens are billed as output and take room in the window."
-  - head: Judge by agreement
-    body: "Answers vary between runs, so we count how often repeated runs agree."
+  - head: Reasoning tokens cost
+    body: "Reasoning tokens use window space and, on many models, bill as output."
+  - head: Agreement is consistency
+    body: "Runs that agree show consistency; correctness needs its own check."
   - head: Price every call
     body: "Input tokens times their rate, plus output tokens times theirs."
   - head: Start with one prompt
@@ -20,15 +20,15 @@ unknown: "Any model request"
 pronounce: {}
 
 cues:
-  - text: "When a model thinks, it spends tokens we never see,"
+  - text: "A higher reasoning effort allows more reasoning tokens,"
     show: p1
-  - text: "billed as output and taking window space."
-  - text: "Answers vary between runs, even at temperature zero,"
+  - text: "and on many models those bill as output and use window space."
+  - text: "Agreement across repeated runs shows consistency,"
     show: p2
-  - text: "so we judge a prompt by how often runs agree."
-  - text: "Each call costs its tokens at their own rates,"
+  - text: "and whether the answer is right needs its own check."
+  - text: "Each call costs its tokens at that model's rates,"
     show: p3
-  - text: "and thinking and extra runs multiply the bill."
+  - text: "and every extra run multiplies the bill."
   - text: "One good prompt comes first, and complexity waits for a reason."
     show: p4
   - text: "We priced one claims call for the insurer,"

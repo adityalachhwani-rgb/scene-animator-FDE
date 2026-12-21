@@ -43,3 +43,16 @@ Not used, by decision: the specific percentages for the Five Whys in the Gemini 
 - **S17:** the publisher page blocked automated access; a person with journal access should confirm the abstract wording once.
 
 No market material, salary, job count or adoption statistic appears in the video.
+
+---
+
+## Draft 1.1 (re-checked 21 December 2026)
+
+Windows: evidence on or after 21 December 2025; product facts on or after 21 June 2026.
+
+| Id | Source | URL | Published | Updated | Window | Status | Reason |
+|---|---|---|---|---|---|---|---|
+| S17 | Card, A. J., *The problem with '5 whys'*, BMJ Quality and Safety 26(8):671-677 | https://qualitysafety.bmj.com/content/26/8/671 | online 2 Sep 2016; print Aug 2017 (Europe PMC record) | none found | evidence: outside | **Removed** from narration, screen, caption and spec | Publisher page and early-online PDF returned HTTP 403; PubMed returned a cookie wall; Europe PMC and Crossref hold no abstract. A search for a 2025 or 2026 primary source on the single-chain limitation found only blogs, vendor pages and older papers. The teaching point (a slow process can have several causes, so the whys branch) is program practice in `profiles/fde/writing.md` and is now said as practice. |
+| S18 | Local AI Incubation team, *Testing whether an AI agent can help match households to temporary accommodation*, MHCLG Digital blog | https://mhclgdigital.blog.gov.uk/2026/12/11/testing-whether-an-ai-agent-can-help-match-households-to-temporary-accommodation/ | 11 Dec 2026 | none shown | evidence: in window | **In window**, re-read 21 Dec 2026 | Fetched and read: nine local housing authorities, interviews and a survey June to July 2026; "We thought matching a household to a property was the slow, error-prone step"; "only partly true, because it's mainly a problem at scale"; matching "wasn't the main pain point for many of them"; "Fragmented systems, patchy property data and heavy paperwork were all confirmed." Narration unchanged in substance. |
+
+Program practice and illustrative material are as in section 2, with these updates: scene 4 "A single chain of whys can oversimplify" (program practice, no outside source claimed); scene 5 rows now "Would support" and "Would challenge" (illustrative).

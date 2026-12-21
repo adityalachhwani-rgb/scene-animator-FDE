@@ -10,55 +10,50 @@ description: Sorting discovery notes, separating a symptom from its possible cau
   its baseline, keeping open questions, and turning the answers into a prompt.
 voice_notes:
 - Conversational pace, an experienced Forward Deployed Engineer thinking aloud with a colleague. Plain sentences, no rush.
-- '"BMJ Quality and Safety" is read B M J Quality and Safety. "Five Whys" is plain English. "Ministry of Housing, Communities
+- '"Five Whys" is plain English. "Ministry of Housing, Communities
   and Local Government" and "Local AI Incubation team" are read in full; A I as letters.'
-- 'Numbers and dates in words: "twenty seventeen", "December twenty twenty-six", "June and July twenty twenty-six".'
+- 'Numbers and dates in words: "December twenty twenty-six", "June and July twenty twenty-six".'
 pronounce:
   Chroma: Kroma
-  BMJ: B M J
 slides:
 - layout: cover
   title: From Symptoms to a Testable Hypothesis
   subtitle: Our notes say slow, and nothing yet says where.
   tagline: Our notes say slow, and nothing yet says where.
-  narration: Nothing in those notes says which step of a claim is slow, or what makes it slow. So before anything gets fixed,
-    we sort what we saw from what we only heard, and write the guess in a form the evidence can test.
+  narration: Our notes don't say which step of a claim is slow, or what makes it slow. Before anything gets fixed, we sort
+    what we saw from what we only heard, and write the guess so evidence can support it or challenge it.
   cues:
-  - text: Nothing in those notes says which step of a claim is slow,
+  - text: Our notes don't say which step of a claim is slow,
     beat: A page of interview notes appears on 'notes'; a claim path of four 'Step ?' boxes on 'which step'; 'slow' lights
       up three times in the notes on 'slow'
   - text: or what makes it slow.
     beat: A 'Why?' pill appears under the claim path on 'what makes'
-  - text: So before anything gets fixed, we sort what we saw
+  - text: Before anything gets fixed, we sort what we saw
     beat: First chip 'What we saw' appears under the notes on 'saw'
   - text: from what we only heard,
     beat: Second chip 'What we heard' on 'heard'
-  - text: and write the guess in a form the evidence can test.
-    beat: Third chip 'A guess we can test' on 'guess'; an arrow from it to the claim path on 'test'
+  - text: and write the guess so evidence can support it or challenge it.
+    beat: Third chip 'A guess we can test' on 'guess'; an arrow from it to the claim path on 'challenge'
 - layout: agenda
   title: What we will cover
   tagline: From sorted notes to the raw material of a prompt
   bullets:
   - Sort the notes into what we saw, were told and assume.
-  - Separate the symptom from its causes, and test the Five Whys.
-  - Write one hypothesis with its evidence and its baseline.
+  - Separate the symptom from its possible causes.
+  - Write one hypothesis, the evidence it needs and a baseline.
   - List open questions, use a model with care, and feed a prompt.
-  narration: We take things in the order the work itself runs. The notes get sorted first, because everything rests on them.
-    Then we pull the symptom apart from its possible causes, and one cause becomes a hypothesis with evidence and a baseline.
-    What stays unknown becomes an open question, and with a model's help the answers feed a prompt.
+  narration: First we sort the notes. Then we pull the symptom apart from its causes. One cause becomes a hypothesis, with
+    the evidence it needs, and what stays unknown becomes an open question that feeds a prompt.
   cues:
-  - text: We take things in the order the work itself runs.
-    beat: Intro line and four number chips appear on 'order'
-  - text: The notes get sorted first, because everything rests on them.
-    beat: Item 1 appears on 'notes'
-  - text: Then we pull the symptom apart from its possible causes,
+  - text: First we sort the notes.
+    beat: Intro line and four number chips appear on 'first'; item 1 on 'notes'
+  - text: Then we pull the symptom apart from its causes.
     beat: Item 2 appears on 'symptom'
-  - text: and one cause becomes a hypothesis with evidence and a baseline.
+  - text: One cause becomes a hypothesis, with the evidence it needs,
     beat: Item 3 appears on 'hypothesis'
-  - text: What stays unknown becomes an open question,
-    beat: Item 4 appears on 'open question'
-  - text: and with a model's help the answers feed a prompt.
-    beat: A connector draws down chips 1 to 4 and ends in a 'Prompt' pill on 'prompt'
+  - text: and what stays unknown becomes an open question that feeds a prompt.
+    beat: Item 4 appears on 'open question'; a connector draws down chips 1 to 4 on 'feeds' and ends in a 'Prompt' pill on
+      'prompt'
 - layout: three_column
   title: Sorting what we heard
   tagline: Three kinds of statement, three levels of trust
@@ -75,7 +70,7 @@ slides:
     officer saying claims are slow, and we take it seriously without having checked it yet. An assumption is something we
     treat as true that nobody has checked, such as every claim following the same path. We keep the three apart, because
     a statement repeated in a meeting can start to feel like an observation by the end of it. On the insurer's project,
-    slow is something we were told. It is where the work starts, and nothing in our notes yet says where it comes from.
+    slow is something we were told. It's where the work starts, and we don't yet know what produces it.
   cues:
   - text: Discovery is the early work of finding out what a client needs,
     beat: Grey line 'Discovery notes' and a page icon appear on 'discovery'
@@ -103,13 +98,13 @@ slides:
     beat: A dotted arrow from the Told example toward Observed, with a yellow caution badge, on 'feel like'
   - text: On the insurer's project, slow is something we were told.
     beat: A navy outline rings the Told example on 'slow'
-  - text: It is where the work starts,
+  - text: It's where the work starts,
     beat: Tile 'Slow is our starting point.' appears on 'starts'
-  - text: and nothing in our notes yet says where it comes from.
-    beat: 'Tile extends: ''Its cause is still unknown.'' on ''where'''
+  - text: and we don't yet know what produces it.
+    beat: 'Tile extends: ''Its cause is still unknown.'' on ''know'''
 - layout: two_card
   title: A symptom and its possible causes
-  tagline: One chain of whys, or several branches to test
+  tagline: One chain of whys, or several branches to check
   left:
     head: Symptom
     body: A visible sign that something is wrong. Here, claims that feel slow.
@@ -117,27 +112,15 @@ slides:
     head: Possible causes
     body:
     - Whatever produces the symptom.
-    - Often several at once, each one still to be tested.
-  note: BMJ Quality and Safety, vol. 26, 2017, on root cause analysis in healthcare. The three causes shown are illustrative.
-  sources:
-  - claim: The Five Whys follows a single chain of reasons, oversimplifies problem exploration, and should not be used for
-      healthcare root cause analysis (Card, The problem with '5 whys', BMJ Quality and Safety 26(8):671-677, 2017; read
-      through the AHRQ PSNet secondary account on 21 December 2026, publisher page returned 403)
-    refs:
-    - research-brief-claude
-    - research-brief-chatgpt
-    - research-brief-gemini
-    url: https://qualitysafety.bmj.com/content/26/8/671
-    date: 2017-08
-    monitor: true
+    - Often several at once, each still to be checked.
+  note: The three causes shown are illustrative.
   narration: Slow is a symptom, a visible sign that something is wrong, and a cause is whatever produces it. The Five Whys
     is a questioning habit from manufacturing problem-solving. We ask why, take the answer, and ask why again, to get past
-    the first explanation we hear. Five is a common starting point, never a required count. A paper in BMJ Quality and Safety
-    in twenty seventeen, writing about root cause analysis in healthcare, argues that the method follows a single chain
-    of reasons, oversimplifies the problem, and should not be used for those healthcare reviews at all. A slow claims process
-    can have several causes at once, so we keep the habit of asking why and let the answers branch. For illustration only,
-    claims might wait for a second review, wait for documents from the claimant, or queue while a file passes between teams.
-    Each answer to a why is a hypothesis, and we test it against evidence before we ask the next why.
+    the first explanation we hear. Five is a common starting point, never a required count. A single chain of whys can
+    oversimplify, though, since a slow claims process can have several causes at once. The habit of asking why stays;
+    it just runs down several branches. For illustration only, claims might wait for a second review, wait for documents
+    from the claimant, or queue while a file passes between teams. Every answer to a why is a hypothesis, and it needs
+    evidence of its own before we ask the next why.
   cues:
   - text: Slow is a symptom, a visible sign that something is wrong,
     beat: Symptom card 'Claims feel slow.' with a yellow caution badge on 'symptom'
@@ -152,82 +135,77 @@ slides:
   - text: to get past the first explanation we hear.
     beat: '''Answer three'' and an arrow to the ''Cause?'' box on ''past'''
   - text: Five is a common starting point, never a required count.
-    beat: Caption 'Five is a starting point.' on 'five'
-  - text: A paper in BMJ Quality and Safety in twenty seventeen,
-    beat: Source chip 'BMJ Quality and Safety, 2017' on 'BMJ'
-  - text: writing about root cause analysis in healthcare,
-    beat: Chip second line 'Root cause analysis in healthcare.' on 'healthcare'
-  - text: argues that the method follows a single chain of reasons,
-    beat: The chain of three boxes is outlined as one line on 'single chain'
-  - text: oversimplifies the problem,
-    beat: Yellow caution badge on the chain on 'oversimplifies'
-  - text: and should not be used for those healthcare reviews at all.
-    beat: Red stop badge and 'Advises against it there.' beside the source chip on 'should not'
-  - text: A slow claims process can have several causes at once,
+    beat: Caption 'Five is a common starting point.' on 'five'
+  - text: A single chain of whys can oversimplify, though,
+    beat: The chain of three boxes is outlined as one line on 'single chain'; a yellow caution badge and 'One line of
+      reasons.' on 'oversimplify'
+  - text: since a slow claims process can have several causes at once.
     beat: Phase 1 fades out; the symptom card reappears with three branch lines drawing on 'several causes'
-  - text: so we keep the habit of asking why and let the answers branch.
-    beat: '''Why?'' labels appear on the three branches on ''branch'''
+  - text: The habit of asking why stays; it just runs down several branches.
+    beat: '''Why?'' labels appear on the three branches on ''branches'''
   - text: For illustration only, claims might wait for a second review,
     beat: Grey 'Illustrative' pill; branch 1 box 'Wait for a second review' on 'second review'
   - text: wait for documents from the claimant,
     beat: Branch 2 box 'Wait for documents from the claimant' on 'documents'
   - text: or queue while a file passes between teams.
     beat: Branch 3 box 'Queue between teams' on 'queue'
-  - text: Each answer to a why is a hypothesis,
+  - text: Every answer to a why is a hypothesis,
     beat: A 'Hypothesis' tag appears on each branch box on 'hypothesis'
-  - text: and we test it against evidence before we ask the next why.
-    beat: An 'Evidence first' tile appears under the branches on 'evidence'
+  - text: and it needs evidence of its own before we ask the next why.
+    beat: Tile 'Each branch needs its own evidence.' under the branches on 'evidence'
 - layout: artifact
   title: A hypothesis that can be wrong
-  tagline: One branch, written so the evidence can refute it
+  tagline: One branch, written so evidence can support or challenge it
   callouts:
   - The chief operating officer mentions a review stage.
   - Claims wait for a second review before payment.
-  - Confirmed if claims wait longest at that review.
-  - Refuted if the long wait sits at another stage, or the review is quick.
+  - 'Would support it: claims wait longest at that review.'
+  - 'Would challenge it: the long wait sits at another stage, or the review is quick.'
   - Confidence is low, because one conversation produced it.
   note: Illustrative hypothesis for teaching. Nothing here is a fact about the insurer.
-  narration: So we take one branch and turn it into a hypothesis, a proposed explanation that we can test. Suppose, for
-    illustration only, that the chief operating officer mentioned a review stage when we asked about delays. So we propose
-    that claims wait for a second review before payment. It earns its place by saying what evidence would confirm it and
-    what evidence would refute it. It is confirmed if claims wait longest at that review, once we can see how long each
-    stage takes. It is refuted if the long wait sits at another stage, or if the review turns out to be quick. We also write
-    down our confidence, and here it is low, since one conversation produced it. A hypothesis that no evidence could refute
-    tells us nothing, and one that sounds certain is a conclusion we have not earned. So until the evidence arrives, we
-    never report it as the cause.
+  narration: One branch is worth writing out in full as a hypothesis, a proposed explanation that evidence can check. Suppose, for
+    illustration only, that the chief operating officer mentioned a review stage when we asked about delays. Our proposal
+    is that claims wait for a second review before payment. Writing it well means saying what would support it and what
+    would challenge it. Claims waiting longest at that review would support it, once we can see how long each stage takes.
+    A long wait at another stage would challenge it, and so would a review that turns out to be quick. We also write down
+    how confident we are, and here it's low, since one conversation produced it. A hypothesis no evidence could challenge
+    tells us nothing, and one that sounds certain is a conclusion we haven't earned. Until that evidence is in, it isn't
+    a finding, and we never report it as the cause.
   cues:
-  - text: So we take one branch and turn it into a hypothesis,
+  - text: One branch is worth writing out in full as a hypothesis,
     beat: A form card with the head 'Hypothesis' appears on 'hypothesis'
-  - text: a proposed explanation that we can test.
+  - text: a proposed explanation that evidence can check.
     beat: Form subtitle 'A proposed explanation we can test.' on 'proposed'
   - text: Suppose, for illustration only, that the chief operating officer
     beat: Grey stamp 'Illustrative' on the form on 'illustration'
   - text: mentioned a review stage when we asked about delays.
     beat: 'Row ''Told'' fills: ''The chief operating officer mentions a review stage.'' on ''review stage'''
-  - text: So we propose that claims wait for a second review before payment.
+  - text: Our proposal is that claims wait for a second review before payment.
     beat: 'Row ''Proposed cause'' fills: ''Claims wait for a second review before payment.'' on ''second review'''
-  - text: It earns its place by saying what evidence would confirm it
-    beat: Empty row label 'Confirmed if' appears on 'confirm'
-  - text: and what evidence would refute it.
-    beat: Empty row label 'Refuted if' appears on 'refute'
-  - text: It is confirmed if claims wait longest at that review,
-    beat: Confirmed row fills 'Claims wait longest at that review.' with a green tick on 'confirmed'
+  - text: Writing it well means saying what would support it
+    beat: Empty row label 'Would support' appears on 'support'
+  - text: and what would challenge it.
+    beat: Empty row label 'Would challenge' appears on 'challenge'
+  - text: Claims waiting longest at that review would support it,
+    beat: Support row fills 'Claims wait longest at that review.' on 'longest'
   - text: once we can see how long each stage takes.
-    beat: Card 'Evidence needed / Time at each stage' joins the Confirmed row on 'each stage'
-  - text: It is refuted if the long wait sits at another stage,
-    beat: Refuted row fills 'The long wait sits at another stage.' with a red stop badge on 'refuted'
-  - text: or if the review turns out to be quick.
-    beat: Second line 'Or the review is quick.' on 'quick'
-  - text: We also write down our confidence, and here it is low,
+    beat: Card 'Evidence needed / Time at each stage' joins the support row on 'each stage'
+  - text: A long wait at another stage would challenge it,
+    beat: Challenge row fills 'A long wait at another stage.' on 'another stage'
+  - text: and so would a review that turns out to be quick.
+    beat: Second line 'Or a review that is quick.' on 'quick'
+  - text: We also write down how confident we are, and here it's low,
     beat: 'Confidence row: a three-step meter fills one step, yellow, ''Low'' on ''low'''
   - text: since one conversation produced it.
     beat: Grey reason 'One conversation produced it.' on 'one conversation'
-  - text: A hypothesis that no evidence could refute tells us nothing,
-    beat: The Refuted row is outlined in navy on 'refute'
-  - text: and one that sounds certain is a conclusion we have not earned.
+  - text: A hypothesis no evidence could challenge tells us nothing,
+    beat: The challenge row is outlined in navy on 'challenge'
+  - text: and one that sounds certain is a conclusion we haven't earned.
     beat: The Confidence row is outlined in navy on 'certain'
-  - text: So until the evidence arrives, we never report it as the cause.
-    beat: Yellow caution tile 'Not a finding yet.' appears under the form on 'never report'
+  - text: Until that evidence is in, it isn't a finding,
+    beat: Yellow caution tile 'Not a finding yet.' appears under the form on 'finding'
+  - text: and we never report it as the cause.
+    beat: The 'Proposed cause' row takes a yellow outline on 'the cause'
 - layout: numbered_list
   title: The baseline we ask for
   tagline: A measured starting point, asked for before anything changes
@@ -240,10 +218,10 @@ slides:
     body: Recent months, taken from the insurer's own records.
   note: Measures we ask the client for. No figure about the insurer is assumed.
   narration: Evidence needs a starting point, and in delivery work that starting point is called a baseline, how the process
-    performs today, measured before anything changes. For the review hypothesis, we would ask the insurer for the time each
-    claim spends at every stage, from the first report to payment. We would ask for it split by claim type, since a simple
-    claim and a disputed one rarely move at the same speed. We want recent months, taken from the insurer's own records.
-    We do not guess these numbers, and no figure reaches the client until their records supply it. If the records do not
+    performs today, measured before anything changes. For the review hypothesis, we'd ask the insurer for the time each
+    claim spends at every stage, from the first report to payment. It should come split by claim type, since a simple claim
+    and a disputed one rarely move at the same speed, and it should cover recent months, from the insurer's own records.
+    We don't guess these numbers, and no figure reaches the client until their records supply it. If the records don't
     exist, collecting them is the first job. Without a baseline, a later report that claims got faster is a story, since
     nobody can say what they got faster than.
   cues:
@@ -253,23 +231,23 @@ slides:
     beat: Navy pill 'Baseline' on 'baseline'
   - text: how the process performs today, measured before anything changes.
     beat: Sentence 'How the process performs today, before any change.' on 'today'
-  - text: For the review hypothesis, we would ask the insurer
+  - text: For the review hypothesis, we'd ask the insurer
     beat: Head 'Ask the insurer for' appears on 'ask'
   - text: for the time each claim spends at every stage,
     beat: Item 1 'Time at each stage' on 'time'; a '? days' marker under each stage on 'every stage'
   - text: from the first report to payment.
     beat: A bracket under the path from 'Reported' to 'Paid' on 'payment'
-  - text: We would ask for it split by claim type,
+  - text: It should come split by claim type,
     beat: Item 2 'Split by claim type' on 'claim type'
-  - text: since a simple claim and a disputed one rarely move at the same speed.
+  - text: since a simple claim and a disputed one rarely move at the same speed,
     beat: Item 2 sentence 'Simple and disputed claims rarely move at the same speed.' on 'simple'
-  - text: We want recent months, taken from the insurer's own records.
+  - text: and it should cover recent months, from the insurer's own records.
     beat: Item 3 'A recent period' on 'recent'
-  - text: We do not guess these numbers,
+  - text: We don't guess these numbers,
     beat: The '? days' markers pulse once, outlined in yellow, on 'guess'
   - text: and no figure reaches the client until their records supply it.
     beat: Tile 'No figure until the records supply one.' on 'no figure'
-  - text: If the records do not exist, collecting them is the first job.
+  - text: If the records don't exist, collecting them is the first job.
     beat: Tile second sentence 'Missing records are collected first.' on 'collecting'
   - text: Without a baseline, a later report that claims got faster is a story,
     beat: 'Phase change: boxes ''Before, Never measured.'' and ''After, Reported as faster.'' with an arrow between, on
@@ -277,8 +255,8 @@ slides:
   - text: since nobody can say what they got faster than.
     beat: '''Faster than what?'' appears under the boxes with a caution badge on the Before box on ''faster than'''
 - layout: two_card
-  title: An assumption tested by discovery
-  tagline: A government team checked its own guess about the slow step
+  title: Another team's guess about a slow step
+  tagline: A government team, and what its interviews found
   left:
     head: Assumed
     body: Matching a household to a property was the slow, error-prone step.
@@ -298,18 +276,18 @@ slides:
     url: https://mhclgdigital.blog.gov.uk/2026/12/11/testing-whether-an-ai-agent-can-help-match-households-to-temporary-accommodation/
     date: '2026-12-11'
     monitor: true
-  narration: A government team in the United Kingdom faced the same question about a different process, and published what
-    it found. In December twenty twenty-six, the Local AI Incubation team in the Ministry of Housing, Communities and Local
+  narration: A government team in the United Kingdom made the same kind of guess about a different process, and published
+    what happened to it. In December twenty twenty-six, the Local AI Incubation team in the Ministry of Housing, Communities and Local
     Government reported interviews and a survey with nine local housing authorities, run in June and July twenty twenty-six.
     The team had assumed that matching a household to a property was the slow, error-prone step in temporary accommodation.
-    That turned out to be only partly true. Matching was mainly a problem at scale, and for many authorities it was not
+    That turned out to be only partly true. Matching was mainly a problem at scale, and for many authorities it wasn't
     the main pain point. Fragmented systems, patchy property data and heavy paperwork were all confirmed as obstacles. The
-    assumption was reasonable, and the interviews separated the part that held from the part that did not. For the insurer,
-    our second review sits in exactly that position, a reasonable guess that is still waiting for its evidence.
+    interviews separated the part of the guess that held from the part that didn't. Our second review for the insurer is
+    in that position now, a reasonable guess still waiting for its evidence.
   cues:
-  - text: A government team in the United Kingdom faced the same question
+  - text: A government team in the United Kingdom made the same kind of guess
     beat: Navy pill 'UK government team' on 'government'
-  - text: about a different process, and published what it found.
+  - text: about a different process, and published what happened to it.
     beat: Grey line 'Temporary accommodation for households' on 'different process'
   - text: In December twenty twenty-six, the Local AI Incubation team
     beat: Date chip '11 December 2026' on 'December'
@@ -327,20 +305,20 @@ slides:
     beat: Card 'Found' with a half-filled meter 'Partly held' on 'partly'
   - text: Matching was mainly a problem at scale,
     beat: Found line 'Matching was slow mainly at scale.' on 'scale'
-  - text: and for many authorities it was not the main pain point.
+  - text: and for many authorities it wasn't the main pain point.
     beat: Grey line 'For many authorities, not the main pain point.' on 'main pain point'
   - text: Fragmented systems, patchy property data and heavy paperwork
     beat: 'Three chips: ''Fragmented systems'' on ''fragmented'', ''Patchy property data'' on ''patchy'', ''Heavy paperwork''
       on ''paperwork'''
   - text: were all confirmed as obstacles.
     beat: Green ticks on the three chips on 'confirmed'
-  - text: The assumption was reasonable, and the interviews separated the part
+  - text: The interviews separated the part of the guess
     beat: An arrow 'Interviews' draws from Assumed to Found on 'interviews'
-  - text: that held from the part that did not.
+  - text: that held from the part that didn't.
     beat: The meter's held half glows on 'held'
-  - text: For the insurer, our second review sits in exactly that position,
+  - text: Our second review for the insurer is in that position now,
     beat: Tile 'The insurer's second review' appears under the cards on 'second review'
-  - text: a reasonable guess that is still waiting for its evidence.
+  - text: a reasonable guess still waiting for its evidence.
     beat: 'Tile extends: ''is a reasonable guess still waiting for evidence.'' on ''waiting'''
 - layout: numbered_list
   title: What we do not know yet
@@ -351,17 +329,17 @@ slides:
   - head: Assumptions
     body: On the same list, marked as assumptions.
   - head: A summary to rely on
-    body: The hypothesis with its evidence, the verified facts and the open questions.
-  narration: 'Whatever we have not established goes on a list of open questions, each with the reason it matters and the
+    body: The hypothesis and the evidence it needs, the verified facts and the open questions.
+  narration: 'Whatever we haven''t established goes on a list of open questions, each with the reason it matters and the
     person who could answer it. For the insurer, one open question is whether handling times are recorded at every stage,
     and someone who runs the claims system could answer it. We keep assumptions on the same list, marked as assumptions,
     so nobody mistakes them for findings. A stakeholder is anyone at the client whose work or decisions the project affects,
-    and a discovery summary they can rely on carries three things: the hypothesis with its confidence and evidence, the
+    and a discovery summary they can rely on carries three things: the hypothesis and the evidence it still needs, the
     facts about the client that we have verified, and the questions that are still open. Anything we cannot trace to a person,
     a file or a measurement stays out of it, so its readers can see what is solid, what is still a guess, and what we will
     do next to firm it up.'
   cues:
-  - text: Whatever we have not established goes on a list of open questions,
+  - text: Whatever we haven't established goes on a list of open questions,
     beat: Chip 1 and head 'Open questions' on 'open questions'
   - text: each with the reason it matters and the person who could answer it.
     beat: Two field tags 'Why it matters' on 'reason' and 'Who can answer' on 'person'
@@ -379,8 +357,8 @@ slides:
     beat: 'Phase change: chip 3 and head ''A summary to rely on''; a person figure ''Stakeholder'' on ''stakeholder'''
   - text: the project affects, and a discovery summary they can rely on
     beat: A summary document appears, with an arrow from it to the stakeholder, on 'discovery summary'
-  - text: 'carries three things: the hypothesis with its confidence and evidence,'
-    beat: Section 1 'Hypothesis, confidence, evidence' fills on 'hypothesis'
+  - text: 'carries three things: the hypothesis and the evidence it still needs,'
+    beat: Section 1 'Hypothesis and evidence needed' fills on 'hypothesis'
   - text: the facts about the client that we have verified,
     beat: Section 2 'Verified facts' fills on 'facts'
   - text: and the questions that are still open.
@@ -450,15 +428,15 @@ slides:
   - Verified facts and files become the context.
   - Agreed measures become the definition of success.
   footer: A thin interview produces a thin prompt.
-  narration: So everything we gathered ends up as the raw material of a prompt, the instructions we give a model when it
-    does part of the work. The goal comes from what the client wants to happen, and for the insurer that means claims that
+  narration: Once that's settled, what we gathered feeds a prompt, the instructions we give a model when it does part
+    of the work. The goal comes from what the client wants to happen, and for the insurer that means claims that
     move faster. The context comes from what we have checked, the facts about the claims process, the hypothesis and its
     confidence, the open questions, and the files that bear on them. The definition of success comes from the measures we
     agreed, starting from the baseline we asked for. A model cannot supply what the client never told us, so a thin interview
-    produces a thin prompt, however well that prompt is written. With a hypothesis, its evidence and a baseline in hand,
-    most of the prompt is written before anyone types a word.
+    produces a thin prompt, however well that prompt is written. A hypothesis, the evidence it needs and a baseline to ask
+    for write most of the prompt before anyone types a word.
   cues:
-  - text: So everything we gathered ends up as the raw material of a prompt,
+  - text: Once that's settled, what we gathered feeds a prompt,
     beat: Stack of discovery material at the left on 'gathered'; empty prompt frame at the right on 'prompt'
   - text: the instructions we give a model when it does part of the work.
     beat: Prompt frame caption 'Instructions to a model' on 'instructions'
@@ -482,7 +460,7 @@ slides:
     beat: Footer sentence 'A thin interview produces a thin prompt.' on 'thin prompt'
   - text: however well that prompt is written.
     beat: The empty slot pulses once, yellow outline, on 'however'
-  - text: With a hypothesis, its evidence and a baseline in hand,
+  - text: A hypothesis, the evidence it needs and a baseline to ask for
     beat: The three filled sections take a blue outline in turn on 'hypothesis', 'evidence', 'baseline'
-  - text: most of the prompt is written before anyone types a word.
+  - text: write most of the prompt before anyone types a word.
     beat: Green tick on the prompt frame on 'before anyone types'

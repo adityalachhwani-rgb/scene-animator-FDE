@@ -112,71 +112,70 @@
   const SYNC = {
     s01: {
       ans: [0, 'answer', .6], gold: [1, 'gold set', .6], ten: [1, 'ten facts', .5], who: [2, 'someone', .6],
-      tick: [2, 'checked', .5], slots: [3, 'two questions', .6], q1: [4, 'how much', .6], q2: [5, 'what we needed', .6]
+      tick: [2, 'verified', .5, -0.4], slots: [3, 'is what', .6], q1: [3, 'right', .6], q2: [3, 'what we needed', .6]
     },
     s02: {
-      intro: [0, 'those', .5], i1: [0, 'define', .6], f1: [1, 'pass mark', .5], i2: [2, 'score', .6], f2: [3, 'one fact', .5],
-      i3: [4, 'set the bar', .6], f3: [5, 'check', .5], i4: [6, 'costs', .6, -0.5], f4: [7, 'change', .5, -0.5], spine: [7, 'scores', 1.0]
+      intro: [0, 'first', .5], i1: [0, 'measures', .6], f1: [0, 'pass mark', .5], i2: [1, 'hand score', .6], f2: [1, 'one answer', .5],
+      i3: [2, 'second run', .6], f3: [2, 'risk', .5], i4: [3, 'review', .6], f4: [3, 'fix', .5, -0.6], spine: [3, 'fix', 1.0, -0.6]
     },
     s03: {
       frames: [0, 'fraction', .6], bars: [1, 'divide by', .5, -0.4], h1: [2, 'precision', .5], n1: [3, 'correct statements', .5],
-      d1: [4, 'every statement', .5, 0.4], h2: [5, 'recall', .5], n2: [6, 'same correct', .5], d2: [7, 'every fact', .5],
-      gs: [8, 'list of facts', .6], h3: [9, 'pass mark', .5], lvl: [9, 'level', .7], adv: [10, 'in advance', .5],
+      d1: [4, 'every statement', .5, 0.4], h2: [5, 'recall', .5], n2: [6, 'verified facts', .5], d2: [7, 'every verified fact', .5],
+      gs1: [8, 'statements come', .6], gs2: [8, 'facts come', .6], h3: [9, 'pass mark', .5], lvl: [9, 'level', .7], adv: [10, 'in advance', .5, 0.5],
       use: [10, 'stated use', .5], p2: [11, 'pull apart', .6], e1: [12, 'one thing', .6, -0.5], pr1: [13, 'perfect precision', .5],
-      rc1: [13, 'no recall', .5], e2: [14, 'everything', .7], rc2: [15, 'well on recall', .5], pr2: [15, 'badly', .5],
-      both: [16, 'needs both', .6], fal: [17, 'false', .5], mis: [17, 'missing', .5]
+      rc1: [13, 'one fact in ten', .5, -0.4], e2: [14, 'everything', .7], rc2: [15, 'find most', .5], pr2: [15, 'unsupported', .5],
+      both: [16, 'needs both', .6], fal: [17, 'wrong statement', .5, -0.45], mis: [17, 'missing', .5]
     },
     s04: {
       illus: [0, 'illustrative', .5], facts: [1, 'ten verified', .7], fhead: [2, 'claims process', .5], stmts: [3, 'eight statements', .7],
-      ring: [4, 'each statement', .5], probe: [5, 'fact it matches', .7], links: [6, 'six statements', .9], ok: [7, 'correct', .5],
-      wrongL: [8, 'opposite', .6], wrong: [9, 'wrong', .5], probe8: [10, 'nothing', .6], made: [11, 'made up', .5],
-      total: [12, 'eight', .5], pulse: [13, 'exactly one', .8], num: [14, 'six correct', .5], den: [14, 'all eight', .5],
-      pct: [15, 'seventy-five', .6], rings: [16, 'denominator', .5], capD: [17, 'read them', .5]
+      ring: [4, 'each statement', .5], probe: [4, 'fact it matches', .7, -0.45], links: [5, 'six match', .9], ok: [5, 'correct', .5],
+      wrongL: [6, 'opposite', .6], wrong: [6, "it's wrong", .5], probe8: [7, 'nothing', .6], made: [8, 'unsupported', .5],
+      hall: [8, 'hallucination', .5], total: [9, 'eight', .5], pulse: [9, 'one label', .8, 0.4], num: [10, 'six correct', .5],
+      den: [10, 'all eight', .5, -0.4], pct: [11, 'seventy-five', .6], rings: [12, 'denominator', .5], capD: [13, 'read them', .5]
     },
     s05: {
-      back: [0, 'recall', .6], ring: [1, 'ten verified', .6], fok: [2, 'stated correctly', .6], pulse: [3, 'same six', .8],
-      fc: [4, 'contradicted', .5], cv1: [5, 'count it once', .5], cv2: [6, 'that statement', .5], cvk: [7, 'single error', .5],
-      dash: [8, 'three facts', .6], nf: [9, 'not found', .5], total: [10, 'ten', .5], s8: [11, 'made-up statement', .5],
-      only: [12, 'untouched', .5, -0.4], num: [13, 'six correct', .5], den: [13, 'all ten', .5], pct: [14, 'sixty', .6]
+      back: [0, 'recall', .6], ring: [1, 'ten verified', .6], fok: [2, 'found', .6], pulse: [2, 'same six', .8],
+      fc: [3, 'contradicted', .5], cv1: [4, 'convention', .5], cv2: [5, 'gets wrong', .5], cvk: [5, 'counts once', .5, -0.4],
+      dash: [6, 'three facts', .6], nf: [6, 'not found', .5, -0.35], total: [7, 'ten', .5], s8: [8, 'unsupported statement', .5],
+      only: [9, 'leaves recall', .5], num: [10, 'six facts found', .5, -0.3], den: [10, 'all ten', .5], pct: [11, 'sixty', .6]
     },
     s06: {
-      c1: [0, 'seventy-five', .6], c2: [0, 'sixty', .6], same: [1, 'same answer', .5], d1: [2, 'one statement in four', .7],
-      b1: [3, 'cannot', .5], d2: [4, 'four in ten', .7], b2: [5, 'missing', .5], inc: [6, 'incomplete', .5],
-      pre: [7, 'preprint', .6], f1: [8, 'mainly check', .5], f2: [9, 'models it tested', .5], ul: [10, 'precision than', .5],
-      out: [11, 'sponsor', .5], mr: [12, 'mostly right', .5], lo: [13, 'leaves out', .5], tile: [14, 'claims decision', .6]
+      c1: [0, 'seventy-five', .6], c2: [0, 'sixty', .6, 0.4], same: [1, 'same answer', .5], d1: [2, 'one statement in four', .7],
+      b1: [2, 'trusted', .5], d2: [3, 'four in ten', .7], b2: [3, 'contradicted', .5], inc: [4, 'incomplete', .5],
+      pre: [5, 'preprint', .6], f1: [6, 'mainly check', .5], f2: [7, 'models it tested', .5, -0.4], ul: [7, 'precision than', .5],
+      out: [8, 'mostly', .5, -0.3], mr: [8, 'describes', .5], lo: [9, 'leaves out', .5], tile: [10, 'claims decision', .6]
     },
     s07: {
       runA: [0, 'suppose', .6], slotB: [0, 'run it again', .5], hB: [1, 'nine statements', .5], cB1: [2, 'seven correct', .4],
-      cB2: [2, 'one wrong', .4], cB3: [2, 'made up', .4], rowC: [3, 'seven facts', .5], cB4: [4, 'two were not found', .5],
-      barP: [5, 'seven out of nine', .9], vP: [5, 'seventy-eight', .5], barR: [6, 'seven out of ten', .9], vR: [6, 'seventy percent', .5],
-      rose: [7, 'both rose', .5], still: [8, 'still there', .5], gain: [9, 'one more fact', .5], one: [10, 'single run', .5],
-      p2: [11, 'vary', .6], c1b: [12, 'hide', .5], c2: [13, 'tuned', .5], c2b: [14, 'fails', .5], c3: [15, 'fixes', .5],
-      a1: [16, 'repeat', .5], a2: [16, 'keep some facts', .5, 0.65], a3: [17, 'compare', .5]
+      cB2: [2, 'one wrong', .4], cB3: [2, 'unsupported', .4], rowC: [3, 'seven verified', .5], cB4: [3, 'two not found', .5],
+      barP: [4, 'seven out of nine', .9], vP: [4, 'seventy-eight', .5], barR: [5, 'seven out of ten', .9], vR: [5, 'seventy percent', .5],
+      rose: [6, 'both rose', .5], still: [6, 'still there', .5], gain: [7, 'one more fact', .5], one: [7, 'single run', .5],
+      p2: [8, 'vary', .6], c1b: [8, 'hide', .5], c2: [9, 'tuned', .5], c2b: [9, 'fail', .5], c3: [10, 'fix', .5],
+      a1: [11, 'repeat', .5], a2: [11, 'hold back', .5, 0.6], a3: [12, 'compare', .5]
     },
     s08: {
-      bar: [0, 'no universal', .6], axis: [1, 'risk of the use', .8], ppl: [2, 'people', .6], p2: [3, 'regulator', .6],
-      hi: [4, 'stricter bar', .7], c2: [5, 'internal summary', .6], lo: [5, 'prepare', .6], stop: [6, 'single made-up', .5],
-      grey: [7, 'percentages', .5], p3: [8, 'european', .6], date1: [9, 'august', .5], prop: [10, 'proportionate', .5],
-      nonum: [11, 'no numeric', .5], naic: [12, 'national association', .6], bull: [13, 'model bulletin', .5],
-      dec: [14, 'december', .5, 0.4], map: [15, 'adoption map', .5], n25: [16, 'twenty-five', .5], where: [17, 'where the client', .5],
-      tile: [18, 'write the pass mark', .6], tick: [19, 'tied', .5]
+      bar: [0, 'good enough', .6], axis: [1, 'risk of the use', .8], ppl: [2, 'people', .6], p2: [3, 'regulator', .6],
+      hi: [4, 'stricter bar', .7], c2: [5, 'internal summary', .6], lo: [5, 'prepare', .6], stop: [6, 'one unsupported', .5],
+      grey: [7, 'percentages', .5], p3: [8, 'supervisors', .6], date1: [9, 'august', .5], eh: [10, 'european', .5],
+      own: [11, 'own accuracy', .5], prop: [11, 'proportion', .5], rec: [12, 'names recall', .5], where: [13, 'where the client', .5],
+      tile: [14, 'agree the pass mark', .6], tick: [15, 'tied', .5]
     },
     s09: {
-      score: [0, 'scores', .6], ans: [1, 'particular answer', .6], path: [2, 'send', .8, -0.45], rev: [3, 'person checks', .6],
-      files: [4, 'files', .6, -0.45], p2: [5, 'trace each', .6], seven: [6, 'seven statements', .8], wrong: [7, 'wrong statement', .5],
-      n2: [8, 'correct it', .6], made: [9, 'made-up', .5], unk: [10, 'remove it', .5], n3: [11, 'by name', .6],
-      trail: [12, 'keep the trail', .6], tp: [13, 'prompt', .4], tf: [13, 'files', .4], tm: [14, 'model', .4], td: [14, 'date', .4],
-      expl: [15, 'explained', .5], ready: [16, 'stand behind', .6]
+      score: [0, 'gold set', .6, -0.4], ans: [1, 'the answer', .6], path: [1, 'send', .8, -0.45], rev: [2, 'person checks', .6],
+      files: [3, 'files', .6, -0.45], p2: [3, 'tracing', .6], seven: [4, 'seven statements', .8], wrong: [5, 'wrong one', .5],
+      n2: [6, 'correct it', .6], made: [7, 'unsupported', .5], unk: [8, 'remove it', .5], n3: [9, 'by name', .6, -0.35],
+      trail: [10, 'keep the trail', .6], tp: [10, 'prompt', .4], tf: [10, 'files', .4], tm: [11, 'model', .4], td: [11, 'date', .4],
+      expl: [12, 'explained', .5], ready: [13, 'stand behind', .6]
     },
     s10: {
-      head: [0, 'costs tokens', .6], card: [1, 'price', .6], illus: [2, 'illustration', .5], r1: [3, 'zero point', .5],
-      r2: [4, 'ten questions', .5], r3: [5, 'two point', .5], cols: [6, 'five versions', .8], rows: [6, 'three times', .8],
-      n15: [7, 'fifteen', .5], tot: [7, 'thirty', .5], grows: [8, 'grows', .5], extra: [9, 'version', .5],
-      p2: [10, 'microsoft foundry', .6], date: [11, 'december', .5], ga: [12, 'generally available', .5],
-      prev: [13, 'some evaluators', .5], ol: [14, 'preview', .5], p3: [15, 'labels', .6], mh: [16, 'made-up', .5],
-      m1: [16, 'tighter sources', .5], m1b: [17, 'permission', .5], wh: [18, 'wrong', .5], w1: [18, 'better context', .5],
-      nf: [19, 'not found', .5], nf2: [20, 'complete answer', .5], dec: [21, 'one decision', .6], d1: [22, 'does not go', .5],
-      d2: [23, 'next version', .5], d2b: [24, 'lists', .5], d3: [25, 'three times', .5]
+      head: [0, 'costs tokens', .6, -0.5], card: [0, 'price', .6], illus: [1, 'separate', .5], sep: [2, 'test questions', .5],
+      r1: [3, 'zero point', .5, -0.5], r2: [4, 'all ten', .5], r3: [4, 'two point', .5], cols: [5, 'five prompt', .8], rows: [5, 'three times', .8],
+      n15: [5, 'fifteen', .5], tot: [6, 'thirty', .5], grows: [7, 'grows', .5], extra: [8, 'version', .5],
+      p2: [9, 'microsoft foundry', .6], date: [10, 'december', .5], ga: [11, 'generally available', .5],
+      prev: [11, 'some evaluators', .5], ol: [11, 'preview', .5], p3: [12, 'labels', .6], mh: [13, 'unsupported', .5],
+      m1: [13, 'tighter sources', .5], m1b: [14, 'permission', .5], wh: [15, 'wrong', .5], w1: [15, 'better context', .5],
+      nf: [16, 'not found', .5], nf2: [16, 'complete', .5], dec: [17, 'one decision', .6], d1: [18, "doesn't go", .5],
+      d2: [19, 'next prompt', .5], d2b: [19, 'lists', .5], d3: [20, 'three times', .5]
     }
   };
   window.__SYNC__ = SYNC;
@@ -196,8 +195,8 @@
       h.label('Knows the process', 1580, 600, { size: 24, weight: 600, color: C.ink, parent: s.who });
       s.tick = h.badge(1640, 395, 'ok', 22);
       s.slots = [560, 1360].map(x => h.card(x, 810, 700, 96, { fill: C.tint1, stroke: C.tint2, shadow: false }));
-      s.q1 = pill(h, 560, 810, 700, 96, 'How much of it is right?', { size: 30 });
-      s.q2 = pill(h, 1360, 810, 700, 96, 'How much of what we needed is there?', { size: 28 });
+      s.q1 = pill(h, 560, 810, 700, 96, 'Is what it says right?', { size: 30 });
+      s.q2 = pill(h, 1360, 810, 700, 96, 'Is what we needed there?', { size: 30 });
       return s;
     },
     update(h, s) {
@@ -221,9 +220,9 @@
       s.intro = txt(h, 'In this segment we will:', 140, 255, { size: 34, weight: 700, color: C.navy });
       s.spine = h.line(`M200,${Y[0] + 36} L200,${Y[3] - 36}`, { w: 6, color: C.tint3 });
       s.outl = Y.map((y, i) => numChip(h, 200, y, i + 1, { fill: C.white, stroke: C.navy, sw: 4, color: C.navy }));
-      s.items = ['Define precision, recall and pass mark.', 'Score one answer statement by statement and fact by fact.',
-        'Set a pass mark by risk and review an answer before it is shared.',
-        'Count the cost of repeated runs and decide what to change in the prompt.'].map((t, i) => txt(h, t, 265, Y[i], { size: 32 }));
+      s.items = ['Define precision, recall and the pass mark.', 'Score one answer by statement and by fact.',
+        'Compare a second run and set the bar by risk.',
+        'Review, price the checks and choose the fix.'].map((t, i) => txt(h, t, 265, Y[i], { size: 32 }));
       return s;
     },
     update(h, s) {
@@ -250,11 +249,10 @@
       s.bars = [0, 1].map(i => h.line(`M${X[i] - 190},495 L${X[i] + 190},495`, { w: 5, color: C.navy, parent: s.p1 }));
       s.n1 = h.label('Correct statements', X[0], 450, { size: 28, weight: 700, color: C.green, parent: s.p1 });
       s.d1 = h.label('All statements made', X[0], 540, { size: 28, weight: 700, color: C.navy, parent: s.p1 });
-      s.n2 = h.label('Correct statements', X[1], 450, { size: 28, weight: 700, color: C.green, parent: s.p1 });
-      s.d2 = h.label('All facts in the gold set', X[1], 540, { size: 28, weight: 700, color: C.navy, parent: s.p1 });
-      s.gs = h.group(s.p1);
-      h.label('The gold set lists facts', X[1], 660, { size: 24, weight: 500, color: C.ink, parent: s.gs });
-      h.label('a person has verified.', X[1], 698, { size: 24, weight: 500, color: C.ink, parent: s.gs });
+      s.n2 = h.label('Verified facts found', X[1], 450, { size: 28, weight: 700, color: C.green, parent: s.p1 });
+      s.d2 = h.label('All verified facts', X[1], 540, { size: 28, weight: 700, color: C.navy, parent: s.p1 });
+      s.gs1 = h.label('Counted in the answer.', X[0], 660, { size: 26, weight: 600, color: C.ink, parent: s.p1 });
+      s.gs2 = h.label('Counted in the gold set.', X[1], 660, { size: 26, weight: 600, color: C.ink, parent: s.p1 });
       s.lvl = h.group(s.p1);
       h.el('rect', { x: X[2] - 190, y: 452, width: 380, height: 36, rx: 18, fill: C.tint1, stroke: C.tint2, 'stroke-width': 2 }, s.lvl);
       h.el('rect', { x: X[2] - 190, y: 452, width: 266, height: 36, rx: 18, fill: C.tint3 }, s.lvl);
@@ -269,10 +267,10 @@
       h.label('States one thing, correctly', 520, 345, { size: 28, weight: 700, color: C.navy, parent: s.e1 });
       pill(h, 520, 430, 220, 50, 'Statement', { fill: C.tint1, stroke: C.tint2, color: C.ink, size: 24, shadow: false, parent: s.e1 });
       badgeIn(h, s.e1, 655, 430, 'ok', 18);
-      s.pr1 = h.label('Precision 1 of 1 = 100%', 520, 530, { size: 30, weight: 700, color: C.ink, parent: s.p2 });
+      s.pr1 = h.label('Precision: 1 correct of 1 = 100%', 520, 530, { size: 30, weight: 700, color: C.ink, parent: s.p2 });
       s.rc1 = h.group(s.p2);
-      h.label('Recall 1 of 10 = 10%', 520, 590, { size: 30, weight: 700, color: C.ink, parent: s.rc1 });
-      h.label('Against a gold set of 10 facts.', 520, 665, { size: 24, weight: 500, color: C.grey, parent: s.rc1 });
+      h.label('Recall: 1 found of 10 = 10%', 520, 590, { size: 30, weight: 700, color: C.ink, parent: s.rc1 });
+      h.label('Against a gold set of 10 verified facts.', 520, 665, { size: 24, weight: 500, color: C.grey, parent: s.rc1 });
       s.e2 = h.group(s.p2);
       h.label('States everything it can', 1400, 345, { size: 28, weight: 700, color: C.navy, parent: s.e2 });
       for (let r = 0; r < 2; r++) for (let k = 0; k < 6; k++) {
@@ -280,12 +278,12 @@
         h.el('rect', { x: 1140 + k * 104 - 45, y: 420 + r * 54 - 18, width: 90, height: 36, rx: 18, fill: made ? C.white : C.tint2,
           stroke: made ? C.yellow : C.tint2, 'stroke-width': made ? 4 : 2 }, s.e2);
       }
-      h.label('Outlined chips are made-up statements.', 1400, 522, { size: 22, weight: 500, color: C.grey, parent: s.e2 });
+      h.label('Outlined chips are unsupported statements.', 1400, 522, { size: 22, weight: 500, color: C.grey, parent: s.e2 });
       s.rc2 = h.label('Recall can be high.', 1400, 580, { size: 30, weight: 700, color: C.ink, parent: s.p2 });
-      s.pr2 = h.label('Precision falls with each invention.', 1400, 635, { size: 28, weight: 600, color: C.ink, parent: s.p2 });
+      s.pr2 = h.label('Precision falls with each unsupported one.', 1400, 635, { size: 28, weight: 600, color: C.ink, parent: s.p2 });
       s.both = tile(h, 640, 820, 860, 72, 'The sponsor needs both measures.', { size: 30, weight: 700, color: C.navy, fill: C.tint1, stroke: C.blue, sw: 3, parent: s.p2 });
       s.fal = h.group(s.p2); badgeIn(h, s.fal, 1175, 820, 'stop', 18);
-      pill(h, 1340, 820, 280, 56, 'False statement', { fill: C.white, stroke: C.tint2, color: C.ink, size: 24, shadow: false, parent: s.fal });
+      pill(h, 1340, 820, 280, 56, 'Wrong statement', { fill: C.white, stroke: C.tint2, color: C.ink, size: 24, shadow: false, parent: s.fal });
       s.mis = h.group(s.p2); badgeIn(h, s.mis, 1530, 820, 'warn', 18);
       pill(h, 1680, 820, 240, 56, 'Missing fact', { fill: C.white, stroke: C.tint2, color: C.ink, size: 24, shadow: false, parent: s.mis });
       return s;
@@ -298,7 +296,7 @@
       ['h1', 'h2', 'h3'].forEach((k, i) => show(h, s.heads[i], P(h, T, k), { dy: 10 }));
       show(h, s.n1, P(h, T, 'n1'), { dy: -12 }); show(h, s.d1, P(h, T, 'd1'), { dy: 12 });
       show(h, s.n2, P(h, T, 'n2'), { dy: -12 }); show(h, s.d2, P(h, T, 'd2'), { dy: 12 });
-      show(h, s.gs, P(h, T, 'gs'), { dy: 8 });
+      show(h, s.gs1, P(h, T, 'gs1'), { dy: 8 }); show(h, s.gs2, P(h, T, 'gs2'), { dy: 8 });
       show(h, s.lvl, P(h, T, 'lvl'), { from: .95 });
       show(h, s.adv, P(h, T, 'adv'), { dy: 8 }); show(h, s.use, P(h, T, 'use'), { dy: 8 });
       h.set(s.p2, { o: phaseIn(h, T, 'p2') });
@@ -322,7 +320,8 @@
       s.probe8 = h.group();
       h.el('path', { d: `M${SX + SW / 2 + 6},${SY(MADE)} L700,${SY(MADE)}`, stroke: C.grey, 'stroke-width': 4, 'stroke-dasharray': '10 8', fill: 'none' }, s.probe8);
       h.label('No match', 640, SY(MADE) + 38, { size: 22, weight: 600, color: C.grey, parent: s.probe8 });
-      s.rows = [countRow(h, 320, 'ok', 'Correct', 6), countRow(h, 385, 'stop', 'Wrong', 1), countRow(h, 450, 'warn', 'Made up', 1)];
+      s.hall = h.label('Often called a hallucination.', 210, SY(MADE) + 66, { size: 22, weight: 600, color: C.grey, anchor: 'start' });
+      s.rows = [countRow(h, 320, 'ok', 'Correct', 6), countRow(h, 385, 'stop', 'Wrong', 1), countRow(h, 450, 'warn', 'Unsupported', 1)];
       s.total = h.group();
       h.line('M1130,492 L1530,492', { w: 3, color: C.grey, parent: s.total });
       h.label('6 + 1 + 1 = 8 statements', 1130, 530, { size: 28, weight: 700, color: C.navy, anchor: 'start', parent: s.total });
@@ -352,7 +351,7 @@
       const linksP = P(h, T, 'links');
       show(h, s.ring, P(h, T, 'ring') * (1 - linksP), { from: 1 });
       show(h, s.probe, P(h, T, 'probe') * (1 - linksP), { from: 1 });
-      d.links.forEach((l, k) => drawIn(h, l, h.seg(6, at(h, 6, 'six statements') + k * .08, .9, 'inOut')));
+      d.links.forEach((l, k) => drawIn(h, l, h.seg(5, at(h, 5, 'six match') + k * .08, .9, 'inOut')));
       drawIn(h, d.wrongLink, P(h, T, 'wrongL', 'inOut'));
       const pz = pulse(P(h, T, 'pulse', 'inOut'));
       const okp = P(h, T, 'ok');
@@ -362,6 +361,7 @@
       show(h, d.sWrong, wp, { from: .5 }); if (wp >= 1) h.set(d.sWrong, { o: 1, s: pz });
       show(h, s.probe8, P(h, T, 'probe8'), { from: 1 });
       show(h, d.sMade, mp, { from: .5 }); if (mp >= 1) h.set(d.sMade, { o: 1, s: pz });
+      show(h, s.hall, P(h, T, 'hall'), { dy: 6 });
       show(h, s.rows[0], okp, { dx: -12 }); show(h, s.rows[1], wp, { dx: -12 }); show(h, s.rows[2], mp, { dx: -12 });
       show(h, s.total, P(h, T, 'total'), { dy: 8 });
       const nm = P(h, T, 'num'), dn = P(h, T, 'den');
@@ -383,20 +383,22 @@
       s.fStop = h.badge(FX + FW / 2 + 28, FY(WRONG), 'stop', 16);
       s.dash = NOTFOUND.map(j => ring(h, FX, FY(j), FW + 12, 54, { color: C.grey, dash: '10 7', sw: 3 }));
       s.fWarn = NOTFOUND.map(j => h.badge(FX + FW / 2 + 28, FY(j), 'warn', 16));
-      s.rows = [countRow(h, 320, 'ok', 'Stated correctly', 6), countRow(h, 385, 'stop', 'Contradicted', 1), countRow(h, 450, 'warn', 'Not found', 3)];
+      s.rows = [countRow(h, 320, 'ok', 'Found', 6), countRow(h, 385, 'stop', 'Contradicted', 1), countRow(h, 450, 'warn', 'Not found', 3)];
       s.total = h.group();
       h.line('M1130,492 L1530,492', { w: 3, color: C.grey, parent: s.total });
       h.label('6 + 1 + 3 = 10 facts', 1130, 530, { size: 28, weight: 700, color: C.navy, anchor: 'start', parent: s.total });
-      s.cvBox = h.card(1460, 625, 700, 100, { fill: C.tint1, stroke: C.blue, sw: 3 });
-      s.cv1 = h.label('Its fact counts once, as contradicted.', 1135, 605, { size: 24, weight: 600, color: C.ink, anchor: 'start' });
-      s.cv2 = h.label('The wrong statement counts once, as wrong.', 1135, 645, { size: 24, weight: 600, color: C.ink, anchor: 'start' });
-      s.cvk = h.badge(1792, 578, 'ok', 18);
+      s.cvBox = h.card(1460, 624, 700, 124, { fill: C.tint1, stroke: C.blue, sw: 3 });
+      s.cv1 = h.label('The convention used here:', 1135, 590, { size: 24, weight: 700, color: C.navy, anchor: 'start' });
+      s.cv2 = h.group();
+      h.label('A fact the answer gets wrong', 1135, 626, { size: 24, weight: 600, color: C.ink, anchor: 'start', parent: s.cv2 });
+      h.label('counts once, as Contradicted.', 1135, 660, { size: 24, weight: 600, color: C.ink, anchor: 'start', parent: s.cv2 });
+      s.cvk = h.badge(1772, 590, 'ok', 18);
       s.s8 = ring(h, SX, SY(MADE), SW + 20, 66, { color: C.navy });
       s.only = h.label('Lowers precision only.', SX + SW / 2 + 20, SY(MADE), { size: 24, weight: 700, color: C.navy, anchor: 'start' });
       s.fracL = h.label('Recall', 1130, 760, { size: 30, weight: 700, color: C.navy, anchor: 'start' });
-      s.num = h.label('6 correct', 1440, 722, { size: 28, weight: 700, color: C.green });
+      s.num = h.label('6 found', 1440, 722, { size: 28, weight: 700, color: C.green });
       s.bar = h.line('M1320,760 L1560,760', { w: 4, color: C.navy });
-      s.den = h.label('10 gold facts', 1440, 798, { size: 28, weight: 700, color: C.navy });
+      s.den = h.label('10 verified facts', 1440, 798, { size: 28, weight: 700, color: C.navy });
       s.pct = h.label('= 60%', 1600, 760, { size: 44, weight: 700, color: C.navy, anchor: 'start' });
       s.note = caption(h, 'Illustrative counts for teaching. They describe no real client.');
       return s;
@@ -452,7 +454,7 @@
         h.circle(x, 425, 22, { fill: col, parent: s.d1 });
       }
       s.cap1 = h.label('Each dot is one statement the answer made.', 520, 472, { size: 22, weight: 500, color: C.grey });
-      s.cap2 = h.label('Each dot is one gold fact; open dots were not found.', 1400, 472, { size: 22, weight: 500, color: C.grey });
+      s.cap2 = h.label('Each dot is one verified fact; open dots were not found.', 1400, 472, { size: 22, weight: 500, color: C.grey });
       s.b1 = h.label('One statement in four cannot be trusted.', 520, 520, { size: 26, weight: 600, color: C.ink });
       s.d2 = h.group();
       s.dx2 = k => 1121 + k * 62;
@@ -461,7 +463,7 @@
         else if (k === WRONG) h.circle(s.dx2(k), 425, 20, { fill: C.red, parent: s.d2 });
         else h.circle(s.dx2(k), 425, 18, { fill: C.white, stroke: C.grey, sw: 4, parent: s.d2 });
       }
-      s.b2 = h.label('Four in ten needed facts are missing or wrong.', 1400, 520, { size: 26, weight: 600, color: C.ink });
+      s.b2 = h.label('Four in ten facts contradicted or not found.', 1400, 520, { size: 26, weight: 600, color: C.ink });
       s.inc = h.group(); badgeIn(h, s.inc, 1300, 595, 'warn', 20);
       h.label('Incomplete', 1335, 595, { size: 28, weight: 700, color: C.ink, anchor: 'start', parent: s.inc });
       s.pre = h.group();
@@ -537,15 +539,17 @@
       h.label('Count', TX[0], 320, { size: 24, weight: 700, color: C.grey, anchor: 'start', parent: s.tA });
       h.label('Run A', TX[1], 320, { size: 26, weight: 700, color: C.navy, parent: s.tA });
       h.label('8 statements', TX[1], 355, { size: 22, weight: 500, color: C.grey, parent: s.tA });
-      ['Correct', 'Wrong', 'Made up', 'Facts not found'].forEach((t, i) => h.label(t, TX[0], TY[i], { size: 28, weight: 600, color: C.ink, anchor: 'start', parent: s.tA }));
+      ['Correct', 'Wrong', 'Unsupported', 'Facts not found'].forEach((t, i) => h.label(t, TX[0], TY[i], { size: 28, weight: 600, color: C.ink, anchor: 'start', parent: s.tA }));
       [6, 1, 1, 3].forEach((v, i) => h.label(String(v), TX[1], TY[i], { size: 30, weight: 700, color: C.ink, parent: s.tA }));
       s.hB = h.group(s.p1);
       h.label('Run B', TX[2], 320, { size: 26, weight: 700, color: C.navy, parent: s.hB });
       h.label('9 statements', TX[2], 355, { size: 22, weight: 500, color: C.grey, parent: s.hB });
       s.cB = [7, 1, 1, 2].map((v, i) => h.label(String(v), TX[2], TY[i], { size: 30, weight: 700, color: C.navy, parent: s.p1 }));
       s.rowRing = TY.map(y => ring(h, 1475, y, 650, 56, { color: C.navy, parent: s.p1 }));
-      s.one = h.group(s.p1); badgeIn(h, s.one, 1290, 700, 'warn', 18);
-      h.label('One fact, one run.', 1325, 700, { size: 28, weight: 700, color: C.ink, anchor: 'start', parent: s.one });
+      s.fP = h.label('Precision: 7 correct out of 9 statements', 1180, 680, { size: 26, weight: 600, color: C.ink, anchor: 'start', parent: s.p1 });
+      s.fR = h.label('Recall: 7 found out of 10 verified facts', 1180, 728, { size: 26, weight: 600, color: C.ink, anchor: 'start', parent: s.p1 });
+      s.one = h.group(s.p1); badgeIn(h, s.one, 1200, 810, 'warn', 18);
+      h.label('One fact, one run.', 1235, 810, { size: 28, weight: 700, color: C.ink, anchor: 'start', parent: s.one });
       // phase 2: cautions and actions
       s.p2 = h.group();
       const CY = [330, 510, 690];
@@ -557,7 +561,7 @@
         return { gh, gb };
       });
       s.actH = h.label('What we do', 1500, 300, { size: 28, weight: 700, color: C.navy, parent: s.p2 });
-      s.act = ['Repeat each run.', 'Keep some facts aside.', 'Compare which errors changed.'].map((t, i) => {
+      s.act = ['Repeat each run.', 'Hold back unseen facts.', 'Compare which errors changed.'].map((t, i) => {
         const g = h.group(s.p2);
         tile(h, 1500, 400 + i * 130, 560, 86, t, { size: 28, weight: 700, color: C.navy, fill: C.tint1, stroke: C.blue, sw: 3, parent: g });
         badgeIn(h, g, 1190, 400 + i * 130, 'ok', 18);
@@ -577,6 +581,7 @@
       const setBar = (r, v, p) => { const hh = Math.max(0, v * SC * p); r.setAttribute('y', BASE - hh); r.setAttribute('height', hh); h.set(r, { o: p > .001 ? 1 : 0 }); };
       setBar(s.barP, 77.8, P(h, T, 'barP', 'inOut')); setBar(s.barR, 70, P(h, T, 'barR', 'inOut'));
       show(h, s.vP, P(h, T, 'vP')); show(h, s.vR, P(h, T, 'vR'));
+      show(h, s.fP, P(h, T, 'vP'), { dx: -12 }); show(h, s.fR, P(h, T, 'vR'), { dx: -12 });
       show(h, s.rose, P(h, T, 'rose'), { from: .5 });
       const rc = P(h, T, 'rowC') * (1 - P(h, T, 'cB4'));
       const st = P(h, T, 'still') * (1 - P(h, T, 'gain'));
@@ -626,27 +631,22 @@
       s.lo = mark(1400, .6, 'A looser bar.');
       s.loT = h.label('A summary to prepare interview questions.', 1400, 610, { size: 26, weight: 600, color: C.ink, parent: s.p2 });
       s.stop = h.group(s.p2); badgeIn(h, s.stop, 250, 610, 'stop', 20);
-      h.label('One made-up statement can rule it out.', 285, 610, { size: 26, weight: 600, color: C.ink, anchor: 'start', parent: s.stop });
+      h.label('One unsupported statement can rule it out.', 285, 610, { size: 24, weight: 600, color: C.ink, anchor: 'start', parent: s.stop });
       s.grey = h.label('Percentages alone do not decide it.', 520, 690, { size: 24, weight: 600, color: C.grey, parent: s.p2 });
-      // phase 3: the documented positions
+      // phase 3: the supervisor's documented position
       s.p3 = h.group();
-      const panel = (x, head) => { const g = h.group(s.p3); h.card(x, 500, 760, 420, { fill: C.white, stroke: C.tint2, parent: g });
-        pill(h, x, 340, 200, 60, head, { size: 28, parent: g }); return g; };
-      s.e = panel(520, 'EIOPA');
-      h.label('European insurance supervisor', 520, 410, { size: 28, weight: 700, color: C.navy, parent: s.e });
-      s.date1 = h.label('Opinion, August 2025', 520, 465, { size: 26, weight: 600, color: C.grey, parent: s.p3 });
-      s.prop = h.label('Risk-based and proportionate.', 520, 540, { size: 28, weight: 700, color: C.ink, parent: s.p3 });
-      s.nonum = h.label('No numeric pass mark.', 520, 600, { size: 28, weight: 700, color: C.ink, parent: s.p3 });
-      s.n = panel(1400, 'NAIC');
-      h.label('National Association of Insurance Commissioners', 1400, 405, { size: 24, weight: 700, color: C.navy, parent: s.n });
-      s.bull = h.label("Model bulletin on insurers' use of AI.", 1400, 460, { size: 26, weight: 600, color: C.ink, parent: s.p3 });
-      s.dec = h.label('Adopted December 2023.', 1400, 515, { size: 26, weight: 600, color: C.grey, parent: s.p3 });
-      s.map = h.label('Adoption map, 1 April 2026.', 1400, 570, { size: 26, weight: 600, color: C.grey, parent: s.p3 });
-      s.n25 = h.label('25 jurisdictions listed.', 1400, 635, { size: 32, weight: 700, color: C.navy, parent: s.p3 });
+      h.card(960, 500, 1200, 420, { fill: C.white, stroke: C.tint2, parent: s.p3 });
+      s.e = pill(h, 960, 340, 200, 60, 'EIOPA', { size: 28, parent: s.p3 });
+      s.eh = ring(h, 960, 340, 224, 80, { color: C.blue, parent: s.p3 });
+      h.label('European insurance supervisor', 960, 410, { size: 28, weight: 700, color: C.navy, parent: s.p3 });
+      s.date1 = h.label('Opinion on AI governance, August 2025', 960, 462, { size: 26, weight: 600, color: C.grey, parent: s.p3 });
+      s.own = h.label('Insurers set their own accuracy levels.', 960, 535, { size: 30, weight: 700, color: C.ink, parent: s.p3 });
+      s.prop = h.label('In proportion to the risk of each use.', 960, 590, { size: 30, weight: 700, color: C.ink, parent: s.p3 });
+      s.rec = h.label('Recall is among the metrics named.', 960, 645, { size: 28, weight: 600, color: C.navy, parent: s.p3 });
       s.where = pill(h, 960, 762, 760, 52, 'Rules depend on where the client operates.', { fill: C.tint2, color: C.navy, size: 24, shadow: false, parent: s.p3 });
       s.tile = tile(h, 960, 850, 1140, 70, 'We agree the pass mark with the client before the run.', { size: 28, weight: 700, color: C.navy, fill: C.tint1, stroke: C.blue, sw: 3, parent: s.p3 });
       s.tick = h.badge(1560, 850, 'ok', 20); s.p3.appendChild(s.tick);
-      s.note = caption(h, 'EIOPA opinion EIOPA-BoS-25-360, 6 August 2025. NAIC adoption map, status as of 1 April 2026.');
+      s.note = caption(h, 'EIOPA opinion EIOPA-BoS-25-360, 6 August 2025, paragraphs 3.35 and 3.36.');
       return s;
     },
     update(h, s) {
@@ -664,10 +664,9 @@
       show(h, s.grey, P(h, T, 'grey'), { dy: 8 });
       h.set(s.p3, { o: phaseIn(h, T, 'p3') });
       show(h, s.e, 1, { from: 1 });
-      show(h, s.date1, P(h, T, 'date1'), { dy: 8 }); show(h, s.prop, P(h, T, 'prop'), { dy: 8 }); show(h, s.nonum, P(h, T, 'nonum'), { dy: 8 });
-      show(h, s.n, P(h, T, 'naic'), { dy: 12 });
-      show(h, s.bull, P(h, T, 'bull'), { dy: 8 }); show(h, s.dec, P(h, T, 'dec'), { dy: 8 }); show(h, s.map, P(h, T, 'map'), { dy: 8 });
-      show(h, s.n25, P(h, T, 'n25'), { from: .7 });
+      show(h, s.eh, P(h, T, 'eh') * (1 - P(h, T, 'own')), { from: 1 });
+      show(h, s.date1, P(h, T, 'date1'), { dy: 8 }); show(h, s.own, P(h, T, 'own'), { dy: 8 });
+      show(h, s.prop, P(h, T, 'prop'), { dy: 8 }); show(h, s.rec, P(h, T, 'rec'), { dy: 8 });
       show(h, s.where, P(h, T, 'where'), { dy: 8 });
       show(h, s.tile, P(h, T, 'tile'), { dy: 10 });
       show(h, s.tick, P(h, T, 'tick'), { from: .5 });
@@ -732,15 +731,15 @@
       h.set(s.p2, { o: phaseIn(h, T, 'p2') });
       const n1 = phaseIn(h, T, 'p2');
       show(h, s.nodes[0], n1, { from: .9 }); show(h, s.ahead, n1);
-      s.chips.forEach((c, k) => show(h, c, h.seg(5, at(h, 5, 'trace each') + .6 + k * .05, .5, 'out'), { dy: 10 }));
-      s.ticks.forEach((b, k) => show(h, b, h.seg(6, at(h, 6, 'seven statements') + k * .06, .6, 'out'), { from: .5 }));
+      s.chips.forEach((c, k) => show(h, c, h.seg(3, at(h, 3, 'tracing') + .6 + k * .05, .5, 'out'), { dy: 10 }));
+      s.ticks.forEach((b, k) => show(h, b, h.seg(4, at(h, 4, 'seven statements') + k * .06, .6, 'out'), { from: .5 }));
       const cr = P(h, T, 'n2');
       show(h, s.wrongB, P(h, T, 'wrong') * (1 - cr), { from: .5 });
       show(h, s.corr, cr, { dy: 6 });
       show(h, s.nodes[1], cr, { from: .9 }); show(h, s.arr[0], cr, { dx: -14 });
       const un = P(h, T, 'unk');
       show(h, s.madeB, P(h, T, 'made') * (1 - un), { from: .5 });
-      h.set(s.chips[8], { o: (1 - .65 * un) * h.seg(5, at(h, 5, 'trace each') + 1.0, .5, 'out') });
+      h.set(s.chips[8], { o: (1 - .65 * un) * h.seg(3, at(h, 3, 'tracing') + 1.0, .5, 'out') });
       show(h, s.unk, un, { from: 1 });
       const n3 = P(h, T, 'n3');
       show(h, s.nodes[2], n3, { from: .9 }); show(h, s.arr[1], n3, { dx: -14 }); show(h, s.sign, n3, { dy: 10 });
@@ -757,7 +756,8 @@
       const s = {};
       s.p1 = h.group();
       s.head = h.label('Cost of checking', 140, 260, { size: 32, weight: 700, color: C.navy, anchor: 'start', parent: s.p1 });
-      s.illus = pill(h, 1690, 260, 240, 50, 'Illustrative rate', { fill: C.grey, size: 22, parent: s.p1 });
+      s.illus = pill(h, 1680, 260, 300, 50, 'Separate illustration', { fill: C.grey, size: 22, parent: s.p1 });
+      s.sep = h.label('Ten test questions, a set apart from the ten verified facts.', 140, 312, { size: 24, weight: 600, color: C.grey, anchor: 'start', parent: s.p1 });
       s.card = h.card(500, 560, 720, 420, { fill: C.white, stroke: C.tint2, parent: s.p1 });
       s.r1 = h.label('0.204 units a question', 180, 430, { size: 32, weight: 700, color: C.ink, anchor: 'start', parent: s.p1 });
       s.r2 = h.label('\u00D7 10 questions in a pass', 180, 510, { size: 32, weight: 700, color: C.ink, anchor: 'start', parent: s.p1 });
@@ -783,12 +783,12 @@
       s.fga = h.group(s.p2); badgeIn(h, s.fga, 420, 610, 'ok', 20);
       h.label('Evaluations are generally available.', 460, 610, { size: 30, weight: 700, color: C.ink, anchor: 'start', parent: s.fga });
       s.fpr = h.group(s.p2); badgeIn(h, s.fpr, 420, 690, 'warn', 20);
-      h.label('Some evaluators, cost and monitoring are in preview.', 460, 690, { size: 30, weight: 700, color: C.ink, anchor: 'start', parent: s.fpr });
-      s.fol = ring(h, 950, 690, 1140, 64, { color: C.blue, parent: s.p2 });
+      h.label('Some evaluators are still in preview.', 460, 690, { size: 30, weight: 700, color: C.ink, anchor: 'start', parent: s.fpr });
+      s.fol = ring(h, 745, 690, 710, 64, { color: C.blue, parent: s.p2 });
       // phase 3: labels to changes, then the decision
       s.p3 = h.group();
       const RY = [320, 450, 580];
-      s.lab = [['Made up', 'warn'], ['Wrong', 'stop'], ['Not found', 'warn']].map(([t, k], i) => {
+      s.lab = [['Unsupported', 'warn'], ['Wrong', 'stop'], ['Not found', 'warn']].map(([t, k], i) => {
         const g = h.group(s.p3); badgeIn(h, g, 150, RY[i], k, 20);
         pill(h, 330, RY[i], 280, 64, t, { fill: C.tint1, stroke: C.tint2, color: C.ink, size: 28, shadow: false, parent: g });
         return g;
@@ -798,7 +798,7 @@
       s.m1 = h.label('Tighter sources,', 680, 302, { size: 28, weight: 700, color: C.navy, anchor: 'start', parent: s.p3 });
       s.m1b = h.label('and permission to say a fact is unknown.', 680, 342, { size: 28, weight: 600, color: C.ink, anchor: 'start', parent: s.p3 });
       s.w1 = h.label('Better context.', 680, 450, { size: 28, weight: 700, color: C.navy, anchor: 'start', parent: s.p3 });
-      s.nf2 = h.label('A clear statement of what a complete answer holds.', 680, 580, { size: 28, weight: 700, color: C.navy, anchor: 'start', parent: s.p3 });
+      s.nf2 = h.label('A clear statement of what complete means.', 680, 580, { size: 28, weight: 700, color: C.navy, anchor: 'start', parent: s.p3 });
       s.dec = h.group(s.p3);
       h.card(960, 790, 1660, 200, { fill: C.white, stroke: C.blue, sw: 3, parent: s.dec });
       h.label('Decision for Run B', 160, 725, { size: 26, weight: 700, color: C.navy, anchor: 'start', parent: s.dec });
@@ -818,16 +818,16 @@
       h.set(s.p1, { o: gone(h, T, 'p2') });
       show(h, s.head, P(h, T, 'head'), { dy: 8 });
       show(h, s.card, P(h, T, 'card'), { from: .97 });
-      show(h, s.illus, P(h, T, 'illus'), { dy: -8 });
+      show(h, s.illus, P(h, T, 'illus'), { dy: -8 }); show(h, s.sep, P(h, T, 'sep'), { dy: 6 });
       show(h, s.r1, P(h, T, 'r1'), { dx: -12 }); show(h, s.r2, P(h, T, 'r2'), { dx: -12 });
       const r3 = P(h, T, 'r3'); drawIn(h, s.rl, r3); show(h, s.r3, r3, { dx: -12 });
       show(h, s.colH, P(h, T, 'cols'));
       s.cells.forEach(c => {
-        const pc = h.seg(6, at(h, 6, 'five versions') + c.k * .08, .6, 'out');
-        const pr = c.r === 0 ? 1 : h.seg(6, at(h, 6, 'three times') + (c.r - 1) * .15, .6, 'out');
+        const pc = h.seg(5, at(h, 5, 'five prompt') + c.k * .08, .6, 'out');
+        const pr = c.r === 0 ? 1 : h.seg(5, at(h, 5, 'three times') + (c.r - 1) * .15, .6, 'out');
         show(h, c.el, pc * pr, { from: .7 });
       });
-      s.rowL.forEach((l, r) => show(h, l, r === 0 ? P(h, T, 'cols') : h.seg(6, at(h, 6, 'three times') + (r - 1) * .15, .6, 'out')));
+      s.rowL.forEach((l, r) => show(h, l, r === 0 ? P(h, T, 'cols') : h.seg(5, at(h, 5, 'three times') + (r - 1) * .15, .6, 'out')));
       show(h, s.n15, P(h, T, 'n15'), { dy: 8 }); show(h, s.tot, P(h, T, 'tot'), { dy: 8 });
       show(h, s.grows, P(h, T, 'grows'), { dy: 8 });
       show(h, s.extra, P(h, T, 'extra') * .8, { from: 1 });

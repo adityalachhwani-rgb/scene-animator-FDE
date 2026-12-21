@@ -89,3 +89,63 @@
 - "Chief operating officer" is spoken in full throughout; "COO" never appears in narration.
 - "Forward Deployed Engineer" and "FDE" are not used in this video's narration, so no first-use rule applies.
 - Not yet listened to by a person: scene 1 pronunciation check is pending human review.
+
+---
+
+# Draft 1.1 (21 December 2026)
+
+**Status:** internal review draft, rebuilt with voice and `--ignore-gates`. Gates pending. Automated results are "Automated Pass" at most.
+
+## D1.1-1. Opening and runtime
+
+| | Draft 1 | Draft 1.1 |
+|---|---|---|
+| Cover (s01) | 26.4 s | 16.3 s |
+| Agenda (s02) | 31.6 s | 17.7 s |
+| Cover plus agenda | 58.0 s | **34.0 s** (target 28 to 38) |
+| Main video | 9:08.6 | **8:25.4** (target about 8:50 or less) |
+| Scenes / lines / words | 9 / 140 / 1,242 | 9 / 127 / about 1,140 |
+
+Per scene (s): 16.3, 17.7, 67.1 (unchanged), 50.9, 52.1, 75.5, 62.9, 60.8, 102.1. Scene 3 was not re-voiced (cache).
+
+## D1.1-2. Checks (final build)
+
+| Command | Result | Status |
+|---|---|---|
+| `build_scenes.py ... --ignore-gates` | 9 scenes, voice from cache after the last wording change, page 2,624 KB | Automated Pass |
+| `check_animate.py ... --review` | 0 errors, 16 warnings (justified below) | Automated Pass |
+| `verify.py check ... --strict` | 5,059 frames; no overlaps, nothing outside GL.AREA; subtitle band clear, no negative sizes, no unsupported glyphs | Automated Pass |
+| `verify.py sheets ...` | 9 sheets; sheets of every changed scene read (1, 2, 4, 5, 6, 7, 8, 9) | Automated Pass (human frame review pending) |
+| `sync_matrix.py ...` | 175 anchors, 0 FAIL, 0 CHECK, 0 page errors; every media row OK; largest drift +0.41 s (s08 `g4`) | Automated Pass |
+
+Warnings justified: cover (12 s voice) and agenda (14 s voice) under their floors: required by the brief's 28 to 38 s opening. No `motif`: optional. First line of scenes 2 to 9 without a Yes/So/But/Now connector: each opener follows from the previous scene's last point in plain words, and the brief limits "So" openers. Passive "are handled", "been tried": adjectival or idiomatic. LOGIC "a question follows a question" in scene 4: intended, the questions stay open.
+
+Fixed during the pass: scene 4 opener ended in a colon (rewritten); passive "is named", "is written" (rewritten); first voiced build had 4 FAIL (s06 `lhead`, s08 `g2`, `b3`, `m1`) and 30 drifts over 0.3 s: nudges added, final 0 FAIL. Scene 7 "Our assumptions" tag text touched its dashed border on the sheet: widened.
+
+## D1.1-3. Changes with reasons
+
+| Scene | Before | After | Reason |
+|---|---|---|---|
+| 1 | Restated all four statements as separate sentences, "Sounds like a fact" label (51 words) | Two sentences picking up from the intro: slow claims and the board's deadline, plus rising complaints and the regulator; "None of those four statements says what to fix." (30 words); label removed; statement 4 reads "this quarter" as in the intro | Opening length; no restating the intro |
+| 2 | "Three words come first..." preamble, item 3 "Separate the result wanted from the method proposed" | One sentence, four items; item 3 "Keep what stakeholders said apart from what we assume", pills Said / Assumed | Opening length; named tic; matches the corrected scene 6 |
+| 4 | "So each of the four statements... so we write each one down" | "The request needs the same care, since each of its four statements hides a question we write down." "Every gap stays an open question..." | "So" openers; flow from scene 3 |
+| 5 | RAND detail: 50/15 split bar, five-year chip, "AI engineers and researchers" | 65 count-up only; "data scientists and engineers" (the page's wording); root cause attributed to "the stakeholders who asked for the work"; exception caption kept | Source correction; brief 4.4 trim; RAND outside window (exception pending) |
+| 6 | Title "Result wanted, method proposed". "The board's sentence asks..."; guessed results framed in quote marks "in the stakeholder's own words, with their name", then tagged Heard/Guessed | Title "Stakeholder expectations". Left panel "What was said": the quote "The board wants an AI solution this quarter." attributed "Chief operating officer, in the request", pill "As said". Right panel "Our assumptions, to confirm": three illustrative rows with no quotation marks, each with a "To confirm" pill. Narration: "The chief operating officer tells us the board wants...", "anything we write here is our assumption", "Perhaps... might... could", "One holds what a person actually said... The other holds our assumptions, labelled as ours, each marked to confirm with that person. Nothing moves across until they've told us themselves." | User correction: statements recorded separately from assumptions; no guess attributed as a stakeholder's words |
+| 7 | Opener "Turning those guesses into things we've heard"; write-up tags Fact / Opinion / Guess | "Hearing it from them starts with..."; write-up "what each person said, under their name, with our own assumptions in a separate list"; tags "Said, with name" and a separate dashed "Our assumptions" | Same correction; flow from scene 6 |
+| 8 | "The request has no... so it calls for..." four times | Varied: "Nobody has described the process yet...", "Where the request leans on a word like slow...", "With no numbers on the table...", "And because the request names no owner..." | Repeated construction |
+| 9 | Reply tag "Opinion"; closing "every question asks for information and assumes none" (repeats scene 8); "marked fact, opinion or guess"; field "Answer as heard" | Tag "Their opinion" on the chief operating officer's illustrative reply; repeated line cut; "Answers go down as said, under the speaker's name, and our own assumptions go on a separate list"; tags "As said, with name" and dashed "Our assumptions, kept apart"; field "Answer as said" | Same correction; repetition |
+
+Attribution check, every scene: no quotation marks, "says" or "wants" on anything a stakeholder did not say. Remaining "wants" uses: scene 1 and 6, "the board wants an AI solution this quarter", is the chief operating officer's own statement in the request and is shown attributed to them. The illustrative chief operating officer replies in scene 9 are labelled illustrative on screen and in narration; our confirming question ("the deadline comes from the board and the request from the sponsor") is put as a question to confirm.
+
+## D1.1-4. Arithmetic
+
+No numbers on screen besides 65 (count-up). The 50 + 15 split was removed. No illustrative numbers.
+
+## D1.1-5. Open items for the academic owners
+
+1. S15 RAND (13 August 2024) is outside the evidence window: kept as **exception pending academic approval**; no recent primary source found for the same teaching point (see `Segment3_source_attribution.md`, Draft 1.1).
+2. Scene 6 layout and wording (what was said vs our assumptions, to confirm): confirm it meets the correction.
+3. Illustrative chief operating officer replies in scene 9 (unchanged from Draft 1): confirm acceptable.
+4. Title truncation in the HTML player (Draft 1 item 1) still open.
+5. `RAND: Rand` pronunciation still to be confirmed by a person (W1-20).
+6. Disk: drive C had under 100 MB free during this pass; stale voice cache in `segment3/_build` was removed, and the per-frame PNGs were deleted after the sheets were read (the sheets are kept).

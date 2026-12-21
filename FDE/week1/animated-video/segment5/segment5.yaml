@@ -6,11 +6,11 @@ topic: "Client discovery: goal-oriented prompting (GCS); the GCS pattern: goal, 
 learning_outcomes:
   - "Outcome 2: understand goal-oriented prompts with the GCS (Goal-Context-Success) pattern, with clear goals, constraints, sources and a definition of success, and run them on a Foundry model (vocabulary only; supported by all three briefs)"
   - "Outcome 3, second part: turn discovery answers into a GCS prompt (supported by all three briefs)"
-description: Why a vague prompt leaves its decisions to the model, how goal, context and success take them back, and where the rewritten prompt for the insurer sits in a model call.
+description: Why a vague prompt leaves its decisions to the model, how the person designing the prompt takes them back with goal, context and success, and where the rewritten prompt for the insurer sits in a model call.
 voice_notes:
   - Conversational pace, an experienced engineer explaining to a colleague. Plain sentences, no rush; let the rewritten prompt breathe.
   - GCS is read as the letters G C S. "Goal, Context and Success" is read in full on first use. Carnegie Mellon University in full. Microsoft Foundry, Azure AI Foundry, OpenAI and Anthropic as spoken.
-  - Dates in spoken form, "May twenty twenty-five". No figures beyond "about twice as likely".
+  - Dates in spoken form, "April twenty twenty-six". No figures beyond "about twice as likely".
 pronounce:
   Chroma: "Kroma"
   GCS: "G C S"
@@ -20,46 +20,39 @@ slides:
     title: Writing a Prompt That Says What Success Is
     tagline: One vague prompt, and what a model must guess to answer it
     narration: >
-      The prompt about slow claims comes straight from the insurer's chief operating officer, typed as an
-      instruction, and it is the one we rewrite. So the first question is a practical one: what would a model have
-      to guess before it could answer it?
+      On this project, we design that prompt, working from what discovery finds in the interviews and reading we do
+      before we build. First, though, it's worth seeing what a model would have to guess.
     cues:
-      - text: "The prompt about slow claims comes straight from"
-        beat: "Prompt box with the vague prompt appears centre on 'prompt'"
-      - text: "the insurer's chief operating officer, typed as an instruction,"
-        beat: "COO figure appears left on 'chief operating officer'; bubble 'Claims are too slow.' on 'typed'"
-      - text: "and it is the one we rewrite."
-        beat: "A dashed empty card labelled 'Rewrite' appears beneath the prompt box on 'rewrite'"
-      - text: "So the first question is a practical one:"
-        beat: "The prompt box takes a blue outline on 'practical'"
-      - text: "what would a model have to guess before it could answer it?"
-        beat: "Model figure appears right on 'model' with an arrow from the prompt to it; a '?' over the arrow and 'What must it guess?' on 'guess'"
+      - text: "On this project, we design that prompt,"
+        beat: "Designer figure 'We design the prompt.' appears left on 'we design'; prompt box with the vague prompt and an arrow from the designer on 'prompt'"
+      - text: "working from what discovery finds in the interviews"
+        beat: "Pill 'Discovery' appears under the designer with an arrow up into the designer on 'discovery'; chip 'Interviews' on 'interviews'"
+      - text: "and reading we do before we build."
+        beat: "Chip 'Reading' appears beside 'Interviews' on 'reading'"
+      - text: "First, though, it's worth seeing what a model would have to guess."
+        beat: "Model figure appears right on 'model' with an arrow from the prompt; a '?' over the arrow and 'What must it guess?' on 'guess'"
 
   - layout: agenda
     title: What we will cover
     tagline: From the guesses a prompt leaves to a prompt we can check
     bullets:
-      - Define goal, context and success, the three parts of a prompt.
-      - Show the gaps a vague prompt leaves, and why they make results fragile.
-      - Write the context, an out and the success criteria for the insurer.
-      - Judge an answer against its criteria and place the prompt in a model call.
+      - Define goal, context and success, and who decides them.
+      - See the four guesses a model makes when they are missing.
+      - Write each heading for the insurer and compare both prompts.
+      - Judge an answer and place the prompt in a model call.
     narration: >
-      So we remove those guesses in the order a careful engineer would. First we name the three decisions a prompt has
-      to make, and then we see what leaving them open costs us. Next we write each decision for the insurer's
-      prompt, and we finish by judging an answer and placing the prompt in a model call.
+      We'll define the three headings and who decides them, then see what a model guesses without them. After that
+      we write each one for the insurer, compare the two prompts, judge an answer, and place the prompt in a model
+      call.
     cues:
-      - text: "So we remove those guesses in the order a careful engineer would."
-        beat: "Intro 'In this segment we will:' on 'guesses'; four number chips appear down the left on 'order'"
-      - text: "First we name the three decisions a prompt has to make,"
-        beat: "Item 1 appears beside chip 1 on 'three decisions'"
-      - text: "and then we see what leaving them open costs us."
-        beat: "Item 2 appears beside chip 2 on 'leaving them open'"
-      - text: "Next we write each decision for the insurer's prompt,"
+      - text: "We'll define the three headings and who decides them,"
+        beat: "Intro 'In this segment we will:' and four number chips on 'define'; item 1 on 'three headings'"
+      - text: "then see what a model guesses without them."
+        beat: "Item 2 appears beside chip 2 on 'guesses'"
+      - text: "After that we write each one for the insurer, compare the two prompts,"
         beat: "Item 3 appears beside chip 3 on 'write'"
-      - text: "and we finish by judging an answer"
-        beat: "Item 4 appears beside chip 4 on 'judging'"
-      - text: "and placing the prompt in a model call."
-        beat: "A connector draws down through the four chips on 'model call'"
+      - text: "judge an answer, and place the prompt in a model call."
+        beat: "Item 4 appears beside chip 4 on 'judge'; a connector draws down through the chips on 'model call'"
 
   - layout: three_column
     title: Goal, Context and Success
@@ -71,12 +64,8 @@ slides:
         body: Who the answer is for, the verified facts and the material the model may use.
       - head: Success
         body: What a good answer looks like, in terms we can check.
-    note: "Microsoft Learn prompt engineering techniques, updated 5 June 2026; OpenAI and Google prompting guides; Anthropic prompt engineering overview. All read 21 December 2026."
+    note: "Prompting guides from OpenAI, Google and Anthropic, read 21 December 2026; none shows a page date."
     sources:
-      - claim: Microsoft's, OpenAI's and Google's prompting guides recommend clear instructions, relevant context and a stated output format
-        refs: [research-brief-chatgpt, research-brief-gemini]
-        url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
-        date: 2026-06-05
       - claim: OpenAI prompt engineering guide recommends explicit instructions, context and a defined output format
         refs: [research-brief-chatgpt]
         url: https://developers.openai.com/api/docs/guides/prompt-engineering
@@ -92,11 +81,12 @@ slides:
     narration: >
       Goal, Context and Success is the pattern we use to write a prompt, and we call it GCS for short. The goal
       states the result we want, in a sentence the sponsor, the person who asked for the work, would recognise as
-      their own. The context gives the model what it cannot know alone: who the answer is for, the situation, the
-      facts we have verified, and the material it may use. Success says what a good answer looks like, in terms we
-      can check. The pattern is ours, and the advice behind it is widely shared. Microsoft's, OpenAI's and Google's
-      prompting guides all ask for clear instructions, relevant context and a stated format. Anthropic's guidance
-      goes further and asks for success criteria, and a way to test against them, before we refine any prompt.
+      their own. The context gives the model what it can't know alone: who the answer is for, the facts we've
+      verified, and the material it may use. Success says what a good answer looks like, in terms we can check. All
+      three are decisions, made by whoever designs the prompt. On this project that's us, working from discovery, and
+      the model doesn't choose any of them. Vendor guidance points the same way. OpenAI's and Google's prompting
+      guides ask for clear instructions, relevant context and a stated format. Anthropic's goes further and asks for
+      success criteria, and a way to test them, before anyone refines a prompt.
     cues:
       - text: "Goal, Context and Success is the pattern we use to write a prompt,"
         beat: "Three empty column frames fade in on 'pattern'"
@@ -105,24 +95,30 @@ slides:
       - text: "The goal states the result we want, in a sentence the sponsor,"
         beat: "Column 1 fills: head 'Goal' on 'goal', body on 'result'"
       - text: "the person who asked for the work, would recognise as their own."
-        beat: "A small 'Sponsor' person chip appears under the Goal body on 'asked for the work'"
-      - text: "The context gives the model what it cannot know alone:"
-        beat: "Column 2 fills: head 'Context' on 'context', body on 'cannot know'"
-      - text: "who the answer is for, the situation, the facts we have verified,"
-        beat: "Three small chips under the Context body: Reader on 'who', Facts on 'verified'"
+        beat: "A small 'Sponsor' chip appears under the Goal body on 'asked for the work'"
+      - text: "The context gives the model what it can't know alone:"
+        beat: "Column 2 fills: head 'Context' on 'context', body on 'know alone'"
+      - text: "who the answer is for, the facts we've verified,"
+        beat: "Chips under the Context body: Reader on 'who', Facts on 'verified'"
       - text: "and the material it may use."
         beat: "Chip 'Material' on 'material'"
       - text: "Success says what a good answer looks like, in terms we can check."
         beat: "Column 3 fills: head 'Success' on 'success'; green tick on 'check'"
-      - text: "The pattern is ours, and the advice behind it is widely shared."
-        beat: "Row label 'What vendor prompting guides advise' appears below the columns on 'advice'"
-      - text: "Microsoft's, OpenAI's and Google's prompting guides all ask"
-        beat: "Three publisher names appear on the row label line on 'Microsoft', 'OpenAI', 'Google'"
-      - text: "for clear instructions, relevant context and a stated format."
-        beat: "Advice tiles under Goal on 'clear instructions', under Context on 'relevant context', under Success on 'stated format'"
-      - text: "Anthropic's guidance goes further and asks for success criteria,"
-        beat: "Second advice tile under Success: 'Success criteria first (Anthropic)' on 'success criteria'"
-      - text: "and a way to test against them, before we refine any prompt."
+      - text: "All three are decisions, made by whoever designs the prompt."
+        beat: "Band under the columns: designer figure and 'The person designing the prompt decides all three.' on 'designs the prompt'"
+      - text: "On this project that's us, working from discovery,"
+        beat: "Pill 'That is us, from discovery.' in the band on 'us'"
+      - text: "and the model doesn't choose any of them."
+        beat: "'The model does not choose them.' with a stop badge in the band on 'choose'"
+      - text: "Vendor guidance points the same way."
+        beat: "Row label 'What vendor prompting guides ask for' appears on 'vendor guidance'"
+      - text: "OpenAI's and Google's prompting guides ask for clear instructions,"
+        beat: "Publisher pills OpenAI and Google on their words; advice tile under Goal 'Clear instructions.' on 'clear instructions'"
+      - text: "relevant context and a stated format."
+        beat: "Advice tiles under Context on 'relevant context' and under Success on 'stated format'"
+      - text: "Anthropic's goes further and asks for success criteria,"
+        beat: "Publisher pill Anthropic on 'Anthropic'; second line of the Success tile 'Plus criteria and a test (Anthropic).' on 'success criteria'"
+      - text: "and a way to test them, before anyone refines a prompt."
         beat: "The Success column takes a blue outline on 'test'"
 
   - layout: artifact
@@ -131,9 +127,9 @@ slides:
     callouts:
       - Look at these claim files and tell me why claims are slow.
       - The model guesses what slow means, which files count, who reads the answer and what to do with gaps.
-      - "A Carnegie Mellon University preprint of May 2025, revised April 2026, found unstated requirements about twice as likely to regress."
-      - A February 2026 text-classification preprint found more variation with underspecified prompts.
-    note: "arXiv 2505.13360, Carnegie Mellon University, posted 19 May 2025, revised 24 April 2026, preprint. arXiv 2602.04297, February 2026, preprint."
+      - "A Carnegie Mellon University preprint, revised April 2026, found unstated requirements about twice as likely to regress."
+      - A prompt that works today can drift tomorrow, so we state and test.
+    note: "arXiv 2505.13360, Carnegie Mellon University, first posted 19 May 2025, revised 24 April 2026, preprint."
     sources:
       - claim: Under-specified prompts were about 2x as likely to regress across model or prompt changes, in tests on versions of GPT-4o and Llama 3 models
         refs: [research-brief-chatgpt, research-brief-gemini, research-brief-claude]
@@ -144,28 +140,22 @@ slides:
         refs: [research-brief-chatgpt, research-brief-gemini, research-brief-claude]
         url: https://arxiv.org/abs/2505.13360
         date: 2026-04-24
-      - claim: In text classification, underspecified prompts show higher performance variance than prompts with clear instructions
-        refs: [research-brief-chatgpt]
-        url: https://arxiv.org/abs/2602.04297
-        date: 2026-02-04
-        monitor: true
     narration: >
-      A model reading that one sentence meets four gaps, and it fills each one with a guess of its own. It has to
-      guess what slow is measured against: a target, last year, or another insurer. It has to guess which files
-      count, and which pages of them, who reads the answer and in what form, and what to do when the files say
-      nothing. Researchers
-      at Carnegie Mellon University studied exactly this in a preprint posted in May twenty twenty-five and revised
-      in April twenty twenty-six. Testing several versions of two model families, they found that prompts which
-      left requirements unstated were about twice as likely to get worse when the model or the prompt changed.
-      Simply listing every requirement did not reliably fix it. A separate preprint on text classification, first
-      posted in February twenty twenty-six, found that results varied more when prompts left the task underspecified. For
-      the insurer, a prompt that works today can drift tomorrow, so we choose which requirements to state, and then
-      we test.
+      Leave those three decisions open, and a model reading that one sentence meets four gaps, filling each one with
+      a guess of its own. It has to guess what slow is measured against: a target, last year, or another insurer. It
+      has to guess which files count, and which pages of them, who reads the answer and in what form, and what to do
+      when the files say nothing. Guesses like these don't hold still. Researchers at Carnegie Mellon University
+      tested this on versions of two model families, in a preprint revised in April twenty twenty-six. Prompts that
+      left requirements unstated were about twice as likely to get worse when the model or the prompt changed, and
+      listing every requirement didn't reliably fix it. For the insurer, a prompt that works today can drift
+      tomorrow, so we choose which requirements to state, and then we test.
     cues:
-      - text: "A model reading that one sentence meets four gaps,"
-        beat: "Prompt box with the vague prompt appears at the top on 'sentence'; four empty gap tiles and connectors below on 'four gaps'"
-      - text: "and it fills each one with a guess of its own."
-        beat: "A small model figure labelled 'Model' beside the box on 'fills'; '?' marks appear in the four tiles on 'guess'"
+      - text: "Leave those three decisions open,"
+        beat: "Prompt box with the vague prompt appears at the top on 'decisions'"
+      - text: "and a model reading that one sentence meets four gaps,"
+        beat: "Model figure beside the box on 'model'; four empty gap tiles and connectors below on 'four gaps'"
+      - text: "filling each one with a guess of its own."
+        beat: "'?' marks appear in the four tiles on 'guess'"
       - text: "It has to guess what slow is measured against:"
         beat: "Gap 1 fills: 'Slow against what?' on 'slow'"
       - text: "a target, last year, or another insurer."
@@ -176,32 +166,26 @@ slides:
         beat: "Gap 3 fills: 'Who reads it, in what form?' on 'who reads'"
       - text: "and what to do when the files say nothing."
         beat: "Gap 4 fills: 'What if the files say nothing?' on 'say nothing'"
-      - text: "Researchers at Carnegie Mellon University studied exactly this"
-        beat: "Phase 1 fades; study card 'Carnegie Mellon University researchers' appears left on 'Carnegie Mellon'"
-      - text: "in a preprint posted in May twenty twenty-five"
-        beat: "Card line 'Preprint, May 2025' on 'preprint'"
-      - text: "and revised in April twenty twenty-six."
-        beat: "Card line 'Revised April 2026' on 'revised'"
-      - text: "Testing several versions of two model families,"
-        beat: "Card line 'Versions of two model families' on 'two model families'"
-      - text: "they found that prompts which left requirements unstated"
-        beat: "Chart frame with axis label 'Relative chance a result got worse' appears right; row 'Stated' with its bar on 'requirements'"
+      - text: "Guesses like these don't hold still."
+        beat: "The gaps fade out on 'guesses'"
+      - text: "Researchers at Carnegie Mellon University"
+        beat: "Study card 'Carnegie Mellon University' appears left on 'Carnegie Mellon'"
+      - text: "tested this on versions of two model families,"
+        beat: "Card lines 'Versions of two model families, GPT-4o and Llama 3' on 'two model families'"
+      - text: "in a preprint revised in April twenty twenty-six."
+        beat: "Card line 'Preprint, revised April 2026' on 'preprint'"
+      - text: "Prompts that left requirements unstated"
+        beat: "Chart 'Relative chance a result got worse' appears right with the 'Requirement stated' bar on 'requirements'"
       - text: "were about twice as likely to get worse"
-        beat: "Row 'Left unstated' bar grows to twice the length on 'twice'; label 'About twice as likely'"
-      - text: "when the model or the prompt changed."
-        beat: "Caption under the bars 'after a model or prompt change' on 'changed'"
-      - text: "Simply listing every requirement did not reliably fix it."
+        beat: "Bar 'Requirement left unstated' grows to twice the length on 'twice'; label 'About twice as likely'"
+      - text: "when the model or the prompt changed,"
+        beat: "Chart subtitle 'after a model or prompt change (stated = 1)' on 'changed'"
+      - text: "and listing every requirement didn't reliably fix it."
         beat: "Caution badge and 'Listing every requirement did not reliably fix it.' on 'listing'"
-      - text: "A separate preprint on text classification, first posted"
-        beat: "Phase 2 fades; a second study card 'Text classification preprint' appears on 'text classification'"
-      - text: "in February twenty twenty-six, found that results varied more"
-        beat: "Card line 'February 2026'; a scatter of dots widens on 'varied more'"
-      - text: "when prompts left the task underspecified."
-        beat: "Label 'Underspecified prompts: wider spread' on 'underspecified'"
       - text: "For the insurer, a prompt that works today can drift tomorrow,"
-        beat: "Tile 'A prompt that works today can drift tomorrow.' on 'drift'"
+        beat: "Band 'A prompt that works today can drift tomorrow, so we state and test.' on 'drift'"
       - text: "so we choose which requirements to state, and then we test."
-        beat: "Green tick beside 'State, then test.' on 'test'"
+        beat: "Green tick at the end of the band on 'test'"
 
   - layout: grid_2x2
     title: Context that earns its place
@@ -216,55 +200,58 @@ slides:
       - head: An out
         body: Answer not found when the pages do not say.
         warn: true
-        warn_label: It reduces false answers and guarantees nothing.
-    note: "Microsoft Learn, Prompt engineering techniques, updated 5 June 2026: give the model an out. Written for GPT models; not recommended for reasoning models."
+        warn_label: A fallback helps, and it still needs testing.
+    note: "Microsoft Learn, Safety system message templates (Microsoft Foundry), updated 16 December 2026."
     sources:
-      - claim: Microsoft's guide recommends giving the model an out, such as responding with not found if the answer is not present, which can help it avoid generating false responses
+      - claim: Microsoft's Foundry system message templates recommend using provided sources as the only source of facts and, if they do not contain enough information, saying it cannot be found in the provided sources
         refs: [research-brief-chatgpt, research-brief-gemini]
-        url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
-        date: 2026-06-05
+        url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/safety-system-message-templates
+        date: 2026-12-16
         monitor: true
-      - claim: Even with effective prompt engineering, responses still need validating
+      - claim: The same page says system messages are not a complete solution and need ongoing evaluation and testing
         refs: [research-brief-chatgpt, research-brief-gemini]
-        url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
-        date: 2026-06-05
+        url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/safety-system-message-templates
+        date: 2026-12-16
     narration: >
-      Context is where most of the writing lives, and each piece is there because something goes wrong without it.
-      We say who the answer is for, because a note for the regulator and a note for a claims handler are different
-      pieces of writing. We supply the facts we have verified and the pages it may use, so it works from the
-      client's own pages. We state constraints, such as using only the supplied text and keeping the answer to a
-      stated length. And we give the model an out, a sentence telling it to answer not found when the pages do not
-      say. Microsoft's prompt engineering guide recommends that out as a way to help a model avoid false
-      answers. It reduces them and guarantees nothing, which is why every answer still gets checked.
+      Choosing what to state starts with the context, and each piece is there because something goes wrong without
+      it. We say who the answer is for, because a note for the regulator and a note for a claims handler are
+      different pieces of writing. The facts we've verified and the pages the model may use come next, so it works
+      from the client's own material. Constraints keep it inside the lines: only the supplied text, and an answer
+      kept to a stated length. And we give the model an out, a sentence telling it to answer not found when the
+      pages don't say. Microsoft's Foundry guidance on system messages, updated in December twenty twenty-six,
+      recommends that kind of fallback. It also says instructions like these aren't a complete solution, which is why
+      every answer still gets checked.
     cues:
-      - text: "Context is where most of the writing lives,"
+      - text: "Choosing what to state starts with the context,"
         beat: "Four empty cell frames fade in on 'context'"
       - text: "and each piece is there because something goes wrong without it."
-        beat: "The frames hold; a faint 'Context' label sits above the grid on 'each piece'"
+        beat: "Label 'Four parts of the context' above the grid on 'each piece'"
       - text: "We say who the answer is for, because a note for the regulator"
-        beat: "Cell 1 fills: head 'Audience' on 'who the answer is for'"
+        beat: "Cell 1 fills: head 'Audience' on 'who the answer is for'; chip 'Regulator' on 'regulator'"
       - text: "and a note for a claims handler are different pieces of writing."
-        beat: "Two small reader chips 'Regulator' and 'Claims handler' appear in cell 1 on 'regulator' and 'claims handler'"
-      - text: "We supply the facts we have verified and the pages it may use,"
+        beat: "Chip 'Claims handler' in cell 1 on 'claims handler'"
+      - text: "The facts we've verified and the pages the model may use come next,"
         beat: "Cell 2 fills: head 'Facts and material' on 'facts'"
-      - text: "so it works from the client's own pages."
-        beat: "Two page icons appear in cell 2 on 'client's own pages'"
-      - text: "We state constraints, such as using only the supplied text"
+      - text: "so it works from the client's own material."
+        beat: "Two page icons appear in cell 2 on 'own material'"
+      - text: "Constraints keep it inside the lines: only the supplied text,"
         beat: "Cell 3 fills: head 'Constraints' on 'constraints'"
-      - text: "and keeping the answer to a stated length."
+      - text: "and an answer kept to a stated length."
         beat: "A length bar with an end stop appears in cell 3 on 'stated length'"
       - text: "And we give the model an out, a sentence telling it"
         beat: "Cell 4 fills: head 'An out' on 'an out'"
-      - text: "to answer not found when the pages do not say."
+      - text: "to answer not found when the pages don't say."
         beat: "Chip 'not found' appears in cell 4 on 'not found'"
-      - text: "Microsoft's prompt engineering guide recommends that out"
-        beat: "Source caption fades in at the bottom on 'Microsoft'"
-      - text: "as a way to help a model avoid false answers."
-        beat: "Cell 4 takes a blue outline on 'false answers'"
-      - text: "It reduces them and guarantees nothing,"
-        beat: "Caution badge and 'Reduces false answers; guarantees nothing.' under the grid on 'guarantees nothing'"
+      - text: "Microsoft's Foundry guidance on system messages,"
+        beat: "Source caption naming the Microsoft Learn page fades in at the bottom on 'Microsoft'"
+      - text: "updated in December twenty twenty-six,"
+        beat: "Caption date 'updated 16 December 2026' appears on 'December'"
+      - text: "recommends that kind of fallback."
+        beat: "Cell 4 takes a blue outline on 'fallback'"
+      - text: "It also says instructions like these aren't a complete solution,"
+        beat: "Caution badge and 'A fallback helps, and it still needs testing.' under the grid on 'complete solution'"
       - text: "which is why every answer still gets checked."
-        beat: "Green tick beside 'Every answer is checked.' on 'checked'"
+        beat: "Green tick beside 'Every answer is still checked.' on 'checked'"
 
   - layout: two_card
     title: Two kinds of criteria
@@ -322,9 +309,10 @@ slides:
       - text: "and acceptance criteria let us judge what it returns."
         beat: "Bottom of right panel: 'Judges what it returns' band on 'judge'"
 
+
   - layout: two_card
     title: The insurer's prompt, rewritten
-    tagline: The same request, with its goal, context and success stated
+    tagline: The same request, heading by heading, before and after
     left:
       head: The prompt as typed
       body: Look at these claim files and tell me why claims are slow.
@@ -336,62 +324,64 @@ slides:
         - Success means every statement cites its page, unsupported ones are listed as unknown, and one page.
     note: "Illustrative prompt. It holds no facts about the insurer; bracketed items are placeholders until discovery supplies them."
     narration: >
-      With those pieces in hand, we can rewrite the insurer's prompt and compare it with the one we started from.
-      The rewrite is illustrative, and it holds no facts about the insurer. The goal comes first: list the stages a
-      claim passes through, as the attached files describe them, and say where the files themselves report delay.
-      The context follows: the answer is for the chief operating officer early in the engagement, the model may use
-      only the pages we attach, and it answers not found when they do not say. The success criteria close it: every
-      statement cites its page, unsupported statements go on a list marked unknown, and the answer fits on
-      one page. The rewrite asks a smaller question than the original, and that is deliberate, because it is a
-      question we can check. Each part also has a home in discovery, the interviews and reading we do before
-      we build anything. What slow means to the sponsor sharpens the goal. The files the client agrees to share
-      become the context. How the sponsor wants findings presented shapes success. Until discovery supplies them,
-      they sit in the prompt as marked placeholders, and the prompt tells the model to leave them alone.
+      With the context and the criteria settled, we can rewrite the insurer's prompt and compare it with the
+      original, heading by heading. The rewrite is illustrative, and it holds no facts about the insurer. The
+      original asks why claims are slow, a question with no answer we could check. Our goal asks for the stages a
+      claim passes through, as the attached files describe them, and where they report delay. For context, the
+      original offers only these claim files. The rewrite names the reader, the chief operating officer, allows only
+      the attached pages, and asks for not found when they don't say. On success, the original is silent. Ours
+      requires every statement to cite its page, puts unsupported statements on a list marked unknown, and keeps the
+      answer to one page. We made each of those choices, and discovery is where they come from. What slow means to
+      the sponsor sharpens the goal, the files the client agrees to share become the context, and the way the sponsor
+      wants findings presented shapes success. Until discovery supplies them, they sit in the prompt as marked
+      placeholders, and the prompt tells the model to leave them alone.
     cues:
-      - text: "With those pieces in hand, we can rewrite the insurer's prompt"
-        beat: "Left card 'As typed' with the vague prompt appears on 'insurer's prompt'"
-      - text: "and compare it with the one we started from."
-        beat: "Right card frame 'Rewritten with GCS' appears on 'compare'"
+      - text: "With the context and the criteria settled,"
+        beat: "Row heads 'Goal', 'Context', 'Success' appear down the left on 'settled'"
+      - text: "we can rewrite the insurer's prompt and compare it with the original,"
+        beat: "Column head 'The rewrite' on 'rewrite'; the typed prompt strip and column head 'The original' on 'original'"
+      - text: "heading by heading."
+        beat: "Empty cells for both columns fade in on 'heading'"
       - text: "The rewrite is illustrative, and it holds no facts about the insurer."
-        beat: "Grey pill 'Illustrative' on the right card header on 'illustrative'"
-      - text: "The goal comes first: list the stages a claim passes through,"
-        beat: "Goal block: head pill 'Goal' on 'goal'; first line on 'list the stages'"
-      - text: "as the attached files describe them,"
-        beat: "Goal line 1 completes on 'attached files'"
-      - text: "and say where the files themselves report delay."
-        beat: "Goal line 2 on 'report delay'"
-      - text: "The context follows: the answer is for the chief operating officer"
-        beat: "Context block: head pill on 'context'; line 1 on 'chief operating officer'"
-      - text: "early in the engagement, the model may use only the pages we attach,"
-        beat: "Context line 2 on 'only the pages'"
-      - text: "and it answers not found when they do not say."
-        beat: "'not found' in the Context block lights on 'not found'"
-      - text: "The success criteria close it: every statement cites its page,"
-        beat: "Success block: head pill on 'success criteria'; line 1 on 'cites its page'"
-      - text: "unsupported statements go on a list marked unknown,"
-        beat: "Success line 2 on 'listed as unknown'"
-      - text: "and the answer fits on one page."
-        beat: "'One page' lights on 'one page'"
-      - text: "The rewrite asks a smaller question than the original,"
-        beat: "Left card note 'Asks why, with nothing to check against.' on 'original'"
-      - text: "and that is deliberate, because it is a question we can check."
-        beat: "Green tick and 'A question we can check' on the right header on 'check'"
-      - text: "Each part also has a home in discovery, the interviews and reading"
-        beat: "Left card fades; card 'What discovery supplies' appears in its place on 'discovery'"
-      - text: "we do before we build anything."
-        beat: "Card subhead 'Interviews and reading, before building' on 'before anything'"
-      - text: "What slow means to the sponsor sharpens the goal."
-        beat: "Row 1 'Still needed: [what slow means to the sponsor]' and an arrow into the Goal block on 'sharpens the goal'"
-      - text: "The files the client agrees to share become the context."
-        beat: "Row 2 '[the claim files the client will share]' and an arrow into the Context block on 'become the context'"
-      - text: "How the sponsor wants findings presented shapes success."
-        beat: "Row 3 '[how the sponsor wants findings shown]' and an arrow into the Success block on 'shapes success'"
+        beat: "Grey pill 'Illustrative' beside 'The rewrite' on 'illustrative'"
+      - text: "The original asks why claims are slow,"
+        beat: "Original goal cell: 'Asks why claims are slow.' on 'why claims'"
+      - text: "a question with no answer we could check."
+        beat: "Original goal cell: 'No answer we could check.' on 'no answer'"
+      - text: "Our goal asks for the stages a claim passes through,"
+        beat: "Arrow into the rewrite goal cell on 'our goal'; line 'List the stages a claim passes through,' on 'stages'"
+      - text: "as the attached files describe them, and where they report delay."
+        beat: "Line 'as the attached files describe them,' on 'attached files'; 'and say where the files report delay.' on 'report delay'"
+      - text: "For context, the original offers only these claim files."
+        beat: "Original context cell: 'These claim files, and nothing else.' on 'these claim files'"
+      - text: "The rewrite names the reader, the chief operating officer,"
+        beat: "Arrow into the rewrite context cell on 'names'; line 'For the chief operating officer.' on 'reader'"
+      - text: "allows only the attached pages,"
+        beat: "Line 'Use only the attached pages.' on 'only the attached'"
+      - text: "and asks for not found when they don't say."
+        beat: "Line 'If they do not say, answer not found.' on 'not found'"
+      - text: "On success, the original is silent."
+        beat: "Original success cell: 'Nothing stated.' on 'silent'"
+      - text: "Ours requires every statement to cite its page,"
+        beat: "Arrow into the rewrite success cell on 'ours'; line 'Every statement cites its page.' on 'cite'"
+      - text: "puts unsupported statements on a list marked unknown,"
+        beat: "Line 'Unsupported statements go on a list marked unknown.' on 'marked unknown'"
+      - text: "and keeps the answer to one page."
+        beat: "Line 'The answer fits on one page.' on 'one page'"
+      - text: "We made each of those choices, and discovery is where they come from."
+        beat: "The original's cells fade on 'we made'; column head changes to 'What discovery supplies' on 'discovery'"
+      - text: "What slow means to the sponsor sharpens the goal,"
+        beat: "Dashed cell '[What slow means to the sponsor]' in the goal row on 'sharpens the goal'"
+      - text: "the files the client agrees to share become the context,"
+        beat: "Dashed cell '[The claim files the client agrees to share]' in the context row on 'become the context'"
+      - text: "and the way the sponsor wants findings presented shapes success."
+        beat: "Dashed cell '[How the sponsor wants findings presented]' in the success row on 'shapes success'"
       - text: "Until discovery supplies them, they sit in the prompt"
-        beat: "Bracketed placeholder chips appear inside each block on 'sit in the prompt'"
+        beat: "Bracketed placeholder tags appear on the top edge of each rewrite cell on 'sit in the prompt'"
       - text: "as marked placeholders, and the prompt tells the model"
-        beat: "Bracketed chips take a dashed outline on 'marked placeholders'"
+        beat: "The tags take a dashed outline on 'marked placeholders'"
       - text: "to leave them alone."
-        beat: "The three placeholder chips pulse once on 'leave them alone'; the finished comparison holds"
+        beat: "The three tags pulse once on 'leave them alone'; the finished comparison holds"
 
   - layout: artifact
     title: Reading an answer against the need

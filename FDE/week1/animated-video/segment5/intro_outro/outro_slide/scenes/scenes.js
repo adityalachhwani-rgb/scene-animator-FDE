@@ -2,7 +2,7 @@
  * Bottom-right 480 x 270 (x 1340-1836, y 740-1020) stays EMPTY for the speaker PIP. */
 (function () {
   const C = GL.C;
-  const CFG = {"points": [["Goal, context, success", "A prompt decides the goal, the context and what success looks like."], ["Vague prompts are fragile", "Unstated requirements leave the model guessing and break on change."], ["Give the model an out", "Context, limits and a way to say not found narrow what it invents."], ["Criteria we can check", "Success criteria steer the model, and acceptance criteria judge it."]], "known": "The claims prompt", "unknown": "Any client prompt", "q": {"p1": [0, 0.0], "p2": [2, 0.0], "p3": [4, 0.0], "p4": [6, 0.0], "known": [8, 0.0], "unknown": [9, 0.0], "output": [10, 0.0]}};
+  const CFG = {"points": [["We set the three headings", "Whoever designs the prompt sets the goal, the context and success."], ["Vague prompts are fragile", "Unstated requirements leave the model guessing and break on change."], ["Give the model an out", "Context, limits and a not found fallback help, and still get tested."], ["Criteria we can check", "Success criteria steer the model, and acceptance criteria judge it."]], "known": "The claims prompt", "unknown": "Any client prompt", "q": {"p1": [0, 0.0], "p2": [2, 0.0], "p3": [4, 0.0], "p4": [6, 0.0], "known": [8, 0.0], "unknown": [9, 0.0], "output": [10, 0.0]}};
   const N = CFG.points.length;
   const ROW_X = 100, ROW_W = 1190, ROW_H = 140, GAP = 32;
   const ROW_Y0 = 225 + (4 - N) * (ROW_H + GAP) / 2;   // a three-card list sits centred on the same band

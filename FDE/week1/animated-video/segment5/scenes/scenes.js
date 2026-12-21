@@ -95,36 +95,35 @@
   /* ------------------------------------------------------------------ the anchor table */
   const SYNC = {
     s01: {
-      box: [0, 'prompt about', .6], coo: [1, 'chief operating', .6], bubble: [1, 'typed', .6], rew: [2, 'rewrite', .6, -.2],
-      ring: [3, 'practical', .6], bot: [4, 'model', .6], arrow: [4, 'model', .8], q: [4, 'guess', .6]
+      des: [0, 'we design', .6], box: [0, 'prompt', .6], darr: [0, 'prompt', .8], disc: [1, 'discovery', .6],
+      ch1: [1, 'interviews', .5], ch2: [2, 'reading', .5], bot: [3, 'model', .6], arrow: [3, 'model', .8], q: [3, 'guess', .6, -.3]
     },
     s02: {
-      intro: [0, 'guesses', .6], chips: [0, 'order', .5], i1: [1, 'three decisions', .6], i2: [2, 'leaving them open', .6],
-      i3: [3, 'write', .6], i4: [4, 'judging', .6], spine: [5, 'model call', 1.0]
+      intro: [0, 'define', .6], chips: [0, 'define', .5], i1: [0, 'three headings', .6], i2: [1, 'guesses', .6],
+      i3: [2, 'write', .6], i4: [3, 'judge', .6], spine: [3, 'model call', 1.0]
     },
     s03: {
-      cards: [0, 'pattern', .7], gcs: [1, 'gcs', .5, -.35], goalH: [2, 'goal', .5], goalB: [2, 'result', .6], sponsor: [3, 'asked for the work', .6],
-      ctxH: [4, 'context', .5], ctxB: [4, 'cannot know', .6], reader: [5, 'who the answer', .5], facts: [5, 'verified', .5],
+      cards: [0, 'pattern', .7, .3], gcs: [1, 'gcs', .5, -.35], goalH: [2, 'goal', .5], goalB: [2, 'result', .6], sponsor: [3, 'asked for the work', .6],
+      ctxH: [4, 'context', .5], ctxB: [4, 'know alone', .6], reader: [5, 'who the answer', .5], facts: [5, 'verified', .5],
       material: [6, 'material', .5], sucH: [7, 'success', .5], sucB: [7, 'good answer', .6], tick: [7, 'check', .5, -.2],
-      advice: [8, 'advice', .6], ms: [9, "microsoft's", .5], oa: [9, "openai's", .5], gg: [9, "google's", .5],
-      a1: [10, 'clear instructions', .5], a2: [10, 'relevant context', .5], a3: [10, 'stated format', .5],
-      a4: [11, 'success criteria', .6], ring: [12, 'test', .6]
+      des: [8, 'designs the prompt', .6], us: [9, "that's us", .6], no: [10, 'choose', .6],
+      advice: [11, 'vendor guidance', .6], oa: [12, "openai's", .5], gg: [12, "google's", .5],
+      a1: [12, 'clear instructions', .5], a2: [13, 'relevant context', .5], a3: [13, 'stated format', .5],
+      an: [14, "anthropic's", .5], a4: [14, 'success criteria', .6], ring: [15, 'test', .6]
     },
     s04: {
-      box: [0, 'sentence', .6], gaps: [0, 'four gaps', .7, -.3], bot: [1, 'fills', .5], qs: [1, 'guess', .5],
-      g1: [2, 'slow', .5, -.3], o1: [3, 'a target', .4], o2: [3, 'last year', .4], o3: [3, 'another insurer', .4],
-      g2: [4, 'which files', .5], g3: [5, 'who reads', .5], g4: [6, 'say nothing', .5],
-      p2: [7, 'researchers', .4], card: [7, 'carnegie', .6], pre: [8, 'preprint', .5], rev: [9, 'revised', .5],
-      fam: [10, 'two model families', .5], chart: [11, 'requirements', .6], bar1: [11, 'requirements', .8],
-      bar2: [12, 'twice', 1.0], lab2: [12, 'twice', .5], chg: [13, 'changed', .5], fix: [14, 'listing', .5],
-      p3: [15, 'a separate', .4], card2: [15, 'text classification', .6], feb: [16, 'february', .5],
-      spread: [16, 'varied more', 1.0], under: [17, 'underspecified', .5], drift: [18, 'drift', .6], tst: [19, 'test', .5, -.4]
+      box: [0, 'decisions', .6], bot: [1, 'model', .5], gaps: [1, 'four gaps', .7, -.3], qs: [2, 'guess', .5],
+      g1: [3, 'slow', .5, -.3], o1: [4, 'a target', .4], o2: [4, 'last year', .4], o3: [4, 'another insurer', .4],
+      g2: [5, 'which files', .5], g3: [6, 'who reads', .5], g4: [7, 'say nothing', .5],
+      p2: [8, 'guesses', .4], card: [9, 'carnegie', .6], fam: [10, 'two model families', .5], pre: [11, 'preprint', .5],
+      chart: [12, 'requirements', .6], bar1: [12, 'requirements', .8], bar2: [13, 'twice', 1.0], lab2: [13, 'twice', .5],
+      chg: [14, 'changed', .5], fix: [15, 'listing', .5], drift: [16, 'drift', .6], tst: [17, 'test', .5, -.4]
     },
     s05: {
-      cells: [0, 'context', .7], label: [1, 'each piece', .6], c1: [2, 'who the answer', .5], r1: [2, 'regulator', .5],
-      r2: [3, 'claims handler', .5], c2: [4, 'facts', .5], pages: [5, "client's own pages", .6], c3: [6, 'constraints', .5],
+      cells: [0, 'context', .7, -.2], label: [1, 'each piece', .6], c1: [2, 'who the answer', .5], r1: [2, 'regulator', .5],
+      r2: [3, 'claims handler', .5], c2: [4, 'facts', .5], pages: [5, 'own material', .6], c3: [6, 'constraints', .5],
       bar: [7, 'stated length', .8], c4: [8, 'an out', .5, -1.0], nf: [9, 'not found', .5], src: [10, "microsoft's", .6],
-      ring: [11, 'false answers', .6], warn: [12, 'guarantees nothing', .5], ok: [13, 'checked', .5]
+      date: [11, 'december', .5], ring: [12, 'fallback', .6, -.3], warn: [13, 'complete solution', .5], ok: [14, 'checked', .5]
     },
     s06: {
       left: [0, 'success', .6], tick: [1, 'testable', .5], aim: [2, 'aim for', .5, -.3], f1: [3, 'form', .4], f2: [3, 'length', .4],
@@ -133,14 +132,14 @@
       people: [10, 'people', .6], pass: [11, 'passes', .6], nums: [12, 'numbers', .6], steer: [13, 'steer', .6], judge: [14, 'judge', .6]
     },
     s07: {
-      left: [0, "insurer's prompt", .6], right: [1, 'compare', .6], ill: [2, 'illustrative', .5],
-      goalH: [3, 'goal', .5], goal1: [3, 'list the stages', .6], goal1b: [4, 'attached files', .5], goal2: [5, 'report delay', .6],
-      ctxH: [6, 'context', .5], ctx1: [6, 'chief operating', .6], ctx2: [7, 'only the pages', .6], nf: [8, 'not found', .5],
-      sucH: [9, 'success criteria', .5], suc1: [9, 'cites its page', .6], suc2: [11, 'one page', .6], one: [11, 'one page', .5],
-      small: [12, 'original', .6], check: [13, 'check', .5],
-      p2: [14, 'each part', .4], disc: [14, 'discovery', .6], sub: [15, 'before we build', .5],
-      r1: [16, 'sharpens the goal', .6], r2: [17, 'become the context', .6], r3: [18, 'shapes success', .6, -.2],
-      chips: [19, 'sit in the prompt', .6], marked: [20, 'marked placeholders', .5], alone: [21, 'leave them alone', .6]
+      heads: [0, 'settled', .6], rh: [1, 'rewrite', .6], strip: [1, 'original', .6], cellsF: [2, 'heading', .6],
+      ill: [3, 'illustrative', .5], lg1: [4, 'why claims', .6], lg2: [5, 'no answer', .6],
+      ag: [6, 'our goal', .5], g1: [6, 'stages', .6], g2: [7, 'attached files', .6], g3: [7, 'report delay', .6],
+      lc1: [8, 'these claim files', .6], ac: [9, 'names', .5], c1: [9, 'reader', .6], c2: [10, 'only the attached', .6], c3: [11, 'not found', .6],
+      ls1: [12, 'silent', .6], as: [13, 'ours', .5], s1: [13, 'cite', .6], s2: [14, 'marked unknown', .6], s3: [15, 'one page', .6, -.3],
+      p2: [16, 'we made', .4], disc: [16, 'discovery', .6, .2], d1: [17, 'sharpens the goal', .6], d2: [18, 'become the context', .6],
+      d3: [19, 'shapes success', .6, -.2], tags: [20, 'sit in the prompt', .6], marked: [21, 'marked placeholders', .5],
+      alone: [22, 'leave them alone', .6]
     },
     s08: {
       card: [0, 'fluent', .6], head: [1, 'the client', .6], nums: [2, 'three things', .5],
@@ -164,36 +163,35 @@
   SCENES.s01 = {
     build(h) {
       const s = {};
+      s.des = h.group(); h.person(290, 450, 1.1, { parent: s.des });
+      h.label('We design the prompt.', 290, 585, { size: 26, weight: 700, color: C.navy, parent: s.des });
       s.box = h.group();
-      h.card(960, 470, 760, 200, { fill: C.white, stroke: C.blue, sw: 3, parent: s.box });
-      pill(h, 690, 370, 150, 44, 'Prompt', { size: 24, parent: s.box });
-      h.label('Look at these claim files and tell me', 960, 455, { size: 34, weight: 700, color: C.navy, parent: s.box });
-      h.label('why claims are slow.', 960, 505, { size: 34, weight: 700, color: C.navy, parent: s.box });
-      s.coo = h.group(); h.person(290, 520, 1.15, { parent: s.coo });
-      h.label('Chief operating officer', 290, 650, { size: 26, weight: 700, color: C.navy, parent: s.coo });
-      s.bubble = h.group();
-      h.card(290, 330, 400, 86, { parent: s.bubble, stroke: C.tint3 });
-      h.el('path', { d: 'M265,372 L290,404 L315,372 Z', fill: C.white }, s.bubble);
-      h.label('Claims are too slow.', 290, 330, { size: 30, weight: 700, color: C.navy, parent: s.bubble });
-      s.rew = h.group();
-      frame(h, 580, 640, 760, 110, { stroke: C.tint3, sw: 4, dash: '16 12', parent: s.rew });
-      h.label('Rewrite', 960, 695, { size: 30, weight: 700, color: C.grey, parent: s.rew });
-      s.ring = frame(h, 570, 360, 780, 220, { stroke: C.blue, sw: 5, r: 28 });
-      s.bot = h.group(); h.bot(1630, 480, 1.15, { parent: s.bot });
-      h.label('Language model', 1630, 610, { size: 26, weight: 700, color: C.navy, parent: s.bot });
-      s.arrow = h.arrow(1352, 470, 1540, 470, { color: C.tint3, w: 10 });
+      h.card(960, 450, 760, 200, { fill: C.white, stroke: C.blue, sw: 3, parent: s.box });
+      pill(h, 690, 350, 150, 44, 'Prompt', { size: 24, parent: s.box });
+      h.label('Look at these claim files and tell me', 960, 435, { size: 34, weight: 700, color: C.navy, parent: s.box });
+      h.label('why claims are slow.', 960, 485, { size: 34, weight: 700, color: C.navy, parent: s.box });
+      s.darr = h.arrow(430, 450, 566, 450, { color: C.blue, w: 9 });
+      s.disc = h.group();
+      pill(h, 290, 720, 230, 54, 'Discovery', { size: 28, parent: s.disc });
+      into(s.disc, h.arrow(290, 690, 290, 620, { color: C.blue, w: 8 }));
+      s.ch1 = pill(h, 205, 800, 180, 46, 'Interviews', { fill: C.tint2, color: C.navy, size: 22, shadow: false });
+      s.ch2 = pill(h, 395, 800, 160, 46, 'Reading', { fill: C.tint2, color: C.navy, size: 22, shadow: false });
+      s.bot = h.group(); h.bot(1630, 460, 1.15, { parent: s.bot });
+      h.label('Language model', 1630, 590, { size: 26, weight: 700, color: C.navy, parent: s.bot });
+      s.arrow = h.arrow(1352, 450, 1540, 450, { color: C.tint3, w: 10 });
       s.q = h.group();
-      pill(h, 1446, 400, 80, 68, '?', { fill: C.blue, size: 40, parent: s.q });
-      h.label('What must it guess?', 1630, 680, { size: 28, weight: 700, color: C.navy, parent: s.q });
+      pill(h, 1446, 380, 80, 68, '?', { fill: C.blue, size: 40, parent: s.q });
+      h.label('What must it guess?', 1630, 660, { size: 28, weight: 700, color: C.navy, parent: s.q });
       return s;
     },
     update(h, s) {
       const T = SYNC.s01;
+      show(h, s.des, P(h, T, 'des'), { dy: 20 });
       show(h, s.box, P(h, T, 'box'), { dy: 16 });
-      show(h, s.coo, P(h, T, 'coo'), { dy: 20 });
-      show(h, s.bubble, P(h, T, 'bubble'), { dy: 14 });
-      show(h, s.rew, P(h, T, 'rew'), { dy: 12 });
-      show(h, s.ring, P(h, T, 'ring'), { from: 1 });
+      show(h, s.darr, P(h, T, 'darr'), { from: 1, dx: -20 });
+      show(h, s.disc, P(h, T, 'disc'), { dy: 12 });
+      show(h, s.ch1, P(h, T, 'ch1'), { dy: 8 });
+      show(h, s.ch2, P(h, T, 'ch2'), { dy: 8 });
       show(h, s.bot, P(h, T, 'bot'), { dy: 20, from: .8 });
       show(h, s.arrow, P(h, T, 'arrow'), { from: 1, dx: -24 });
       show(h, s.q, P(h, T, 'q'), { from: .7 });
@@ -207,10 +205,10 @@
       s.spine = h.line('M200,400 L200,790', { w: 6, color: C.tint3 });
       s.intro = txt(h, 'In this segment we will:', 140, 260, { size: 34, weight: 700, color: C.navy });
       s.n = Y.map((y, i) => numChip(h, 200, y, i + 1, { r: 34, size: 30 }));
-      s.items = ['Define goal, context and success, the three parts of a prompt.',
-        'Show the gaps a vague prompt leaves, and why they make results fragile.',
-        'Write the context, an out and the success criteria for the insurer.',
-        'Judge an answer against its criteria and place the prompt in a model call.']
+      s.items = ['Define goal, context and success, and who decides them.',
+        'See the four guesses a model makes when they are missing.',
+        'Write each heading for the insurer and compare both prompts.',
+        'Judge an answer and place the prompt in a model call.']
         .map((t, i) => txt(h, t, 270, Y[i], { size: 32 }));
       return s;
     },
@@ -243,11 +241,20 @@
       s.sponsor = pill(h, 340, 560, 200, 46, 'Sponsor', { fill: C.tint2, color: C.navy, size: 24, shadow: false });
       s.ctxChips = [['Reader', 820], ['Facts', 960], ['Material', 1100]].map(([t, x]) => pill(h, x, 560, 130, 46, t, { fill: C.tint2, color: C.navy, size: 22, shadow: false }));
       s.tick = h.group(); into(s.tick, h.badge(1470, 560, 'ok', 22)); txt(h, 'We can check it', 1505, 560, { size: 24, color: C.ink, parent: s.tick });
-      s.advice = txt(h, 'What vendor prompting guides advise', 110, 685, { size: 26, weight: 700, color: C.navy });
-      s.pubs = [['Microsoft', 770, 170], ['OpenAI', 950, 140], ['Google', 1110, 140]].map(([t, x, w]) => pill(h, x, 685, w, 44, t, { fill: C.tint1, color: C.navy, size: 22, shadow: false }));
-      s.adv = [['Clear instructions.', 340, 770], ['Relevant context.', 960, 770], ['A stated format.', 1580, 770], ['Criteria and a test (Anthropic).', 1580, 852]]
-        .map(([t, x, y]) => tile(h, x, y, 500, 64, t, { size: 24, fill: C.tint1, stroke: C.tint2, shadow: false }));
-      s.note = caption(h, 'Prompting guides from Microsoft Learn (updated 5 June 2026), OpenAI, Google and Anthropic, read 21 December 2026.');
+      // who decides: the person designing the prompt
+      s.des = h.group();
+      h.card(960, 668, 1740, 72, { fill: C.tint1, stroke: C.tint2, shadow: false, r: 18, parent: s.des });
+      txt(h, 'The person designing the prompt decides all three.', 120, 668, { size: 24, weight: 700, color: C.navy, parent: s.des });
+      s.us = pill(h, 1020, 668, 360, 46, 'That is us, from discovery.', { size: 22 });
+      s.no = h.group(); into(s.no, h.badge(1250, 668, 'stop', 20)); txt(h, 'The model does not choose them.', 1282, 668, { size: 24, color: C.ink, parent: s.no });
+      // what vendor guides ask for
+      s.advice = txt(h, 'What vendor prompting guides ask for', 110, 752, { size: 26, weight: 700, color: C.navy });
+      s.pubs = [['OpenAI', 740, 140], ['Google', 900, 140], ['Anthropic', 1075, 170]].map(([t, x, w]) => pill(h, x, 752, w, 44, t, { fill: C.tint1, color: C.navy, size: 22, shadow: false }));
+      s.adv = [['Clear instructions.', 340], ['Relevant context.', 960]].map(([t, x]) => tile(h, x, 838, 500, 80, t, { size: 24, fill: C.tint1, stroke: C.tint2, shadow: false }));
+      s.adv3 = h.group(); h.card(1580, 838, 500, 80, { fill: C.tint1, stroke: C.tint2, shadow: false, parent: s.adv3 });
+      s.a3 = h.label('A stated format.', 1580, 819, { size: 24, weight: 600, color: C.ink });
+      s.a4 = h.label('Plus criteria and a test (Anthropic).', 1580, 857, { size: 22, weight: 600, color: C.ink });
+      s.note = caption(h, 'Prompting guides from OpenAI, Google and Anthropic, read 21 December 2026; none shows a page date.');
       return s;
     },
     update(h, s) {
@@ -259,9 +266,15 @@
       show(h, s.sponsor, P(h, T, 'sponsor'), { dy: 8 });
       ['reader', 'facts', 'material'].forEach((k, i) => show(h, s.ctxChips[i], P(h, T, k), { dy: 8 }));
       show(h, s.tick, P(h, T, 'tick'), { from: .7 });
+      show(h, s.des, P(h, T, 'des'), { dy: 10 });
+      show(h, s.us, P(h, T, 'us'), { from: .8 });
+      show(h, s.no, P(h, T, 'no'), { dx: -12 });
       show(h, s.advice, P(h, T, 'advice'), { dx: -16 });
-      ['ms', 'oa', 'gg'].forEach((k, i) => show(h, s.pubs[i], P(h, T, k), { dy: 8 }));
-      ['a1', 'a2', 'a3', 'a4'].forEach((k, i) => show(h, s.adv[i], P(h, T, k), { dy: 10 }));
+      ['oa', 'gg', 'an'].forEach((k, i) => show(h, s.pubs[i], P(h, T, k), { dy: 8 }));
+      ['a1', 'a2'].forEach((k, i) => show(h, s.adv[i], P(h, T, k), { dy: 10 }));
+      show(h, s.adv3, P(h, T, 'a3'), { dy: 10 });
+      show(h, s.a3, P(h, T, 'a3'), { dy: 10 });
+      show(h, s.a4, P(h, T, 'a4'), { dx: -10 });
       show(h, s.ring, P(h, T, 'ring'), { from: 1 });
       show(h, s.note, P(h, T, 'advice'));
     }
@@ -286,44 +299,29 @@
         return g;
       });
       s.opts = ['A target', 'Last year', 'Another insurer'].map((t, i) => h.label(t, 300, 690 + i * 40, { size: 24, weight: 600, color: C.grey, parent: s.p1 }));
-      // phase 2: the Carnegie Mellon preprint
+      // phase 2: the Carnegie Mellon preprint and the insurer
       s.p2 = h.group();
       s.card = h.group(s.p2);
-      h.card(440, 470, 660, 380, { fill: C.white, stroke: C.tint2, parent: s.card });
+      h.card(440, 450, 660, 340, { fill: C.white, stroke: C.tint2, parent: s.card });
       txt(h, 'Carnegie Mellon University', 140, 330, { size: 30, weight: 700, color: C.navy, parent: s.card });
-      s.pre = txt(h, 'Preprint, May 2025', 140, 410, { size: 28, parent: s.p2 });
-      s.rev = txt(h, 'Revised April 2026', 140, 470, { size: 28, parent: s.p2 });
-      s.fam = lines(h, ['Versions of two model families,', 'GPT-4o and Llama 3'], 140, 540, { size: 26, color: C.ink, lh: 38, parent: s.p2 });
+      s.fam = lines(h, ['Versions of two model families,', 'GPT-4o and Llama 3.'], 140, 405, { size: 26, color: C.ink, lh: 38, parent: s.p2 });
+      s.pre = txt(h, 'Preprint, revised April 2026.', 140, 525, { size: 28, parent: s.p2 });
       const B0 = 900, U = 380;
       s.chart = h.group(s.p2);
       txt(h, 'Relative chance a result got worse', B0, 290, { size: 26, weight: 700, color: C.navy, parent: s.chart });
-      h.line(`M${B0},370 L${B0},700`, { w: 4, color: C.grey, parent: s.chart });
+      h.line(`M${B0},370 L${B0},670`, { w: 4, color: C.grey, parent: s.chart });
       s.chg = txt(h, 'after a model or prompt change (stated = 1)', B0, 330, { size: 24, weight: 500, color: C.grey, parent: s.p2 });
-      s.row1 = txt(h, 'Requirement stated', B0 + 20, 410, { size: 26, parent: s.p2 });
-      s.bar1 = h.el('rect', { x: B0, y: 440, width: 0, height: 56, rx: 10, fill: C.blue }, s.p2);
-      s.row2 = txt(h, 'Requirement left unstated', B0 + 20, 560, { size: 26, parent: s.p2 });
-      s.bar2 = h.el('rect', { x: B0, y: 590, width: 0, height: 56, rx: 10, fill: C.navy }, s.p2);
-      s.lab1 = txt(h, '1', B0 + U + 16, 468, { size: 28, weight: 700, color: C.navy, parent: s.p2 });
-      s.lab2 = txt(h, 'About twice as likely', B0 + 24, 618, { size: 26, weight: 700, color: C.white, parent: s.p2 });
-      s.fix = h.group(s.p2); into(s.fix, h.badge(925, 780, 'warn', 22)); txt(h, 'Listing every requirement did not reliably fix it.', 962, 780, { size: 26, parent: s.fix });
+      s.row1 = txt(h, 'Requirement stated', B0 + 20, 400, { size: 26, parent: s.p2 });
+      s.bar1 = h.el('rect', { x: B0, y: 425, width: 0, height: 56, rx: 10, fill: C.blue }, s.p2);
+      s.row2 = txt(h, 'Requirement left unstated', B0 + 20, 540, { size: 26, parent: s.p2 });
+      s.bar2 = h.el('rect', { x: B0, y: 565, width: 0, height: 56, rx: 10, fill: C.navy }, s.p2);
+      s.lab1 = txt(h, '1', B0 + U + 16, 453, { size: 28, weight: 700, color: C.navy, parent: s.p2 });
+      s.lab2 = txt(h, 'About twice as likely', B0 + 24, 593, { size: 26, weight: 700, color: C.white, parent: s.p2 });
+      s.fix = h.group(s.p2); into(s.fix, h.badge(925, 730, 'warn', 22)); txt(h, 'Listing every requirement did not reliably fix it.', 962, 730, { size: 26, parent: s.fix });
       s.U = U; s.B0 = B0;
-      // phase 3: the text-classification preprint and the insurer
-      s.p3 = h.group();
-      s.card2 = h.group(s.p3);
-      h.card(520, 420, 760, 230, { fill: C.white, stroke: C.tint2, parent: s.card2 });
-      txt(h, 'Text classification preprint', 170, 370, { size: 30, weight: 700, color: C.navy, parent: s.card2 });
-      s.feb = txt(h, 'First posted February 2026', 170, 440, { size: 28, parent: s.p3 });
-      s.sp = h.group(s.p3);
-      txt(h, 'Spread of results across prompt wordings (schematic)', 1000, 300, { size: 24, weight: 500, color: C.grey, parent: s.sp });
-      txt(h, 'Clear instructions', 1000, 380, { size: 26, weight: 700, color: C.navy, parent: s.sp });
-      h.line('M1000,420 L1780,420', { w: 3, color: C.tint2, parent: s.sp });
-      h.line('M1000,540 L1780,540', { w: 3, color: C.tint2, parent: s.sp });
-      s.dA = [-40, -15, 5, 25, 45].map(d => h.circle(1390 + d, 420, 11, { fill: C.blue, parent: s.sp }));
-      s.dB = [-40, -15, 5, 25, 45].map(d => h.circle(1390 + d, 540, 11, { fill: C.navy, parent: s.p3 }));
-      s.under = txt(h, 'Underspecified', 1000, 500, { size: 26, weight: 700, color: C.navy, parent: s.p3 });
-      s.drift = tile(h, 900, 700, 1500, 90, 'A prompt that works today can drift tomorrow, so we state and test.', { size: 30, weight: 700, color: C.navy, fill: C.tint1, stroke: C.blue, sw: 3, parent: s.p3 });
-      s.tst = h.badge(1695, 700, 'ok', 26); s.p3.appendChild(s.tst);
-      s.note = caption(h, 'Preprints: arXiv 2505.13360, Carnegie Mellon University, 19 May 2025, revised 24 April 2026; arXiv 2602.04297, 4 February 2026.');
+      s.drift = tile(h, 960, 845, 1680, 76, 'A prompt that works today can drift tomorrow, so we state and test.', { size: 30, weight: 700, color: C.navy, fill: C.tint1, stroke: C.blue, sw: 3, parent: s.p2 });
+      s.tst = h.badge(1748, 845, 'ok', 26); s.p2.appendChild(s.tst);
+      s.note = caption(h, 'Preprint: arXiv 2505.13360, Carnegie Mellon University, first posted 19 May 2025, revised 24 April 2026.');
       return s;
     },
     update(h, s) {
@@ -338,10 +336,10 @@
       s.fills.forEach((g, i) => show(h, g, Pd(h, T, gk[i], .12), { from: .94 }));
       ['o1', 'o2', 'o3'].forEach((k, i) => show(h, s.opts[i], P(h, T, k), { dy: 8 }));
       // phase 2
-      h.set(s.p2, { o: gate(h, T, 'p2') * gone(h, T, 'p3') });
+      h.set(s.p2, { o: gate(h, T, 'p2') });
       show(h, s.card, P(h, T, 'card'), { dy: 12 });
-      show(h, s.pre, P(h, T, 'pre'), { dx: -12 }); show(h, s.rev, P(h, T, 'rev'), { dx: -12 });
       show(h, s.fam, P(h, T, 'fam'), { dx: -12 });
+      show(h, s.pre, P(h, T, 'pre'), { dx: -12 });
       show(h, s.chart, P(h, T, 'chart'));
       show(h, s.row1, P(h, T, 'chart'));
       const b1 = P(h, T, 'bar1', 'inOut'); s.bar1.setAttribute('width', Math.max(0, s.U * b1)); h.set(s.bar1, { o: b1 > .001 ? 1 : 0 });
@@ -351,14 +349,6 @@
       show(h, s.lab2, P(h, T, 'lab2') * (b2 > .8 ? 1 : 0), { from: 1 });
       show(h, s.chg, P(h, T, 'chg'));
       show(h, s.fix, P(h, T, 'fix'), { dx: -14 });
-      // phase 3
-      h.set(s.p3, { o: gate(h, T, 'p3') });
-      show(h, s.card2, P(h, T, 'card2'), { dy: 12 });
-      show(h, s.feb, P(h, T, 'feb'), { dx: -12 });
-      show(h, s.sp, P(h, T, 'feb'));
-      const w = P(h, T, 'spread', 'inOut');
-      s.dB.forEach((d, k) => { const base = [-40, -15, 5, 25, 45][k], wide = [-330, -150, 40, 210, 360][k]; h.set(d, { x: (wide - base) * w, o: P(h, T, 'feb') }); });
-      show(h, s.under, P(h, T, 'under'), { dx: -12 });
       show(h, s.drift, P(h, T, 'drift'), { dy: 12 });
       show(h, s.tst, P(h, T, 'tst'), { from: .5 });
       show(h, s.note, P(h, T, 'box'));
@@ -393,9 +383,10 @@
       s.lenL = txt(h, 'Stated length', c3.l + 490, c3.y + 81, { size: 22, weight: 600, color: C.grey });
       s.nf = pill(h, c4.l + 140, c4.y + 82, 200, 44, 'not found', { fill: C.navy, size: 24 });
       s.ring = frame(h, c4.x - W / 2 - 6, c4.y - HH / 2 - 6, W + 12, HH + 12, { stroke: C.blue, sw: 5, r: 28 });
-      s.warn = h.group(); into(s.warn, h.badge(150, 860, 'warn', 22)); txt(h, 'It reduces false answers and guarantees nothing.', 186, 860, { size: 26, parent: s.warn });
+      s.warn = h.group(); into(s.warn, h.badge(150, 860, 'warn', 22)); txt(h, 'A fallback helps, and it still needs testing.', 186, 860, { size: 26, parent: s.warn });
       s.ok = h.group(); into(s.ok, h.badge(1150, 860, 'ok', 22)); txt(h, 'Every answer is still checked.', 1186, 860, { size: 26, parent: s.ok });
-      s.src = caption(h, 'Microsoft Learn, Prompt engineering techniques, updated 5 June 2026. Written for GPT models; not advised for reasoning models.');
+      s.src = caption(h, 'Microsoft Learn, Safety system message templates (Microsoft Foundry),');
+      s.date = caption(h, 'updated 16 December 2026.', { x: 905 });
       s.c3 = c3;
       return s;
     },
@@ -416,6 +407,7 @@
       show(h, s.warn, P(h, T, 'warn'), { dx: -12 });
       show(h, s.ok, P(h, T, 'ok'), { dx: -12 });
       show(h, s.src, P(h, T, 'src'));
+      show(h, s.date, P(h, T, 'date'));
     }
   };
 
@@ -467,79 +459,78 @@
   };
 
   /* ================================================================== s07 the insurer's prompt, rewritten */
+  // Heading by heading: row heads Goal / Context / Success; left column the prompt as typed (phase 1), then what
+  // discovery supplies (phase 2); right column the illustrative rewrite. The typed prompt stays on the strip above.
   SCENES.s07 = {
     build(h) {
-      const s = {}, TOP = [340, 520, 700];
-      // left, phase 1: the prompt as typed
+      const s = {}, Y = [445, 617, 789], LX = 595, LW = 530, RX = 1380, RW = 900, CH = 140;
+      s.strip = h.group();
+      pill(h, 175, 245, 170, 44, 'As typed', { fill: C.grey, size: 24, parent: s.strip });
+      txt(h, 'Look at these claim files and tell me why claims are slow.', 280, 245, { size: 28, weight: 700, color: C.navy, parent: s.strip });
+      s.heads = ['Goal', 'Context', 'Success'].map((t, i) => pill(h, 180, Y[i], 170, 50, t, { size: 24 }));
+      s.rh = txt(h, 'The rewrite', 930, 322, { size: 28, weight: 700, color: C.navy });
+      s.ill = pill(h, 1205, 322, 170, 40, 'Illustrative', { fill: C.grey, size: 22 });
+      // phase 1: the original, heading by heading
       s.p1 = h.group();
-      s.left = h.group(s.p1);
-      h.card(360, 565, 520, 630, { fill: C.white, stroke: C.tint2, parent: s.left });
-      pill(h, 360, 300, 220, 52, 'As typed', { fill: C.grey, size: 26, parent: s.left });
-      ['Look at these claim', 'files and tell me why', 'claims are slow.'].forEach((t, k) => h.label(t, 360, 420 + k * 46, { size: 30, weight: 700, color: C.navy, parent: s.left }));
-      s.small = lines(h, ['Asks why, with nothing', 'to check against.'], 360, 640, { size: 24, color: C.grey, anchor: 'middle', lh: 36, parent: s.p1 });
-      // left, phase 2: what discovery supplies
+      s.lh = txt(h, 'The original', 330, 322, { size: 28, weight: 700, color: C.grey, parent: s.p1 });
+      s.lcells = Y.map(y => h.card(LX, y, LW, CH, { fill: C.tint1, stroke: C.tint2, shadow: false, r: 16, parent: s.p1 }));
+      s.lg1 = txt(h, 'Asks why claims are slow.', 350, Y[0] - 20, { size: 24, weight: 700, color: C.ink, parent: s.p1 });
+      s.lg2 = txt(h, 'No answer we could check.', 350, Y[0] + 22, { size: 24, weight: 500, color: C.grey, parent: s.p1 });
+      s.lc1 = lines(h, ['These claim files,', 'and nothing else.'], 350, Y[1] - 18, { size: 24, weight: 700, color: C.ink, lh: 38, parent: s.p1 });
+      s.ls1 = txt(h, 'Nothing stated.', 350, Y[2], { size: 24, weight: 700, color: C.ink, parent: s.p1 });
+      // phase 2: what discovery supplies, as marked placeholders
       s.p2 = h.group();
-      s.disc = h.group(s.p2);
-      h.card(360, 565, 520, 630, { fill: C.white, stroke: C.tint2, parent: s.disc });
-      pill(h, 360, 284, 420, 52, 'What discovery supplies', { size: 26, parent: s.disc });
-      s.sub = h.label('Before we build anything.', 360, 336, { size: 24, weight: 500, color: C.grey, parent: s.p2 });
-      const R = [['[What slow means', 'to the sponsor]'], ['[The claim files the', 'client will share]'], ['[How the sponsor wants', 'findings shown]']];
-      s.rows = TOP.map((t, i) => {
-        const g = h.group(s.p2), cy = t + 80;
-        pill(h, 225, cy - 32, 190, 38, 'Still needed', { fill: C.tint2, color: C.navy, size: 22, shadow: false, parent: g });
-        R[i].forEach((r, k) => txt(h, r, 130, cy + 12 + k * 34, { size: 24, weight: 600, color: C.ink, parent: g }));
+      s.disc = txt(h, 'What discovery supplies', 330, 322, { size: 28, weight: 700, color: C.navy, parent: s.p2 });
+      const D = [['[What slow means', 'to the sponsor]'], ['[The claim files the client', 'agrees to share]'], ['[How the sponsor wants', 'findings presented]']];
+      s.d = Y.map((y, i) => {
+        const g = h.group(s.p2);
+        frame(h, LX - LW / 2, y - CH / 2, LW, CH, { fill: C.white, stroke: C.blue, sw: 3, dash: '12 8', r: 16, parent: g });
+        D[i].forEach((t, k) => txt(h, t, 350, y - 18 + k * 38, { size: 24, weight: 700, color: C.navy, parent: g }));
         return g;
       });
-      s.arrows = TOP.map(t => h.arrow(624, t + 90, 697, t + 90, { color: C.blue, w: 8, parent: s.p2 }));
-      // right: the rewritten prompt, built part by part
-      s.right = h.group();
-      h.card(1250, 565, 1100, 630, { fill: C.white, stroke: C.blue, sw: 3, parent: s.right });
-      txt(h, 'Rewritten with GCS', 730, 290, { size: 30, weight: 700, color: C.navy, parent: s.right });
-      s.ill = pill(h, 1700, 290, 170, 42, 'Illustrative', { fill: C.grey, size: 22 });
-      s.check = h.group(); into(s.check, h.badge(1112, 290, 'ok', 20)); txt(h, 'A question we can check', 1142, 290, { size: 24, parent: s.check });
-      s.blocks = TOP.map(t => h.card(1250, t + 80, 1060, 166, { fill: C.tint1, stroke: C.tint2, shadow: false, r: 16 }));
-      const heads = [['Goal', 130], ['Context', 160], ['Success', 160]];
-      s.heads = TOP.map((t, i) => pill(h, 735 + heads[i][1] / 2, t + 32, heads[i][1], 42, heads[i][0], { size: 24 }));
-      const L = [['List the stages a claim passes through, as the attached files', 'describe them, and say where the files themselves report delay.'],
-        ['For the chief operating officer, early in the engagement.', 'Use only the attached pages. If they do not say, answer not found.'],
-        ['Every statement cites its page. Unsupported statements go on', 'a list marked unknown. The answer fits on one page.']];
-      s.L = TOP.map((t, i) => L[i].map((x, k) => txt(h, x, 745, t + 82 + k * 40, { size: 25, weight: 600, color: C.ink })));
-      s.nf = pill(h, 1010, TOP[1] + 32, 170, 40, 'not found', { fill: C.navy, size: 22 });
-      s.one = pill(h, 1010, TOP[2] + 32, 170, 40, 'One page', { fill: C.navy, size: 22 });
+      // the arrows that point out each change, and the rewrite
+      s.arrows = Y.map(y => h.arrow(866, y, 922, y, { color: C.blue, w: 7 }));
+      s.rcells = Y.map(y => h.card(RX, y, RW, CH, { fill: C.white, stroke: C.blue, sw: 2, shadow: false, r: 16 }));
+      const R = [['List the stages a claim passes through,', 'as the attached files describe them,', 'and say where the files report delay.'],
+        ['For the chief operating officer.', 'Use only the attached pages.', 'If they do not say, answer not found.'],
+        ['Every statement cites its page.', 'Unsupported statements go on a list marked unknown.', 'The answer fits on one page.']];
+      s.R = Y.map((y, i) => R[i].map((t, k) => txt(h, t, 955, y - 36 + k * 36, { size: 24, weight: 600, color: C.ink })));
       const PH = ['[what slow means]', '[files the client shares]', '[how findings are shown]'];
-      s.chips = TOP.map((t, i) => {
+      s.tags = Y.map((y, i) => {
         const g = h.group();
-        h.card(1570, t + 32, 380, 40, { r: 20, fill: C.white, stroke: C.tint3, sw: 2, shadow: false, parent: g });
-        h.label(PH[i], 1570, t + 32, { size: 22, weight: 600, color: C.navy, parent: g });
+        h.card(1665, y - 70, 310, 34, { r: 17, fill: C.white, stroke: C.tint3, sw: 2, shadow: false, parent: g });
+        h.label(PH[i], 1665, y - 70, { size: 22, weight: 600, color: C.navy, parent: g });
         return g;
       });
-      s.dash = TOP.map(t => frame(h, 1376, t + 8, 388, 48, { stroke: C.navy, sw: 3, dash: '10 7', r: 24 }));
+      s.dash = Y.map(y => frame(h, 1504, y - 91, 322, 42, { stroke: C.navy, sw: 3, dash: '10 7', r: 21 }));
       s.note = caption(h, 'Illustrative prompt with no facts about the insurer. Bracketed items stay placeholders until discovery supplies them.');
       return s;
     },
     update(h, s) {
       const T = SYNC.s07;
-      h.set(s.p1, { o: gone(h, T, 'p2') });
-      show(h, s.left, P(h, T, 'left'), { dy: 12 });
-      show(h, s.small, P(h, T, 'small'), { dy: 8 });
-      h.set(s.p2, { o: gate(h, T, 'p2') });
-      show(h, s.disc, P(h, T, 'disc'), { dy: 12 });
-      show(h, s.sub, P(h, T, 'sub'));
-      const rk = ['r1', 'r2', 'r3'];
-      s.rows.forEach((r, i) => show(h, r, P(h, T, rk[i]), { dx: -12 }));
-      s.arrows.forEach((a, i) => show(h, a, Pd(h, T, rk[i], .2), { from: 1, dx: -16 }));
-      show(h, s.right, P(h, T, 'right'), { from: .97 });
+      s.heads.forEach((el, i) => show(h, el, Pd(h, T, 'heads', i * .15), { dx: -12 }));
+      show(h, s.rh, P(h, T, 'rh'), { dy: 8 });
+      show(h, s.strip, P(h, T, 'strip'), { dy: 10 });
       show(h, s.ill, P(h, T, 'ill'), { from: .7 });
-      show(h, s.check, P(h, T, 'check'), { from: .7 });
-      const bk = ['goalH', 'ctxH', 'sucH'];
-      s.blocks.forEach((b, i) => show(h, b, P(h, T, bk[i]), { from: .98 }));
-      s.heads.forEach((b, i) => show(h, b, P(h, T, bk[i]), { dy: 8 }));
-      const lk = [['goal1', 'goal2'], ['ctx1', 'ctx2'], ['suc1', 'suc2']];
-      s.L.forEach((pair, i) => pair.forEach((el, k) => show(h, el, P(h, T, lk[i][k]), { dx: -12 })));
-      show(h, s.nf, P(h, T, 'nf'), { from: .7 });
-      show(h, s.one, P(h, T, 'one'), { from: .7 });
+      // phase 1
+      h.set(s.p1, { o: gone(h, T, 'p2') });
+      show(h, s.lh, P(h, T, 'strip'), { dy: 8 });
+      s.lcells.forEach((c, i) => show(h, c, Pd(h, T, 'cellsF', i * .1), { from: .97 }));
+      show(h, s.lg1, P(h, T, 'lg1'), { dx: -10 });
+      show(h, s.lg2, P(h, T, 'lg2'), { dx: -10 });
+      show(h, s.lc1, P(h, T, 'lc1'), { dx: -10 });
+      show(h, s.ls1, P(h, T, 'ls1'), { dx: -10 });
+      // phase 2
+      h.set(s.p2, { o: gate(h, T, 'p2') });
+      show(h, s.disc, P(h, T, 'disc'), { dy: 8 });
+      ['d1', 'd2', 'd3'].forEach((k, i) => show(h, s.d[i], P(h, T, k), { dx: -12 }));
+      // the rewrite, changes pointed out as they are spoken
+      s.rcells.forEach((c, i) => show(h, c, Pd(h, T, 'cellsF', i * .1), { from: .97 }));
+      ['ag', 'ac', 'as'].forEach((k, i) => show(h, s.arrows[i], P(h, T, k), { from: 1, dx: -16 }));
+      const lk = [['g1', 'g2', 'g3'], ['c1', 'c2', 'c3'], ['s1', 's2', 's3']];
+      s.R.forEach((row, i) => row.forEach((el, k) => show(h, el, P(h, T, lk[i][k]), { dx: -12 })));
       const pulse = Math.sin(Math.PI * P(h, T, 'alone', 'inOut'));
-      s.chips.forEach(c => h.set(c, { o: P(h, T, 'chips'), s: .85 + .15 * P(h, T, 'chips') + .05 * pulse }));
+      s.tags.forEach(c => { const p = P(h, T, 'tags'); h.set(c, { o: p, s: .85 + .15 * p + .05 * pulse }); });
       s.dash.forEach(d => show(h, d, P(h, T, 'marked'), { from: 1 }));
       show(h, s.note, P(h, T, 'ill'));
     }
