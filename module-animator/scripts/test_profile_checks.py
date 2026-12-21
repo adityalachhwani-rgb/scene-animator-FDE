@@ -36,7 +36,7 @@ def scene(layout, **kw):
 
 
 def spec(layouts, **top):
-    sp = {"profile": "ainp", "module": "Test", "segment": 1, "title": "Frame Test",
+    sp = {"profile": "ainp_sample", "module": "Test", "segment": 1, "title": "Frame Test",
           "voice_notes": ["Plain pace.", "Dates in full."],
           "slides": [scene(l) for l in layouts]}
     sp.update(top)
@@ -51,7 +51,7 @@ def errors_of(sp):
 
 
 # Profiles
-check("ainp profile loads", load("ainp")["unit"] == "Week")
+check("ainp profile loads", load("ainp_sample")["unit"] == "Week")
 try:
     load("nope")
     check("unknown profile refused", False)
@@ -109,7 +109,7 @@ with tempfile.TemporaryDirectory() as d:
     t = out.read_text(encoding="utf-8")
     check("provenance lists topic and outcomes", "- Topic: A topic" in t and "Do a thing" in t)
     check("provenance has no hook section", "Hook" not in t)
-check("script.json carries profile voice", B.to_script(sp)["edge_voice"] == load("ainp")["voice"]["edge_voice"])
+check("script.json carries profile voice", B.to_script(sp)["edge_voice"] == load("ainp_sample")["voice"]["edge_voice"])
 
 # intake.py check on a hand-written file
 with tempfile.TemporaryDirectory() as d:
@@ -117,13 +117,13 @@ with tempfile.TemporaryDirectory() as d:
     f.write_text("# Module inputs\n\n## Week\n\n3\n\n## Week name\n\nTest Week\n\n## Learning outcomes\n\n"
                  "1 - Do one thing.\n2 - Do another.\n\n## Conceptual topics\n\n1 - First: a; b\n2 - Second\n\n"
                  "## Tools\n\nClaude, ChatGPT\n\n## Hands-on exercises\n\n1. An exercise\nFunction: Finance\n", encoding="utf-8")
-    r = subprocess.run([sys.executable, str(HERE / "intake.py"), "check", "--profile", "ainp", str(f)],
+    r = subprocess.run([sys.executable, str(HERE / "intake.py"), "check", "--profile", "ainp_sample", str(f)],
                        capture_output=True, text=True, encoding="utf-8")
     info = json.loads(r.stdout)
     check("intake check passes a complete file", r.returncode == 0 and info["topics"] == ["First: a; b", "Second"])
     check("intake check reads deferred titles", info["deferred"]["Hands-on exercises"] == ["An exercise"])
     f.write_text("# Module inputs\n\n## Week\n\n3\n", encoding="utf-8")
-    r = subprocess.run([sys.executable, str(HERE / "intake.py"), "check", "--profile", "ainp", str(f)],
+    r = subprocess.run([sys.executable, str(HERE / "intake.py"), "check", "--profile", "ainp_sample", str(f)],
                        capture_output=True, text=True, encoding="utf-8")
     check("intake check fails a file missing sections", r.returncode == 1)
 

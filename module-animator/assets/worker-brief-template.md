@@ -19,7 +19,8 @@ Situation: this segment is one of {N} in a module the user approved at gate 1. I
 
 The plan for this segment:
 
-{paste the segment's table from plan/segment-plan.md verbatim}
+{Consolidated plans: paste the segment's table from plan/segment-plan.md verbatim.
+Individual plans (profile `plans.individual`): do not paste. Name the pack `{OUT}/plan/worker-packs/segment{M}-pack.md` written by `scripts/worker_context.py`; it holds the segment's own plan, the source passages it cites, its learning outcomes and topic block, and the guides to read. Read nothing else from the plan folder, the briefs or the master sheet.}
 
 Module close (final segment only): {paste the module-close block, or "not applicable"}
 

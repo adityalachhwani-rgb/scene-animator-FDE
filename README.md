@@ -110,6 +110,13 @@ profiles/<program>/
 | `writing_additions` | The program's own writing file | `writing.md` |
 | `seed_material` | Extra documents every module should read | The AINP prompt template |
 | `intro_outro` | Add a standard intro and outro video | `false` |
+| `program_context`, `qc_guidelines`, `qc_parameters`, `qc_tracker` | The program's context, QC criteria, QC parameter list and tracker template. Read at planning and at gate 2. | FDE only |
+| `extra_reads` | Files outside the profile folder that runs and workers also read | `FDE/program-documents/production-guidelines.md` |
+| `require_files` | Settings whose file must exist; the profile refuses to load otherwise | FDE lists all six |
+| `plans` | `individual: true` writes one plan file per video and gives each worker only its own pack | AINP `false`, FDE `true` |
+| `gates` | `enforce_export: true` makes the build wait for gate 1 and the MP4 export wait for gate 2, both recorded in `plan/gate-log.md` | AINP `false`, FDE `true` |
+| `background` | File in `assets/backgrounds` used for every scene | `bg.png`; FDE `bg-fde.png` (no logo) |
+| `research` | Months back for product facts and for adoption evidence, and the names of the stages | FDE: 6 and 12 |
 
 ### What goes in `writing.md`
 
@@ -193,7 +200,14 @@ module-animator/
   profiles/          one folder per program (+ _template to copy)
   references/        shared writing, story and design guides
   assets/            templates (inputs, plan, worker brief, example spec)
-  scripts/           build, check, intake, profile, voice, export
+  scripts/           build, check, intake, profile, voice, export; research_prompt, plan_check,
+                     worker_context, gate, qc_tracker, check_env (FDE additions, usable by any profile)
   player/            the video player (GL template)
   pipelines/         headless MP4 export
 ```
+
+---
+
+## The FDE program
+
+`FDE/` holds the AI Forward Deployed Engineer program's documents and each week's folder; the program's profile is `module-animator/profiles/fde/`. Start with `FDE/README.md`. Windows and Claude Code steps are in `FDE/WINDOWS-CLAUDE-CODE.md`. The AINP profile and the archived pipeline are unchanged.

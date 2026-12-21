@@ -293,7 +293,7 @@ def to_script(spec):
             cues.append({"id": f"{s['scene_id']}c{k}", "text": text,
                          "dur": max(floor, float(d)) if d else floor, "beat": beat})
         scenes.append({"id": s["scene_id"], "title": typographic(title), "tagline": typographic(tagline(s)),
-                       "bg": "bg.png", "layout": s["layout"], "cues": cues})
+                       "bg": spec["_profile"]["background"], "layout": s["layout"], "cues": cues})
     voice = spec["_profile"]["voice"]
     out = {"title": f"{spec['module']}: {spec['title']}", "module": spec["module"], "segment": spec["segment"],
            "profile": spec["profile"], "scenes": scenes, "voice_notes": spec.get("voice_notes") or [], "pronounce": spec.get("pronounce") or {}}
@@ -405,7 +405,7 @@ def suggest(spec):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     flags = {a for a in sys.argv[1:] if a.startswith("--")}
-    if len(args) != 1 or not flags <= {"--suggest", "--no-bundle", "--no-voice"}:
+    if len(args) != 1 or not flags <= {"--suggest", "--no-bundle", "--no-voice", "--ignore-gates"}:
         sys.exit(__doc__)
     try:
         spec, path = load_spec(args[0])
@@ -416,6 +416,9 @@ def main():
         suggest(spec)
         return
     folder, n = path.parent, spec["segment"]
+    sys.path.insert(0, str(SKILL / "scripts"))
+    from gate import enforce          # profiles with gates.enforce_export need gate 1 before anything is built
+    enforce(folder, 1, ignore="--ignore-gates" in flags)
     proj = folder / "scenes"
     proj.mkdir(exist_ok=True)
     script = merge_player_edits(to_script(spec), proj / "script.json")

@@ -287,6 +287,7 @@ def main():
     ap.add_argument("--clean", action="store_true", help="discard cached voice and renders")
     ap.add_argument("--fake-voice", action="store_true", help="stand-in voice, no API calls")
     ap.add_argument("--audio-only", action="store_true", help="stop after the voice track and SRT (skip the render)")
+    ap.add_argument("--ignore-gates", action="store_true", help="dry run: build without gate 2 (profiles that enforce gates); never hand the output over")
     ap.add_argument("--timeout", type=int, default=4 * 3600, help="seconds to wait for the render")
     a = ap.parse_args()
     if a.list_voices is not None:
@@ -296,6 +297,9 @@ def main():
         ap.error("the segment folder is required")
 
     folder = Path(a.segment).resolve()
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    from gate import enforce          # no MP4 or SRT before gate 2 for profiles that enforce gates
+    enforce(folder, 2, ignore=a.ignore_gates)
     proj = folder / "scenes"
     if not (proj / "script.json").is_file() or not (proj / "scenes.js").is_file():
         sys.exit(f"{proj} needs script.json and scenes.js: run build_scenes.py first")

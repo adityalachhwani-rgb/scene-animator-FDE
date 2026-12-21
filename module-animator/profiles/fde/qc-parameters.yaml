@@ -1,0 +1,90 @@
+# QC categories and parameters for the FDE program. scripts/qc_tracker.py builds the tracker from this file.
+# check: A = an automated check can verify it, H = needs a person, AH = an automated check helps and a person must still confirm.
+# A tracker row is never Pass until a person has reviewed it; "Auto-checked, human review pending" is the most an automated run can set.
+categories:
+  - name: Curriculum QC
+    parameters:
+      - {text: Alignment with the latest master sheet, check: AH}
+      - {text: Coverage of every learning outcome, check: AH}
+      - {text: Coverage of required conceptual topics and subtopics, check: AH}
+      - {text: Appropriate content depth, check: H}
+      - {text: Correct educational progression from earlier content, check: H}
+      - {text: Avoidance of unnecessary repetition, check: AH}
+      - {text: Alignment with guided hands-on and MLS activities, check: H}
+      - {text: Consistent terminology, check: AH}
+      - {text: Proper descriptive video names, check: AH}
+  - name: Research and factual QC
+    parameters:
+      - {text: Source availability, check: AH}
+      - {text: Source relevance, check: H}
+      - {text: Publication and update date within the research window, check: AH}
+      - {text: Source credibility, check: H}
+      - {text: Claim-level verification, check: H}
+      - {text: Numerical accuracy, check: H}
+      - {text: Correct interpretation of research, check: H}
+      - {text: Technical and product terminology, check: H}
+      - {text: No unsupported conclusions, check: H}
+      - {text: Clear distinction between real and illustrative cases, check: AH}
+      - {text: Source provenance for every material factual claim, check: AH}
+  - name: Narration QC
+    parameters:
+      - {text: Instructor-led style, check: H}
+      - {text: Coherent storyline, check: H}
+      - {text: Clear definitions, check: H}
+      - {text: Meaningful examples, check: H}
+      - {text: Consistency across scenes, check: AH}
+      - {text: Appropriate detail, check: H}
+      - {text: No duplicate narration, check: AH}
+      - {text: No internal curriculum commentary, check: AH}
+      - {text: Natural transitions, check: H}
+      - {text: Meaningful summary, check: H}
+      - {text: Appropriate runtime, check: AH}
+  - name: Visual QC
+    parameters:
+      - {text: Correct logo-free template, check: AH}
+      - {text: Consistent color scheme, check: H}
+      - {text: Alignment and symmetry, check: H}
+      - {text: Text readability, check: H}
+      - {text: Appropriate density, check: H}
+      - {text: Meaningful diagrams, check: H}
+      - {text: Accurate process visualization, check: H}
+      - {text: No overlapping elements, check: AH}
+      - {text: No clipping, check: AH}
+      - {text: No misplaced icons, check: H}
+      - {text: No unexpected animated elements, check: H}
+      - {text: Smooth transitions, check: H}
+      - {text: Progressive reveals aligned with narration, check: H}
+  - name: Audio QC
+    parameters:
+      - {text: Voice consistency, check: H}
+      - {text: Pronunciation, check: H}
+      - {text: Natural narration pace, check: H}
+      - {text: Audio level and clarity, check: H}
+      - {text: No missing or repeated lines, check: AH}
+      - {text: Voice and visual synchronization, check: H}
+      - {text: Subtitle timing, check: AH, after: export}
+      - {text: Audio and animation synchronization in the exported MP4, check: H, after: export}
+      - {text: Timestamped transcript (SRT) matches the narration and the audio, check: AH, after: export}
+  - name: Technical QC
+    parameters:
+      - {text: Repository integrity, check: A}
+      - {text: Correct source configuration, check: A}
+      - {text: HTML preview availability, check: A}
+      - {text: Playback functionality, check: H}
+      - {text: Automated animation validation, check: A}
+      - {text: Transcript availability, check: A}
+      - {text: Provenance availability, check: A}
+      - {text: MP4 export validation, check: AH, after: export}
+      - {text: SRT validation, check: AH, after: export}
+      - {text: Correct duration and resolution, check: A, after: export}
+      - {text: Output file naming, check: A}
+      - {text: No broken dependencies, check: A}
+  - name: Approval and handover QC
+    parameters:
+      - {text: Gate 1 approval recorded, check: A}
+      - {text: Pilot review completed where applicable, check: H}
+      - {text: Stakeholder feedback addressed, check: H}
+      - {text: Gate 2 approval recorded, check: A, after: export}
+      - {text: Remaining defects documented, check: H, after: export}
+      - {text: Content team deliverables complete, check: AH, after: export}
+      - {text: Final production handover readiness, check: H, after: export}

@@ -1,6 +1,6 @@
 # A gallery: it shows every layout once, so it breaks the frame's content cap and the runtime cap on purpose.
 # A real segment follows references/segment-planning.md, "The segment frame".
-profile: ainp
+profile: ainp_sample
 module: Fixture Module
 segment: 1
 title: Every Layout Once

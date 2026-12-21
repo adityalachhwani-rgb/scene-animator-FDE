@@ -177,7 +177,7 @@ def outro(folder, build=False):
     if not cfgf.is_file():
         sys.exit(f"{cfgf} not found; copy assets/outro-example.yaml there and fill it in")
     c = yaml.safe_load(cfgf.read_text(encoding="utf-8"))
-    for k in ("module", "segment", "video_title", "known", "unknown", "points", "cues"):
+    for k in ("profile", "module", "segment", "video_title", "known", "unknown", "points", "cues"):
         if k not in c: r.err(f"outro.yaml: missing '{k}'")
     if r.errors: return r.done("outro")
 
@@ -230,7 +230,7 @@ def outro(folder, build=False):
                  output="All cards get a blue outline and a green check lands on the stack")
     n = int(c["segment"])
     spec = {
-        "module": c["module"], "segment": n, "title": f"{c['video_title']}: outro",
+        "profile": c["profile"], "module": c["module"], "segment": n, "title": f"{c['video_title']}: outro",
         "description": (f"Outro for {c['video_title']}: the key principles, the step from the worked example to any case, "
                         "and what we can now do. The bottom-right corner stays empty for the speaker PIP."),
         "edge_rate": c.get("edge_rate", "-10%"),

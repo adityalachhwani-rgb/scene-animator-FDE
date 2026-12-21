@@ -2,6 +2,7 @@
 
     python profile.py                 # list the profiles
     python profile.py ainp            # print one profile, defaults filled in, as JSON
+    python profile.py fde --context   # the files a worker must read for this profile, in reading order, as JSON
 
 A profile holds everything that differs between programs: how the master sheet maps onto module-inputs.md, the
 audience, the readers the module close addresses, what gets no scene, the narration rule packs, runtime limits and
@@ -40,8 +41,22 @@ DEFAULTS = {
     "research_prompt": None,              # file in the profile folder: the program's research prompt template
     "seed_material": [],
     "intro_outro": False,
+    # Program files the pipeline loads (all inside the profile folder). Naming a file here makes it part of the
+    # reading order printed by `profile.py <name> --context`, which SKILL.md tells every run and every worker to read.
+    "program_context": None,              # who the program is for and what it teaches (read before planning)
+    "qc_guidelines": None,                # the program's QC criteria (read before the review sheet and at gate 2)
+    "qc_tracker": None,                   # reusable QC tracker template (xlsx), copied into the unit at gate 2
+    "qc_parameters": None,                # yaml: QC categories and parameters; scripts/qc_tracker.py builds the tracker from it
+    "gates": {"log": "plan/gate-log.md", "enforce_export": False, "tracker": "qc-tracker.xlsx"},   # where approvals are recorded; refuse export before gate 2
+    "background": "bg.png",                # file in assets/backgrounds: the scene background (a program may ship a logo-free one)
+    "extra_reads": [],                    # repo-relative files outside the profile folder that runs and workers also read
+    "plans": {"individual": False, "dir": "plan/individual-plans"},   # True: one plan file per segment; workers get only their own
+    "require_files": [],                  # keys above whose file must exist; the profile refuses to load when one is missing
+    # Research settings read by scripts/research_prompt.py: how far back product facts and adoption evidence may reach.
+    "research": {"product_window_months": 6, "evidence_window_months": 12, "required_briefs": [], "brief_exception": "research/brief-exception.md"},
 }
-KNOWN_PACKS = {"course_label", "dev_format"}
+KNOWN_PACKS = {"course_label", "dev_format", "fde_internal"}
+FILE_KEYS = ("writing_additions", "program_context", "qc_guidelines", "qc_tracker", "qc_parameters", "research_prompt")
 
 
 class ProfileError(Exception):
@@ -83,7 +98,36 @@ def load(name):
     if not prof["module_close_readers"] or len(prof["module_close_readers"]) != 3:
         raise ProfileError(f"{path}: module_close_readers needs exactly three lines")
     prof["folder"] = str(path.parent)
+    bg = SKILL / "assets" / "backgrounds" / str(prof["background"])
+    if not bg.is_file():
+        raise ProfileError(f"{path}: background '{prof['background']}' not found in assets/backgrounds")
+    files = {}
+    for key in FILE_KEYS:
+        if prof.get(key):
+            f = path.parent / prof[key]
+            files[key] = str(f)
+    missing = [k for k in prof["require_files"] if k not in FILE_KEYS or not prof.get(k) or not Path(files[k]).is_file()]
+    if missing:
+        raise ProfileError(f"{path}: require_files names {', '.join(missing)}, which is not set or does not exist in {path.parent}")
+    prof["files"] = files
+    prof["missing_files"] = [k for k, f in files.items() if not Path(f).is_file()]
     return prof
+
+
+def context(prof):
+    """The files a run reads for this profile, in reading order. Shared writing guide first, program files after."""
+    out = [{"role": "shared writing guide", "path": str(SKILL / "references" / "writing.md")}]
+    labels = (("writing_additions", "program writing additions"), ("program_context", "program context"),
+              ("qc_guidelines", "program QC guidelines"), ("research_prompt", "research prompt template"))
+    for key, role in labels:
+        f = prof["files"].get(key)
+        if f:
+            out.append({"role": role, "path": f, "exists": Path(f).is_file()})
+    for extra in prof.get("extra_reads") or []:
+        out.append({"role": "program document", "path": extra, "exists": Path(extra).is_file()})
+    for seed in prof["seed_material"]:
+        out.append({"role": "seed material", "path": seed})
+    return out
 
 
 if __name__ == "__main__":
@@ -91,6 +135,10 @@ if __name__ == "__main__":
         print("\n".join(names()))
     else:
         try:
-            print(json.dumps(load(sys.argv[1]), indent=2, ensure_ascii=False))
+            prof = load(sys.argv[1])
+            if "--context" in sys.argv[2:]:
+                print(json.dumps({"profile": prof["name"], "read_in_order": context(prof)}, indent=2, ensure_ascii=False))
+            else:
+                print(json.dumps(prof, indent=2, ensure_ascii=False))
         except ProfileError as e:
             sys.exit(f"PROFILE ERROR: {e}")

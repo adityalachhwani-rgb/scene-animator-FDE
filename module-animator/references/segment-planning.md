@@ -111,3 +111,16 @@ Use `assets/segment-plan-template.md`. The plan goes to the user for approval be
 - Every MONITOR claim placed on a slide is marked MONITOR in the plan.
 - Every deferred item from the inputs is under "Deferred"; no slide and no narration carries one.
 - Runtime per segment within the profile's `segment_minutes` by the arithmetic above.
+
+
+## Individual plans (profiles with `plans.individual`)
+
+Step 5 changes shape, not content. The consolidated plan is split so that each worker reads only its own segment:
+
+- `plan/segment-plan.md` becomes an index: the spine, the shape sheet, the deferred list, the module close, and a link to each segment's plan file.
+- `plan/individual-plans/segment{M}-plan.md` holds one segment, in the fourteen sections of `assets/individual-segment-plan-template.md`: learner-facing title, learning objectives, conceptual scope, opening business scenario, storyline, scene-by-scene plan, narration progression, proposed visuals, animation reveal sequence, worked examples, source references, estimated duration, key principles, and connection to subsequent learning.
+- `plan/coverage-matrix.md` shows every learning outcome and every topic and subtopic reaching a segment and scenes, or marked deferred, or marked as needing a decision.
+- `plan/source-register.md` lists every source once, with its dates and whether it is documented, illustrative or a lesson. Segment plans cite register ids.
+- `plan/open-decisions.md` lists every conflict, gap and academic question and who decides it.
+
+`scripts/plan_check.py` checks the structure, and `scripts/worker_context.py` builds each worker's pack. A scene cites its source passage as `brief-file.md: "first words of the passage"` so the pack can cut it out.

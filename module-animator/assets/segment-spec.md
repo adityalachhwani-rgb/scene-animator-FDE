@@ -19,7 +19,7 @@ On screen, the scene decides sizes (`references/animation-patterns.md`). The rul
 ## Top level
 
 ```yaml
-profile: ainp                         # required: profiles/<name>/profile.yaml (limits, rule packs, voice defaults)
+profile: ainp_sample                           # required: profiles/<name>/profile.yaml (limits, rule packs, voice defaults)
 module: Building Custom Agents        # module title (the unit name), appears on the cover label
 segment: 2                            # integer, drives every filename
 title: Flare Versus Sunburst          # two to four words

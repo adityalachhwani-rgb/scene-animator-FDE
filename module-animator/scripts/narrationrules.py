@@ -63,9 +63,23 @@ DEV_FORMAT = [
     (r"\bcode blocks?\b", "code block"),
     (r"\.md\b", ".md file"),
 ]
+# Internal planning, review and production commentary never reaches the learner (profiles/fde/writing.md,
+# "Nothing internal reaches the learner"). Names are the reviewers and builders of the programme.
+FDE_INTERNAL = [
+    (r"\b(webinar|orientation session|orientation deck|pre-?work (video|recording|lesson|module)s?)\b", "refers to the webinar, orientation or an earlier recording"),
+    (r"\b(we|i)( have| had|'ve|'d)? (already|previously) (covered|explained|discussed|seen) (this|that|it)\b", "says the topic was already covered"),
+    (r"\b(intentionally|deliberately|on purpose)\b[^.]{0,50}\b(short|shorter|brief|briefer|left out|omitted|skipped|deferred)\b", "says content is short or left out on purpose"),
+    (r"\b(this|the) (video|lesson|recording|segment|section|module) is (intentionally |deliberately )?(short|shorter|brief|quick|compact)\b", "says the video is short"),
+    (r"\b(we|i) (will not|won't|do not|don't) (waste|spend) (much )?time\b", "says we will not spend time on a topic"),
+    (r"\b(the|our|this) (curriculum|master sheet|syllabus|course structure|learning outcomes? list)\b", "talks about the curriculum structure"),
+    (r"\b(covered|taught|handled|deferred) (in|at) (a later|a future|another) (week|module|lesson|video|session)\b", "points to when the topic is deferred"),
+    (r"\b(nishchay|vishnu|suhani|thiresh|aditya|akshay|content team|academic team)\b", "names an internal reviewer or team"),
+    (r"\b(our|the|this) (research|deep research|literature review|research brief)\b(?! (by|from|of|published|at|institute|firm|group|team|house))", "mentions research without naming a source"),
+]
 PACKS = {
     "course_label": (COURSE_LABEL, "labels a course convention"),
     "dev_format": (DEV_FORMAT, "developer file format"),
+    "fde_internal": (FDE_INTERNAL, "internal planning commentary"),
 }
 
 

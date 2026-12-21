@@ -1,0 +1,107 @@
+# AI Forward Deployed Engineer (FDE) Program, Great Learning with Microsoft.
+# Paths are relative to the repository root, the folder the skill runs from.
+# Master sheet: FDE/program-documents/FDE_Program_Structure.xlsx (never edited by the pipeline).
+
+program: AI Forward Deployed Engineer Program
+unit: Week
+
+research_glob: "research/research-brief-*.md"   # research-brief-chatgpt.md, research-brief-claude.md, research-brief-gemini.md
+output_folder: animated-video
+
+# One row per week, plus a Pre-work row and an Orientation row. Mapped by the sheet's own headers.
+# Quirks the intake handles (see FDE/program-documents/master-sheet-validation.md):
+#   - Course # and Course Name are filled only on the first week of a course: fill_down carries them down.
+#   - The Pre-work row has no Week #: it is selected with --unit prework (unit_aliases).
+#   - Topics are "1. Topic" with "- subtopic" lines; every bullet is kept (topics_detail in `intake.py check`).
+#   - Tools keep their groups ("Microsoft Azure: ..." and "Development: ..."), so they are copied line for line.
+sheet:
+  path: FDE/program-documents/FDE_Program_Structure.xlsx
+  tab: Program Structure
+  header_row: 1
+  key: "Week #"
+  fill_down: ["Course #", "Course Name"]
+  verbatim: [Tools]
+  unit_aliases:
+    prework:
+      match: {"Week Name": "Pre-work: The FDE's AI Landscape"}
+      label: Pre-work (no week number in the sheet)
+  sections:
+    Course: "Course #"
+    Course name: "Course Name"
+    Week: "Week #"
+    Week name: "Week Name"
+    Learning outcomes: "Learning Outcomes"
+    Conceptual topics: "Topics/Sub Topic"
+    Tools: "Tools Stack"
+    Hands-on exercises: "Hands-on"
+    Mentored Learning Session (MLS) Case Studies: "Sample- MLS Case Study (WIP)"
+
+inputs:
+  required: [Week name, Learning outcomes, Conceptual topics]
+  deferred: [Hands-on exercises, Mentored Learning Session (MLS) Case Studies]
+
+audience: >
+  Working engineers and technical professionals who already write code (software, data, ML, cloud and
+  platform engineers, and technical consultants who still build) and are moving into client-facing AI
+  delivery. They are comfortable with Python, APIs and the command line. They are new to discovering a
+  client's real problem, agreeing how success is measured, and running an AI solution from that problem
+  through to production and handover.
+
+module_close_readers:
+  - a developer or software engineer moving into client-facing work can
+  - a data, ML or cloud engineer adding agentic AI to their stack can
+  - a solution architect or technical consultant who still codes can
+
+limits:
+  wpm: 150
+  # Duration follows the topic. 10 minutes is advised, not a cap (15 December review); 12 is the hard stop, and
+  # a topic that cannot be taught coherently in 12 is split in the plan. No floor: a short topic stays short.
+  segment_minutes: [0, 12]
+  segment_minutes_advise: 10
+  content_scene_seconds: [30, 150]
+  short_scene_seconds: {agenda: [20, 60], summary: [20, 60], landing: [0, 60]}
+  content_scenes_max: 9
+
+voice:
+  edge_voice: en-US-AndrewMultilingualNeural
+  edge_rate: "-10%"
+
+# course_label: program conventions are stated, never labelled. fde_internal: no planning, review or production
+# commentary in what the learner hears or reads. dev_format stays off: this audience reads JSON, YAML and code.
+rule_packs: [course_label, fde_internal]
+
+writing_additions: writing.md
+program_context: program-context.md
+qc_guidelines: qc-guidelines.md
+qc_parameters: qc-parameters.yaml
+qc_tracker: qc-tracker-template.xlsx
+research_prompt: research-prompt.md
+require_files: [writing_additions, program_context, qc_guidelines, qc_parameters, qc_tracker, research_prompt]
+
+# Logo-free scene background (Content team request). The copyright line stays. Other programs keep bg.png.
+background: bg-fde.png
+
+# Seed material is listed per run in the research prompt, not here: the sheet carries the scope.
+seed_material: []
+
+# Intro and outro are off until the production requirements are confirmed for the week (references/intro-outro.md).
+intro_outro: false
+
+extra_reads: [FDE/program-documents/production-guidelines.md, FDE/program-documents/stakeholder-feedback.md]
+plans: {individual: true, dir: plan/individual-plans}
+gates:
+  log: plan/gate-log.md
+  enforce_export: true
+
+research:
+  product_window_months: 6       # model names, product features, pricing, limits, documentation
+  required_briefs: [research-brief-chatgpt.md, research-brief-gemini.md, research-brief-claude.md]   # reconciliation needs all three, or a signed exception
+  brief_exception: research/brief-exception.md
+  evidence_window_months: 12     # adoption surveys and industry research
+  stages:                        # as named in the master sheet, keyed by Course #; a programme sequence, not an industry framework
+    "1": "Stage 1: goal-oriented prompting"
+    "2": "Stage 2: deterministic workflows (fixed steps in code, LLM calls at chosen steps)"
+    "3": "Stage 3: agents in a fixed design (the agent chooses its steps inside a fixed design)"
+    "4": "Stage 4: deep agents (no central hub, plans that change mid-run)"
+    "5": "Production sign-off for agentic systems (all stages)"
+    "0": "Pre-work and orientation"

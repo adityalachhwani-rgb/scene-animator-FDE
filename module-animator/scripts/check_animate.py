@@ -46,6 +46,8 @@ SHORT = ("agenda", "summary", "landing")
 def frame_checks(spec, errors):
     """cover, agenda, content, summary; the final segment ends summary, module close, landing."""
     lays = [s["layout"] for s in spec["slides"]]
+    if len(spec["slides"]) == 1 and spec["slides"][0].get("scene_id") == "outro":
+        return          # the outro is one 'Key principles' slide made by intro_outro.py, not a segment
     cap = spec["_profile"]["limits"]["content_scenes_max"]
     if not lays:
         return
@@ -133,6 +135,10 @@ def narration_checks(spec, errors, warnings):
         seen.setdefault(key, i)
     words = sum(len(n.split()) for n in nars)
     mn, mx = lim["segment_minutes"]
+    adv = lim.get("segment_minutes_advise")
+    if adv and adv < words / WPM <= mx:
+        warnings.append(f"segment runs {words / WPM:.1f} min at {WPM} wpm, over the advised {adv}; keep it only if every minute "
+                        f"teaches something the topic needs, otherwise propose a split in the plan")
     if words / WPM > mx:
         errors.append(f"segment runs {words / WPM:.1f} min at {WPM} wpm, cap is {mx}")
     elif words / WPM < mn:

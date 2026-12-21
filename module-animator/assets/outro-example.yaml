@@ -2,6 +2,7 @@
 #   python <skill>/scripts/intro_outro.py outro <that folder> --build
 # Rules and reasons: references/intro-outro.md. This example is the shipped "Version Control with Git" outro.
 
+profile: ainp_sample          # the profile whose limits, voice and background this outro uses
 module: MAIA PreWork
 segment: 7                              # the video's segment number; output files are Segment7_outro_video.*
 video_title: Version Control with Git   # shown as the grey tagline under "Key principles"
