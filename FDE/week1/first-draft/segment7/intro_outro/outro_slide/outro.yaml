@@ -1,0 +1,36 @@
+# First draft, not approved. Key Takeaways outro for Week 1, Video 7.
+profile: fde
+module: Week 1
+segment: 7
+video_title: Scoring Answers Against Verified Facts
+slide_title: Key Takeaways
+points:
+  - head: Two denominators
+    body: Precision divides by claims made, and recall by required facts.
+  - head: Both are needed
+    body: Each measure is blind to the failure the other one shows.
+  - head: Critical facts block
+    body: A missing critical fact stops release whatever the percentages.
+  - head: Pass mark and cost
+    body: The client agrees the pass mark, and tokens are tracked per run.
+known: Two worked answers
+unknown: Any client answer
+pronounce:
+  AI: A I
+cues:
+  - text: Precision checks what the answer said,
+  - text: and recall checks what it was required to say.
+    show: p1
+  - text: Each has its own denominator, and neither is enough alone.
+    show: p2
+  - text: A missing critical fact blocks release whatever the percentages show.
+    show: p3
+  - text: A pass mark is a risk decision agreed with the client.
+  - text: Tokens are tracked for every run.
+    show: p4
+  - text: We scored two worked answers this way,
+    show: known
+  - text: and the same scoring applies to any client answer.
+    show: unknown
+  - text: We report what an answer scored and what it cost.
+    show: output

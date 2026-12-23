@@ -1,0 +1,13 @@
+OUTRO: Key Takeaways, Goal, Context and Success: Prompting Agentic Work
+FIRST DRAFT, not approved.
+
+On screen:
+  1. State Goal, Context, Success: Write the decision, the allowed material and the finish test down.
+  2. Agents need a goal: A system that picks its steps needs a goal to choose and to stop.
+  3. Prompts guide: The application sets and checks access, approvals and limits.
+  4. Check each output: Judge every answer against the success criteria written first.
+  Right side: Illustrative insurer -> Any agentic task
+
+Voice-over (76 words, measured 35.0 s):
+
+Goal, Context and Success are three written statements, the decision served, the material allowed, and the finish test. A system choosing its own steps needs a goal to check against. A prompt only guides, so the application enforces access. Each output is judged against criteria written before sending. We shaped one illustrative insurer question this way, and the same shape fits any agentic task. We know what to state, what to check and what to enforce.

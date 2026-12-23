@@ -1,0 +1,15 @@
+# Storyboard schema v1 (PROPOSED, blank). Fields only: no real content lives here.
+# One entry per teaching scene, reviewed at the "storyboard" gate before any pilot is built.
+schema: fde-storyboard-1
+video: null              # integer, 1 to 7
+scene_id: null           # matches the scene id in the narration document
+cue_id: null             # stable id of the narration cue that triggers this change
+screen_wording: []       # every word shown on screen, in reading order
+visual_state_before: ""  # what is on screen just before the cue
+visual_state_after: ""   # what is on screen once the cue has been spoken
+anchor: ""               # the phrase in the cue at which the change appears
+label_placement: ""      # where each label sits, and its leader line if any
+clearances:
+  subtitle_band: ""      # confirmed clear of the subtitle band
+  presenter_pip: ""      # confirmed clear of the presenter picture-in-picture
+reviewer_notes: ""

@@ -1,0 +1,14 @@
+INTRO: Scoring Answers Against Verified Facts
+Format: speaker full screen, talking to camera. About 30 seconds (77 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+FIRST DRAFT, not approved.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: An answer can read well and still omit or invent; precision and recall tell us which, and a Forward Deployed Engineer uses them when a client asks whether an answer can go out.
+3. The easy way through: We learn to count both scores, why neither is enough alone, and who sets the pass mark.
+
+SCRIPT (as spoken)
+Hi everyone. A model's answer can read well and still leave something out, or include something nobody can support. Scoring the answer against verified facts, with precision and recall, tells us which. A Forward Deployed Engineer uses these scores whenever a client asks whether an answer can go out as it stands, and what to change before the next run. We learn how to count them, why neither is enough alone, and who sets the pass mark.
+
+Pronunciation notes for the speaker: precision is "pre-SIZH-un", recall is "REE-kawl".

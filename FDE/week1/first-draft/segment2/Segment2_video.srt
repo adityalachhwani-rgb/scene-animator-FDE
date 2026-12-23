@@ -1,0 +1,575 @@
+1
+00:00:00,800 --> 00:00:05,009
+When we choose a model for a client task, two choices get mixed
+
+2
+00:00:05,009 --> 00:00:09,674
+together. One is how much working the model does before it answers.
+
+3
+00:00:09,674 --> 00:00:12,712
+The other is who decides what happens after.
+
+4
+00:00:13,262 --> 00:00:17,864
+A reasoning model writes intermediate tokens before its answer,
+
+5
+00:00:17,864 --> 00:00:20,128
+working through the problem in text.
+
+6
+00:00:20,128 --> 00:00:23,637
+That working is what a reasoning model adds to a call.
+
+7
+00:00:24,187 --> 00:00:27,567
+Microsoft’s Foundry reasoning models page,
+
+8
+00:00:27,567 --> 00:00:32,247
+updated in December twenty twenty six, says reasoning tokens occupy
+
+9
+00:00:32,247 --> 00:00:37,511
+space in the context window and are billed as output tokens.
+
+10
+00:00:37,511 --> 00:00:40,896
+So the working takes room and appears on the bill.
+
+11
+00:00:41,446 --> 00:00:46,214
+Picture one call twice. The second time, a block of working
+
+12
+00:00:46,214 --> 00:00:50,714
+sits before the same short reply, and both fill the window.
+
+13
+00:00:50,714 --> 00:00:53,932
+Whether we receive that working depends on the model.
+
+14
+00:00:54,482 --> 00:00:58,319
+Reasoning, variation and cost belong to the call.
+
+15
+00:00:58,319 --> 00:01:02,861
+The arrangement around it is a separate design choice for later.
+
+16
+00:01:02,861 --> 00:01:05,712
+First, how do the kinds of model differ?
+
+17
+00:01:08,012 --> 00:01:12,595
+So we define each kind by what the model does when a request arrives.
+
+18
+00:01:12,595 --> 00:01:15,966
+That lets us classify a model whatever name it carries.
+
+19
+00:01:16,516 --> 00:01:20,868
+A non-reasoning model answers directly. It writes the reply with
+
+20
+00:01:20,868 --> 00:01:26,280
+no working before it, so it is quick and uses fewer output tokens.
+
+21
+00:01:26,830 --> 00:01:31,306
+A reasoning model always does its working first. We pay for that
+
+22
+00:01:31,306 --> 00:01:36,552
+working and wait for it. A simple task may gain little from it.
+
+23
+00:01:37,102 --> 00:01:41,023
+Some vendors use the label hybrid for a model that can answer
+
+24
+00:01:41,023 --> 00:01:46,176
+directly or reason on request. Microsoft’s documentation usually
+
+25
+00:01:46,176 --> 00:01:50,880
+says reasoning models, so for us hybrid is a working label.
+
+26
+00:01:51,430 --> 00:01:54,184
+Supported settings differ by model,
+
+27
+00:01:54,184 --> 00:01:57,351
+so we read the documentation for the model we use.
+
+28
+00:01:57,351 --> 00:02:02,172
+Whichever kind we pick, the working has a price. What does it cost?
+
+29
+00:02:04,472 --> 00:02:06,250
+Now to the cost.
+
+30
+00:02:06,250 --> 00:02:10,315
+First we define the three amounts a request is billed on.
+
+31
+00:02:10,865 --> 00:02:13,119
+Input tokens are what we send.
+
+32
+00:02:13,119 --> 00:02:17,855
+Visible output tokens are the reply we read. Reasoning tokens
+
+33
+00:02:17,855 --> 00:02:22,268
+are the working, billed as output and sharing the window.
+
+34
+00:02:22,818 --> 00:02:27,294
+An illustrative request, at hypothetical rates of two dollars per
+
+35
+00:02:27,294 --> 00:02:32,877
+million input tokens and eight dollars per million output tokens.
+
+36
+00:02:32,877 --> 00:02:37,253
+It sends two thousand input tokens, returns three hundred
+
+37
+00:02:37,253 --> 00:02:41,540
+output tokens and uses fifteen hundred reasoning tokens.
+
+38
+00:02:42,090 --> 00:02:47,650
+Over a thousand such requests, input costs four dollars. Output is
+
+39
+00:02:47,650 --> 00:02:53,482
+eighteen hundred tokens each, so fourteen dollars forty. The total is
+
+40
+00:02:53,482 --> 00:02:58,437
+eighteen dollars forty, against six dollars forty without reasoning.
+
+41
+00:02:58,987 --> 00:03:00,853
+The window feels it too.
+
+42
+00:03:00,853 --> 00:03:05,033
+Microsoft advises reserving at least twenty five thousand tokens
+
+43
+00:03:05,033 --> 00:03:09,640
+for reasoning and output while a workload is being learned.
+
+44
+00:03:10,190 --> 00:03:14,889
+We quote no real price, because the Foundry pricing page showed
+
+45
+00:03:14,889 --> 00:03:19,139
+no per token values when read in December twenty twenty six.
+
+46
+00:03:19,139 --> 00:03:22,918
+If we send the same request twice, is the answer the same?
+
+47
+00:03:25,218 --> 00:03:30,774
+Not always. There are two reasons: how the model chooses words,
+
+48
+00:03:30,774 --> 00:03:33,741
+and how the serving system does arithmetic.
+
+49
+00:03:34,291 --> 00:03:39,393
+A model builds its reply one token at a time, choosing among likely
+
+50
+00:03:39,393 --> 00:03:44,449
+next tokens. Where several are likely, an early difference leads
+
+51
+00:03:44,449 --> 00:03:49,055
+down a different path. A sampling setting can narrow that choice.
+
+52
+00:03:49,605 --> 00:03:53,957
+Narrowing is different from removing. Microsoft’s reproducible
+
+53
+00:03:53,957 --> 00:03:57,874
+output page, published in November twenty twenty five,
+
+54
+00:03:57,874 --> 00:04:03,039
+states that determinism is not guaranteed with reproducible output.
+
+55
+00:04:03,039 --> 00:04:08,355
+The compatible OpenAI chat reference labels the seed best effort.
+
+56
+00:04:08,905 --> 00:04:12,771
+Thinking Machines published one experiment on the tenth of
+
+57
+00:04:12,771 --> 00:04:17,326
+September twenty twenty five. They sampled one prompt one thousand
+
+58
+00:04:17,326 --> 00:04:21,827
+times at temperature zero from one open model, Qwen three,
+
+59
+00:04:21,827 --> 00:04:25,433
+and the default setup produced eighty unique completions.
+
+60
+00:04:25,983 --> 00:04:29,557
+With the authors’ own batch invariant kernels,
+
+61
+00:04:29,557 --> 00:04:34,321
+all one thousand completions were identical. That is one open model on
+
+62
+00:04:34,321 --> 00:04:38,789
+the authors’ setup, and it says nothing about any Azure deployment.
+
+63
+00:04:39,339 --> 00:04:43,037
+So settings reduce some variation and guarantee none.
+
+64
+00:04:43,037 --> 00:04:46,088
+Is a repeatable answer therefore a correct one?
+
+65
+00:04:48,388 --> 00:04:52,819
+Sameness alone proves little. Two words help us see why.
+
+66
+00:04:52,819 --> 00:04:58,027
+Consistency is how closely repeated answers agree with each other.
+
+67
+00:04:58,027 --> 00:05:01,578
+Accuracy is how close they are to the facts.
+
+68
+00:05:02,128 --> 00:05:05,106
+On a target, a tight cluster of shots away
+
+69
+00:05:05,106 --> 00:05:08,313
+from the bullseye is consistent and wrong.
+
+70
+00:05:08,313 --> 00:05:12,920
+A loose cluster around the bullseye varies, and its average is right.
+
+71
+00:05:13,470 --> 00:05:15,766
+Here is an illustrative table.
+
+72
+00:05:15,766 --> 00:05:20,738
+We ask a model five times to label a letter about a late delivery.
+
+73
+00:05:20,738 --> 00:05:25,761
+Five runs say Billing. Every run agrees, and every run is wrong.
+
+74
+00:05:26,311 --> 00:05:30,746
+A repeated wrong answer is more dangerous than a varying one,
+
+75
+00:05:30,746 --> 00:05:35,172
+because it looks reliable. Only facts we already know expose it.
+
+76
+00:05:35,722 --> 00:05:41,866
+To design for variation, we sample many runs of one request and judge
+
+77
+00:05:41,866 --> 00:05:47,644
+each against known facts. No single number of runs suits every task.
+
+78
+00:05:47,644 --> 00:05:49,676
+What exactly is a model call?
+
+79
+00:05:51,976 --> 00:05:54,740
+So we start with a precise baseline.
+
+80
+00:05:54,740 --> 00:05:58,569
+A comparison needs one fixed meaning for the word call.
+
+81
+00:05:59,119 --> 00:06:03,928
+A direct call is one request whose one response the application
+
+82
+00:06:03,928 --> 00:06:08,707
+uses as the answer. A real call may carry earlier messages
+
+83
+00:06:08,707 --> 00:06:13,202
+or tool definitions. We set those aside for this comparison.
+
+84
+00:06:13,752 --> 00:06:17,076
+We write that request with goal oriented prompting,
+
+85
+00:06:17,076 --> 00:06:21,882
+which means stating the goal, the context and what success looks like.
+
+86
+00:06:21,882 --> 00:06:25,238
+The application then uses the one result.
+
+87
+00:06:25,788 --> 00:06:31,251
+Our shared task is triage of one complaint letter. The input is
+
+88
+00:06:31,251 --> 00:06:36,029
+the letter. The evidence is the relevant policy text. The desired
+
+89
+00:06:36,029 --> 00:06:41,108
+outcome is a triaged letter and a reply drafted from that policy.
+
+90
+00:06:41,658 --> 00:06:45,870
+Microsoft’s Azure Architecture Center lists a direct call as
+
+91
+00:06:45,870 --> 00:06:49,594
+the least complex option, and Anthropic’s December twenty
+
+92
+00:06:49,594 --> 00:06:53,857
+twenty four guide advises the simplest solution that works.
+
+93
+00:06:53,857 --> 00:06:56,648
+What if the task needs several steps?
+
+94
+00:06:58,948 --> 00:07:02,351
+Then the engineer can arrange the steps in advance.
+
+95
+00:07:02,351 --> 00:07:04,226
+We keep the same complaint letter,
+
+96
+00:07:04,226 --> 00:07:09,207
+policy text and desired outcome, and change only the arrangement.
+
+97
+00:07:09,757 --> 00:07:13,484
+In a fixed workflow, the engineer writes the order.
+
+98
+00:07:13,484 --> 00:07:18,248
+The program classifies the letter, retrieves the policy passage,
+
+99
+00:07:18,248 --> 00:07:22,744
+then drafts the reply. The model is called at chosen steps.
+
+100
+00:07:23,294 --> 00:07:26,659
+Microsoft’s Agent Framework guidance frames the choice between
+
+101
+00:07:26,659 --> 00:07:31,547
+a workflow and an agent as one question: who should decide what
+
+102
+00:07:31,547 --> 00:07:36,047
+happens next. The Azure Architecture Center describes sequential
+
+103
+00:07:36,047 --> 00:07:40,655
+orchestration with the next step fixed as part of the workflow.
+
+104
+00:07:41,205 --> 00:07:45,223
+A branch is written the same way. If the classifier marks the
+
+105
+00:07:45,223 --> 00:07:49,807
+letter as a legal threat, the program sends it to a person.
+
+106
+00:07:49,807 --> 00:07:52,760
+We chose that rule in advance, so we can test it.
+
+107
+00:07:53,310 --> 00:07:57,080
+What we gain is predictability and easier testing.
+
+108
+00:07:57,080 --> 00:08:00,829
+What we lose is flexibility, because a case nobody foresaw
+
+109
+00:08:00,829 --> 00:08:04,820
+has no path. What if the next step cannot be fixed?
+
+110
+00:08:07,120 --> 00:08:12,078
+If the engineer cannot fix the next step, the model has to choose it.
+
+111
+00:08:12,078 --> 00:08:16,991
+A model that chooses what happens next is an agent at first level.
+
+112
+00:08:17,541 --> 00:08:20,003
+Microsoft’s Agent Framework guidance,
+
+113
+00:08:20,003 --> 00:08:23,685
+updated in August twenty twenty six, says that in its agent
+
+114
+00:08:23,685 --> 00:08:29,546
+patterns the LLM decides what happens next. Its overview describes
+
+115
+00:08:29,546 --> 00:08:36,124
+agents that use LLMs to call tools and generate responses.
+
+116
+00:08:36,674 --> 00:08:40,442
+For the complaint letter, the model chooses an action,
+
+117
+00:08:40,442 --> 00:08:45,470
+such as searching the policy, observes the result, and chooses again.
+
+118
+00:08:45,470 --> 00:08:49,327
+It stops when it judges the goal met or a limit is reached.
+
+119
+00:08:49,877 --> 00:08:54,770
+Observation changes the choice. If the policy search finds nothing
+
+120
+00:08:54,770 --> 00:08:59,117
+that matches, the model asks a person instead of drafting.
+
+121
+00:08:59,117 --> 00:09:03,307
+The application sets its tools and what needs approval.
+
+122
+00:09:03,857 --> 00:09:07,070
+An agent needs a goal. With no fixed script,
+
+123
+00:09:07,070 --> 00:09:10,570
+the goal is how it decides the next step and when to stop.
+
+124
+00:09:10,570 --> 00:09:14,038
+More steps can mean more cost and variation.
+
+125
+00:09:14,588 --> 00:09:18,703
+More reasoning inside a call makes that call think longer.
+
+126
+00:09:18,703 --> 00:09:22,481
+The system is still no agent, as the model chooses no
+
+127
+00:09:22,481 --> 00:09:25,878
+action in a loop. How do we choose among the three?
+
+128
+00:09:28,178 --> 00:09:32,150
+Now the insurer enters, a mid size general insurer
+
+129
+00:09:32,150 --> 00:09:36,928
+whose chief operating officer says claims are too slow.
+
+130
+00:09:36,928 --> 00:09:39,465
+Three illustrative tasks follow.
+
+131
+00:09:40,015 --> 00:09:44,839
+We ask three questions of every task. Is the path known?
+
+132
+00:09:44,839 --> 00:09:49,446
+How much variation is acceptable? What does a wrong step cost?
+
+133
+00:09:49,996 --> 00:09:54,763
+First, summarise complaint letters. The path is known,
+
+134
+00:09:54,763 --> 00:09:59,681
+some variation is acceptable and a wrong summary is caught on review,
+
+135
+00:09:59,681 --> 00:10:01,385
+so one call is enough.
+
+136
+00:10:01,935 --> 00:10:06,884
+Second, route and check a claim form. The path is known,
+
+137
+00:10:06,884 --> 00:10:11,411
+little variation is acceptable and a wrong route is costly,
+
+138
+00:10:11,411 --> 00:10:15,115
+so a fixed workflow with a person at the branch fits.
+
+139
+00:10:15,665 --> 00:10:19,767
+Third, investigate a delay. The steps depend on what each record
+
+140
+00:10:19,767 --> 00:10:25,378
+shows, so no path can be written in advance. A wrong step costs more.
+
+141
+00:10:25,378 --> 00:10:30,915
+An agent may fit, with limits, approvals and a route to a person.
+
+142
+00:10:31,465 --> 00:10:35,303
+Each row starts with one call and moves up only when a
+
+143
+00:10:35,303 --> 00:10:39,081
+stated need requires it. Microsoft says that if prompt
+
+144
+00:10:39,081 --> 00:10:43,288
+engineering can solve the problem, an agent is not needed.

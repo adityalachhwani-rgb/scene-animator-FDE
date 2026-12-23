@@ -1,0 +1,579 @@
+1
+00:00:00,800 --> 00:00:03,439
+A system that chooses its own next step
+
+2
+00:00:03,439 --> 00:00:06,703
+has to settle three things before it acts.
+
+3
+00:00:06,703 --> 00:00:11,726
+If our prompt leaves them open, the system settles them itself.
+
+4
+00:00:12,276 --> 00:00:16,532
+The first is the output decision the work is for, meaning what
+
+5
+00:00:16,532 --> 00:00:21,100
+someone will do with the answer, such as approve or escalate.
+
+6
+00:00:21,100 --> 00:00:24,859
+Naming it tells the system what the work must end in.
+
+7
+00:00:25,409 --> 00:00:29,053
+The second is the context the system may use,
+
+8
+00:00:29,053 --> 00:00:32,983
+meaning which material is allowed and which is out of bounds.
+
+9
+00:00:32,983 --> 00:00:37,146
+Without that boundary, we cannot trace where an answer came from.
+
+10
+00:00:37,696 --> 00:00:40,325
+The third is how we tell the work is done.
+
+11
+00:00:40,325 --> 00:00:45,006
+Without a finish test, the system stops when the text feels finished,
+
+12
+00:00:45,006 --> 00:00:48,237
+and a feeling is easy to mistake for a result.
+
+13
+00:00:48,787 --> 00:00:54,223
+We call these Goal, Context and Success, written GCS.
+
+14
+00:00:54,223 --> 00:00:58,597
+It is the program’s own framework and no industry standard.
+
+15
+00:00:58,597 --> 00:01:02,064
+So why does a system that chooses its own steps need them?
+
+16
+00:01:04,364 --> 00:01:09,240
+An agent is a system that plans and acts through tools across several
+
+17
+00:01:09,240 --> 00:01:13,961
+steps. Microsoft’s Agent Framework workflow guidance says that in
+
+18
+00:01:13,961 --> 00:01:18,776
+its agent patterns the language model decides what happens next.
+
+19
+00:01:19,326 --> 00:01:21,233
+An agent works in a loop.
+
+20
+00:01:21,233 --> 00:01:26,150
+It observes, decides, acts and checks the result against its goal.
+
+21
+00:01:26,150 --> 00:01:29,646
+Without a goal, the check has nothing to compare with.
+
+22
+00:01:30,196 --> 00:01:34,575
+Take one generic case. The agent needs a policy document
+
+23
+00:01:34,575 --> 00:01:38,866
+and cannot find it. It can search again, ask a person,
+
+24
+00:01:38,866 --> 00:01:42,848
+stop and escalate, or answer from general knowledge.
+
+25
+00:01:43,398 --> 00:01:46,431
+The goal says which decision the answer serves,
+
+26
+00:01:46,431 --> 00:01:50,639
+the context rules out general knowledge, and the success test
+
+27
+00:01:50,639 --> 00:01:54,708
+calls an unsupported answer unfinished. These steer the agent
+
+28
+00:01:54,708 --> 00:01:59,371
+to the first three actions and only discourage the fourth.
+
+29
+00:01:59,921 --> 00:02:03,174
+A preprint titled What Prompts Don’t Say,
+
+30
+00:02:03,174 --> 00:02:07,593
+third version April twenty twenty six, reports underspecified prompts
+
+31
+00:02:07,593 --> 00:02:12,912
+were about twice as likely to regress across model or prompt changes.
+
+32
+00:02:12,912 --> 00:02:17,246
+A February twenty twenty six preprint found more variance with
+
+33
+00:02:17,246 --> 00:02:23,476
+underspecified classification prompts. Neither tests GCS.
+
+34
+00:02:24,026 --> 00:02:28,406
+So the three statements give the loop something to check against.
+
+35
+00:02:28,406 --> 00:02:31,594
+What does each heading ask a prompt to say?
+
+36
+00:02:33,894 --> 00:02:38,158
+We have said that three statements matter. Each heading answers
+
+37
+00:02:38,158 --> 00:02:42,515
+one question that the system would otherwise answer by itself.
+
+38
+00:02:43,065 --> 00:02:47,138
+Goal answers what outcome we want. Context answers what material
+
+39
+00:02:47,138 --> 00:02:51,444
+may be used. Success answers how we will judge the result.
+
+40
+00:02:51,444 --> 00:02:54,162
+Each answer goes into the prompt in writing.
+
+41
+00:02:54,712 --> 00:02:57,966
+Other guides ask for similar things.
+
+42
+00:02:57,966 --> 00:03:03,536
+Google’s Gemini API prompt design guide, updated October
+
+43
+00:03:03,536 --> 00:03:07,841
+twenty twenty six, advises making the instruction explicit,
+
+44
+00:03:07,841 --> 00:03:12,378
+giving relevant input, and specifying constraints and format.
+
+45
+00:03:12,928 --> 00:03:16,044
+Anthropic’s prompt engineering documentation,
+
+46
+00:03:16,044 --> 00:03:20,558
+which carries no date, lists clear success criteria and ways
+
+47
+00:03:20,558 --> 00:03:24,738
+to test against them as prerequisites for prompt engineering.
+
+48
+00:03:24,738 --> 00:03:28,484
+So each heading matches something guides already ask for.
+
+49
+00:03:29,034 --> 00:03:33,011
+The first heading needs the most care, because a vague goal
+
+50
+00:03:33,011 --> 00:03:37,198
+weakens everything after it. So what makes a goal usable?
+
+51
+00:03:39,498 --> 00:03:44,817
+A usable goal comes first, because Context and Success both depend on
+
+52
+00:03:44,817 --> 00:03:50,424
+it. A goal has three parts, and one sentence should carry all of them.
+
+53
+00:03:50,974 --> 00:03:55,506
+The first part is one outcome with a purpose and an audience,
+
+54
+00:03:55,506 --> 00:03:59,298
+for example a short answer for a support lead deciding
+
+55
+00:03:59,298 --> 00:04:03,307
+whether to escalate. The purpose says what the answer is for.
+
+56
+00:04:03,857 --> 00:04:09,029
+The second part is constraints. A constraint says what to avoid,
+
+57
+00:04:09,029 --> 00:04:13,391
+such as legal advice, or an answer longer than five sentences.
+
+58
+00:04:13,391 --> 00:04:17,135
+Constraints keep the answer inside what the client accepts.
+
+59
+00:04:17,685 --> 00:04:21,760
+The third part is the sources and a when unsure rule.
+
+60
+00:04:21,760 --> 00:04:25,745
+Microsoft’s advanced prompt engineering guide for Foundry,
+
+61
+00:04:25,745 --> 00:04:30,218
+May twenty twenty six, and Google’s Gemini guide both say to tie
+
+62
+00:04:30,218 --> 00:04:35,949
+factual tasks to supplied context and set a clear when unsure policy.
+
+63
+00:04:36,499 --> 00:04:39,601
+Naming the allowed sources gives the model a permitted
+
+64
+00:04:39,601 --> 00:04:43,587
+answer when they hold no answer, which is not found.
+
+65
+00:04:43,587 --> 00:04:47,170
+That beats a guess. So how much context should we add?
+
+66
+00:04:49,470 --> 00:04:52,178
+Once the goal and sources are named,
+
+67
+00:04:52,178 --> 00:04:54,998
+we are tempted to add everything that might help.
+
+68
+00:04:54,998 --> 00:05:00,021
+Context needs a test, because each item has to earn its place.
+
+69
+00:05:00,571 --> 00:05:05,076
+The test is one question per item. What decision does this help?
+
+70
+00:05:05,076 --> 00:05:09,932
+If the answer is none, the item stays out. If it helps, it goes in.
+
+71
+00:05:10,482 --> 00:05:15,931
+The reason is cost. Context sits in the window and is billed as input,
+
+72
+00:05:15,931 --> 00:05:19,528
+so each item takes room and money.
+
+73
+00:05:19,528 --> 00:05:24,107
+Cluttered context can also make it harder to use what matters.
+
+74
+00:05:24,657 --> 00:05:30,829
+Picture a pile with a policy section, a glossary, a full email thread,
+
+75
+00:05:30,829 --> 00:05:35,314
+last year’s report and a style guide. Only the policy section
+
+76
+00:05:35,314 --> 00:05:39,754
+and the question carry a purpose tag, so only those pass.
+
+77
+00:05:40,304 --> 00:05:44,739
+A longer prompt is therefore no better a prompt. A shorter one is
+
+78
+00:05:44,739 --> 00:05:48,598
+easier to check. How will we check the work when it comes back?
+
+79
+00:05:50,898 --> 00:05:54,717
+The last heading decides whether the work can be judged at all.
+
+80
+00:05:54,717 --> 00:05:57,717
+Success criteria are checks on the output
+
+81
+00:05:57,717 --> 00:06:00,227
+that we write before we send the prompt.
+
+82
+00:06:00,777 --> 00:06:03,781
+They differ from the client’s acceptance criteria.
+
+83
+00:06:03,781 --> 00:06:08,587
+Acceptance criteria say when the client accepts the delivered system.
+
+84
+00:06:08,587 --> 00:06:13,616
+Success criteria say when one output is good enough to use,
+
+85
+00:06:13,616 --> 00:06:16,221
+and they let us evaluate the output later.
+
+86
+00:06:16,771 --> 00:06:21,623
+A criterion that cannot be checked cannot guide a model or a reviewer.
+
+87
+00:06:21,623 --> 00:06:23,998
+Good ones include the output format
+
+88
+00:06:23,998 --> 00:06:26,480
+and an allowed answer of not found.
+
+89
+00:06:27,030 --> 00:06:32,534
+A weak criterion says be accurate. The rewrite says give one figure,
+
+90
+00:06:32,534 --> 00:06:37,644
+quote its source sentence, and say not found if no passage states it.
+
+91
+00:06:37,644 --> 00:06:39,544
+Each can be ticked on the output.
+
+92
+00:06:40,094 --> 00:06:44,681
+OpenAI’s prompt engineering guide, which carries no date,
+
+93
+00:06:44,681 --> 00:06:49,154
+warns that model snapshots can respond differently to the same prompt.
+
+94
+00:06:49,154 --> 00:06:52,778
+Written checks show when an answer shifts.
+
+95
+00:06:52,778 --> 00:06:55,906
+What does all this look like on one task held constant?
+
+96
+00:06:58,206 --> 00:07:02,748
+Now the same discipline on an insurer. The client is a mid size
+
+97
+00:07:02,748 --> 00:07:07,374
+general insurer whose chief operating officer says claims are
+
+98
+00:07:07,374 --> 00:07:12,952
+too slow. Everything here is illustrative, and we claim no run.
+
+99
+00:07:13,502 --> 00:07:17,423
+We hold the task and the sources constant. The question is
+
+100
+00:07:17,423 --> 00:07:21,978
+the target time to first contact after a claim is reported.
+
+101
+00:07:21,978 --> 00:07:26,438
+The paperwork is the process notes and the complaint summaries.
+
+102
+00:07:26,438 --> 00:07:29,029
+A target time appears in neither.
+
+103
+00:07:29,579 --> 00:07:34,681
+The plain prompt says: tell me the target time to first contact, using
+
+104
+00:07:34,681 --> 00:07:39,487
+our documents. It leaves open what happens when the target is missing.
+
+105
+00:07:39,487 --> 00:07:43,538
+The system may guess, use general knowledge or stop.
+
+106
+00:07:44,088 --> 00:07:49,674
+The GCS prompt states a goal, one figure with its source passage.
+
+107
+00:07:49,674 --> 00:07:54,925
+Its context is those two documents only. Its success test is the
+
+108
+00:07:54,925 --> 00:07:59,635
+figure and a quote, or not found with the missing document named.
+
+109
+00:07:59,635 --> 00:08:02,629
+So the next action is to report not found.
+
+110
+00:08:03,179 --> 00:08:07,462
+We compared what each prompt specifies, and ran neither.
+
+111
+00:08:07,462 --> 00:08:11,734
+Is anything left to chance once the prompt is this clear?
+
+112
+00:08:14,034 --> 00:08:16,340
+Quite a lot is left to chance.
+
+113
+00:08:16,340 --> 00:08:20,946
+A prompt is written guidance, and other things shape a run too.
+
+114
+00:08:21,496 --> 00:08:25,028
+Microsoft’s advanced prompt engineering documentation,
+
+115
+00:08:25,028 --> 00:08:28,653
+May twenty twenty six, says a system message influences
+
+116
+00:08:28,653 --> 00:08:32,431
+the model and does not guarantee compliance.
+
+117
+00:08:32,431 --> 00:08:36,066
+So prompt instructions are probabilistic guidance.
+
+118
+00:08:36,616 --> 00:08:40,300
+Explicit policies, tool results, budgets,
+
+119
+00:08:40,300 --> 00:08:43,773
+stop rules and approvals also govern a run.
+
+120
+00:08:43,773 --> 00:08:48,463
+A tool result can change the next step, and a budget can end the run.
+
+121
+00:08:49,013 --> 00:08:53,463
+Take an agent that searches a document store and sends replies.
+
+122
+00:08:53,463 --> 00:08:58,435
+Its permissions are set in code: the store only, and replies behind
+
+123
+00:08:58,435 --> 00:09:03,893
+an approval step. Microsoft’s least privilege guidance for AI agents,
+
+124
+00:09:03,893 --> 00:09:08,100
+November twenty twenty six, recommends allowing only the tools and
+
+125
+00:09:08,100 --> 00:09:13,055
+actions needed and verifying authorization downstream on each call.
+
+126
+00:09:13,605 --> 00:09:18,080
+Instructions guide and the application checks access, which is
+
+127
+00:09:18,080 --> 00:09:22,831
+our own synthesis of the two pages. A missing mandatory approval
+
+128
+00:09:22,831 --> 00:09:27,418
+stops the action whatever the prompt says. So what do we decide?
+
+129
+00:09:29,718 --> 00:09:36,079
+The decision has three parts. We write the GCS prompt before sending,
+
+130
+00:09:36,079 --> 00:09:39,371
+we check it against its own success criteria,
+
+131
+00:09:39,371 --> 00:09:42,450
+and we decide what the application enforces.
+
+132
+00:09:43,000 --> 00:09:45,546
+Writing first matters because a prompt written
+
+133
+00:09:45,546 --> 00:09:49,768
+afterwards tends to describe the output we already have.
+
+134
+00:09:49,768 --> 00:09:53,268
+Checking matters because a criterion we cannot tick
+
+135
+00:09:53,268 --> 00:09:56,569
+against the prompt cannot be ticked against the answer.
+
+136
+00:09:57,119 --> 00:10:00,179
+For the insurer, the illustrative first contact
+
+137
+00:10:00,179 --> 00:10:03,346
+prompt would be written and checked for its figure,
+
+138
+00:10:03,346 --> 00:10:08,036
+its quote and its not found option. Only then is anything sent.
+
+139
+00:10:08,586 --> 00:10:12,131
+Some vocabulary prepares us for later work.
+
+140
+00:10:12,131 --> 00:10:17,424
+Microsoft Foundry is the current name, and Azure AI Studio and Azure
+
+141
+00:10:17,424 --> 00:10:22,076
+AI Foundry are earlier names. Microsoft’s September twenty twenty
+
+142
+00:10:22,076 --> 00:10:27,294
+six overview describes a single Foundry resource with projects.
+
+143
+00:10:27,844 --> 00:10:32,501
+A project holds our work, a deployment is a named model our code can
+
+144
+00:10:32,501 --> 00:10:37,223
+call, and a model call is one request to it. We write and check the
+
+145
+00:10:37,223 --> 00:10:42,214
+prompt, send it that way, and the application enforces the rest.

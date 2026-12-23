@@ -1,0 +1,13 @@
+OUTRO: Key Takeaways, Client Discovery: From a Vague Brief to the Right Questions
+FIRST DRAFT, not approved.
+
+On screen:
+  1. A request is a start: Only records or measurements show that a problem exists.
+  2. Four question types: Open, probing, quantifying and confirming, asked wide to narrow.
+  3. Record three things: Write down what is known, assumed and unknown.
+  4. Unknowns become requests: Each unknown becomes a named request for evidence.
+  Right side: One line request -> Evidence requests
+
+Voice-over:
+
+A client request describes a wish, and only evidence shows a problem. Four kinds of question do different jobs, and we ask them from wide to narrow. We write down what is known, assumed and unknown, and each unknown becomes a named request for evidence. Discovery starts from a one line request, and it ends with a list of evidence requests. So we know what to ask for next, and from whom.

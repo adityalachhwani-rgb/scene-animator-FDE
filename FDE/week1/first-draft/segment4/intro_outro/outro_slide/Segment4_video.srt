@@ -1,0 +1,43 @@
+1
+00:00:00,800 --> 00:00:05,796
+A client statement is an observation, a report or an assumption,
+
+2
+00:00:06,046 --> 00:00:07,962
+and we keep the three apart.
+
+3
+00:00:08,512 --> 00:00:12,387
+One symptom can sit in front of several suspected causes,
+
+4
+00:00:12,637 --> 00:00:14,873
+so we keep the candidates open.
+
+5
+00:00:15,423 --> 00:00:18,993
+A hypothesis names its comparable records,
+
+6
+00:00:19,243 --> 00:00:21,479
+and the findings that would weaken it.
+
+7
+00:00:22,029 --> 00:00:26,890
+We record confidence, open questions and who verifies.
+
+8
+00:00:27,440 --> 00:00:29,398
+This works on a slow service,
+
+9
+00:00:29,648 --> 00:00:31,648
+and on any client problem.
+
+10
+00:00:32,198 --> 00:00:35,976
+We bring a hypothesis, the evidence still needed,
+
+11
+00:00:36,226 --> 00:00:38,880
+and open questions to the next meeting.

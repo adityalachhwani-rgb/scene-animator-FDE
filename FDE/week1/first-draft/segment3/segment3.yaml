@@ -1,0 +1,396 @@
+# First draft, not approved. Generated from authored cues; edit narration and cues together.
+profile: fde
+module: Week 1
+segment: 3
+title: 'Client Discovery: From a Vague Brief to the Right Questions'
+description: 'Week 1, Video 3 (first draft, not approved): how a one line client request becomes a discovery conversation, covering requested solution versus evidenced problem, vague briefs, stakeholders, the executive sponsor
+  interview, four question types, sequencing, a worked illustrative application, the known assumed unknown record, and evidence requests.'
+topic: 'Client discovery: vague client briefs; the executive sponsor interview; discovery question types'
+learning_outcomes:
+- Distinguish a requested solution from an evidenced business problem
+- Prepare a discovery conversation from a one line brief using the four question types in order
+- Record what is known, assumed and unknown and turn unknowns into evidence requests
+narration_schema: fde-narration-1
+voice_notes:
+- A good teacher talking to one person beside them. Calm, unhurried, conversational.
+- Numbers are spelled out as spoken. Read COO as C O O and IIBA as I I B A.
+pronounce:
+  COO: C O O
+  IIBA: I I B A
+  IIBA's: I I B A's
+  quantifying: quantifying
+  probing: probing
+  Foundry: Foundry
+motif: request
+slides:
+- layout: flow
+  scene_id: s01
+  title: A requested solution is not an evidenced problem
+  tagline: A request on one side, evidence on the other
+  learning_point: A request names a solution; only evidence shows a business problem, so discovery asks for evidence.
+  example_or_motif: two cards and the evidence gap
+  narration: Clients usually arrive with a request. The danger is that we build exactly what was asked for while the problem behind it stays untouched. A request alone cannot show whether a problem exists. A requested solution
+    is what the client asks us to build or change, such as a new tool. An evidenced business problem is a gap between what happens now and what is needed, supported by records or measurements. A request often arrives dressed
+    as a problem. The test is whether a record or a measurement shows the gap. Where none does, we hold a request that still needs evidence. Discovery is the work of finding out which is which. As a Forward Deployed Engineer,
+    we do that before anything is built, because only evidence shows how big a problem is. A request left at that is missing things. What are they?
+  cues:
+  - id: s01-c1
+    move: ground
+    text: Clients usually arrive with a request. The danger is that we build exactly what was asked for while the problem behind it stays untouched. A request alone cannot show whether a problem exists.
+    dur: 14.1
+    beat: A Request pill leads by an arrow to a Build pill; a dashed Problem pill with a warning mark stays untouched beside it
+    anchor: build exactly what was asked for
+  - id: s01-c2
+    move: deliver
+    text: A requested solution is what the client asks us to build or change, such as a new tool. An evidenced business problem is a gap between what happens now and what is needed, supported by records or measurements.
+    dur: 16.2
+    beat: Two cards appear, Requested solution and Evidenced business problem, the second with Records and Measurements tags
+    anchor: An evidenced business problem
+  - id: s01-c3
+    move: show
+    text: A request often arrives dressed as a problem. The test is whether a record or a measurement shows the gap. Where none does, we hold a request that still needs evidence.
+    dur: 13.3
+    beat: A Looks like a problem tag sits on the left card; a gap bracket between the cards is marked No evidence yet
+    anchor: dressed as a problem
+  - id: s01-c4
+    move: follow
+    text: Discovery is the work of finding out which is which. As a Forward Deployed Engineer, we do that before anything is built, because only evidence shows how big a problem is. A request left at that is missing things.
+      What are they?
+    dur: 17.8
+    beat: A Discovery pill with an arrow fills the gap and points at the problem card, then a question mark rises
+    anchor: Forward Deployed Engineer
+  sources:
+  - claim: Conceptual and illustrative statements; the one sourced statement is V3-C3 in the claim records
+    refs:
+    - research-brief-gemini
+- layout: flow
+  scene_id: s02
+  title: What a vague brief leaves out
+  tagline: Five gaps in a one line request
+  learning_point: A vague brief typically leaves out outcome, measure, scope, owner and constraints, and each gap blocks a later decision.
+  example_or_motif: empty brief form
+  narration: A vague client request is usually one line, written by someone who knows the business well and assumes the rest is obvious. Each thing it leaves out blocks a decision we must make later. Five gaps are common in
+    working practice. The outcome is missing when no one says what should change. The measure is missing when nothing says how we would know. Scope is missing when no one says what is included. The owner is missing when no
+    one is named to confirm the result. Constraints are missing when budget, time and rules go unmentioned. Without a measure we cannot judge success. Take a generic request, make our reporting faster. All five fields stay
+    empty. This list is working practice from the program, a checklist for any client request. Those pieces are held by people. Who holds each one?
+  cues:
+  - id: s02-c1
+    move: ground
+    text: A vague client request is usually one line, written by someone who knows the business well and assumes the rest is obvious. Each thing it leaves out blocks a decision we must make later.
+    dur: 14.5
+    beat: A form appears holding one filled line labelled The brief, with empty fields beneath it
+    anchor: blocks a decision we must make later
+  - id: s02-c2
+    move: deliver
+    text: Five gaps are common in working practice. The outcome is missing when no one says what should change. The measure is missing when nothing says how we would know. Scope is missing when no one says what is included.
+    dur: 16.6
+    beat: The Outcome, Measure and Scope fields appear one by one as empty boxes
+    anchor: Five gaps are common
+  - id: s02-c3
+    move: deliver
+    text: The owner is missing when no one is named to confirm the result. Constraints are missing when budget, time and rules go unmentioned. Without a measure we cannot judge success.
+    dur: 12.8
+    beat: Owner and Constraints fields appear; a stop mark falls on Measure and on Owner with short consequences
+    anchor: The owner is missing
+  - id: s02-c4
+    move: follow
+    text: Take a generic request, make our reporting faster. All five fields stay empty. This list is working practice from the program, a checklist for any client request. Those pieces are held by people. Who holds each one?
+    dur: 15.8
+    beat: The one line becomes Make our reporting faster with all five fields empty, then five question marks point outwards
+    anchor: generic request
+  sources:
+  - claim: Conceptual and illustrative statements; the one sourced statement is V3-C3 in the claim records
+    refs:
+    - research-brief-gemini
+- layout: flow
+  scene_id: s03
+  title: Who holds which expectation
+  tagline: Three roles, three views of one service
+  learning_point: Stakeholders see different parts of a process, so their expectations differ and no single view is complete.
+  example_or_motif: three roles around a service
+  narration: 'The missing pieces are held by different people, and each sees only part of the work. So no single conversation fills the whole request. A stakeholder is anyone affected by the result or able to affect it. For
+    a service we can separate three groups: the sponsor who funds it and answers for it, the people who do the work, and those who use the result. The sponsor sees cost and outcome. The people doing the work see the steps
+    and the workarounds. The users see what it is like to wait or to be helped. Their expectations differ because their views differ, and many are never said aloud. Differing expectations are normal and are no sign that anyone
+    has failed. Our job is to bring them out early. One of these three can open the door to the others. What is special about the executive sponsor?'
+  cues:
+  - id: s03-c1
+    move: ground
+    text: The missing pieces are held by different people, and each sees only part of the work. So no single conversation fills the whole request.
+    dur: 10.3
+    beat: A central Service box appears and three empty seats form around it
+    anchor: held by different people
+  - id: s03-c2
+    move: deliver
+    text: 'A stakeholder is anyone affected by the result or able to affect it. For a service we can separate three groups: the sponsor who funds it and answers for it, the people who do the work, and those who use the result.'
+    dur: 17.8
+    beat: The Sponsor, Does the work and Uses the result roles appear around the service one at a time
+    anchor: A stakeholder is anyone
+  - id: s03-c3
+    move: show
+    text: The sponsor sees cost and outcome. The people doing the work see the steps and the workarounds. The users see what it is like to wait or to be helped. Their expectations differ because their views differ, and many
+      are never said aloud.
+    dur: 18.3
+    beat: Each role gets a view cone toward the service with its own label, then dashed speech bubbles show unspoken expectations
+    anchor: The sponsor sees cost and outcome
+  - id: s03-c4
+    move: follow
+    text: Differing expectations are normal and are no sign that anyone has failed. Our job is to bring them out early. One of these three can open the door to the others. What is special about the executive sponsor?
+    dur: 16.2
+    beat: A Surface early arrow points at the bubbles; the Sponsor role is highlighted while the other two dim
+    anchor: What is special about the executive sponsor
+  sources:
+  - claim: Conceptual and illustrative statements; the one sourced statement is V3-C3 in the claim records
+    refs:
+    - research-brief-gemini
+- layout: flow
+  scene_id: s04
+  title: The executive sponsor interview
+  tagline: One sentence, many unknowns
+  learning_point: A sponsor interview is short and costly, so we prepare by listing what is known and unknown before we ask.
+  example_or_motif: one sentence at the centre
+  narration: The executive sponsor is the senior person who owns the goal and the budget for the work. That person's time is scarce, so the interview is short and costly, and we arrive prepared. A sponsor typically knows the
+    aims, the pressure behind the request, the constraints and who else to ask. A sponsor typically knows less about process detail, which sits with the people doing the work. So we use it to learn aims and to be pointed onward.
+    Preparation has three steps. We read what already exists. We list what is known and unknown. Then we plan the questions that would fill the unknowns, in a deliberate order. Consider an illustrative case, a mid size general
+    insurer. Its chief operating officer, the COO, says that claims are too slow. That one sentence is all we are given, and the rest is unknown. What kinds of question would fill it in?
+  cues:
+  - id: s04-c1
+    move: ground
+    text: The executive sponsor is the senior person who owns the goal and the budget for the work. That person's time is scarce, so the interview is short and costly, and we arrive prepared.
+    dur: 14.1
+    beat: A Sponsor figure appears with a small clock marked Short and costly
+    anchor: The executive sponsor is the senior person
+  - id: s04-c2
+    move: deliver
+    text: A sponsor typically knows the aims, the pressure behind the request, the constraints and who else to ask. A sponsor typically knows less about process detail, which sits with the people doing the work. So we use
+      it to learn aims and to be pointed onward.
+    dur: 19.5
+    beat: 'Two lists beside the Sponsor: Typically knows (aims, pressure, constraints, who to ask) and Typically knows less (process detail)'
+    anchor: typically knows the aims
+  - id: s04-c3
+    move: show
+    text: Preparation has three steps. We read what already exists. We list what is known and unknown. Then we plan the questions that would fill the unknowns, in a deliberate order.
+    dur: 12.8
+    beat: 'Three numbered steps appear in turn: Read, List, Plan'
+    anchor: Preparation has three steps
+  - id: s04-c4
+    move: follow
+    text: Consider an illustrative case, a mid size general insurer. Its chief operating officer, the COO, says that claims are too slow. That one sentence is all we are given, and the rest is unknown. What kinds of question
+      would fill it in?
+    dur: 17.8
+    beat: The COO sentence sits at the centre; unknown tags (outcome, measure, scope, owner, constraints, process) radiate from it, then four empty question bubbles appear
+    anchor: claims are too slow
+  sources:
+  - claim: Conceptual and illustrative statements; the one sourced statement is V3-C3 in the claim records
+    refs:
+    - research-brief-gemini
+- layout: flow
+  scene_id: s05
+  title: Four kinds of question
+  tagline: Widen, deepen, size and check
+  learning_point: 'Open, probing, quantifying and confirming questions each have a job: widen, deepen, size, check.'
+  example_or_motif: four question cards
+  narration: An unprepared interview collects whatever the person happens to say. A prepared one chooses each question for the answer it should return. So we need a small set of question types, each with its own job. A secondary
+    copy of the IIBA business analysis guide, version three, from two thousand fifteen, is reported to group interview questions as open ended, closed ended and probing. The program uses four types of its own, a teaching framework.
+    An open question widens what we know, such as, how does this work today. A probing question deepens one answer, such as, what happens just before that step. A quantifying question sizes it, such as, how many a week. A
+    confirming question checks our understanding, such as, so is this what you meant. Each type fits a purpose, and a confirming question suits checking because it invites a yes or a no. In what order should we ask all four?
+  cues:
+  - id: s05-c1
+    move: ground
+    text: An unprepared interview collects whatever the person happens to say. A prepared one chooses each question for the answer it should return. So we need a small set of question types, each with its own job.
+    dur: 15.3
+    beat: Four empty cards slot into a row under the heading Question types
+    anchor: each with its own job
+  - id: s05-c2
+    move: deliver
+    text: A secondary copy of the IIBA business analysis guide, version three, from two thousand fifteen, is reported to group interview questions as open ended, closed ended and probing. The program uses four types of its
+      own, a teaching framework.
+    dur: 16.6
+    beat: A source tag names the IIBA guide, 2015, secondary copy; a program framework tag marks the four types as the program's own
+    anchor: is reported to group interview questions
+  - id: s05-c3
+    move: show
+    text: An open question widens what we know, such as, how does this work today. A probing question deepens one answer, such as, what happens just before that step. A quantifying question sizes it, such as, how many a week.
+      A confirming question checks our understanding, such as, so is this what you meant.
+    dur: 22.4
+    beat: 'The four cards fill in turn: Open (Widen), Probing (Deepen), Quantifying (Size), Confirming (Check), each with a generic example'
+    anchor: An open question widens
+  - id: s05-c4
+    move: follow
+    text: Each type fits a purpose, and a confirming question suits checking because it invites a yes or a no. In what order should we ask all four?
+    dur: 11.6
+    beat: The four cards slide into a row with numbered gaps between them
+    anchor: In what order should we ask all four
+  sources:
+  - claim: Conceptual and illustrative statements; the one sourced statement is V3-C3 in the claim records
+    refs:
+    - research-brief-gemini
+- layout: flow
+  scene_id: s06
+  title: Sequencing the conversation
+  tagline: From wide to narrow
+  learning_point: 'Open, probe, quantify, confirm: a funnel from wide to narrow, with neutral questions and examples.'
+  example_or_motif: funnel
+  narration: The same four questions can produce very different results depending on their order. Starting narrow can lock the sponsor into our own assumptions before we have heard theirs. So we move from wide to narrow. We
+    open to widen, probe to deepen, quantify to size, and confirm to check. Fewer questions, well ordered, return more than a long list asked at random. Three habits help throughout. We ask for an example whenever an answer
+    stays abstract. We note who could contradict what we were told. We avoid leading questions, because a leading question such as, the approval step causes the delays, doesn't it, returns the answer we expected. A neutral
+    one asks where the waiting happens. We now have the types and the order. What does this look like on a real sentence?
+  cues:
+  - id: s06-c1
+    move: ground
+    text: The same four questions can produce very different results depending on their order. Starting narrow can lock the sponsor into our own assumptions before we have heard theirs.
+    dur: 12.0
+    beat: A wide empty funnel outline appears with a warning mark at its narrow end labelled Our assumptions
+    anchor: depending on their order
+  - id: s06-c2
+    move: deliver
+    text: So we move from wide to narrow. We open to widen, probe to deepen, quantify to size, and confirm to check. Fewer questions, well ordered, return more than a long list asked at random.
+    dur: 14.5
+    beat: The four types drop into the funnel in order, one band each, from Open at the top to Confirm at the bottom
+    anchor: We open to widen
+  - id: s06-c3
+    move: show
+    text: Three habits help throughout. We ask for an example whenever an answer stays abstract. We note who could contradict what we were told. We avoid leading questions, because a leading question such as, the approval
+      step causes the delays, doesn't it, returns the answer we expected. A neutral one asks where the waiting happens.
+    dur: 22.8
+    beat: Three habit chips appear beside the funnel; a Leading bubble (stop mark) and a Neutral bubble (tick) are compared
+    anchor: Three habits help throughout
+  - id: s06-c4
+    move: follow
+    text: We now have the types and the order. What does this look like on a real sentence?
+    dur: 7.4
+    beat: The funnel dims and a blank quote bubble appears on the right
+    anchor: What does this look like
+  sources:
+  - claim: Conceptual and illustrative statements; the one sourced statement is V3-C3 in the claim records
+    refs:
+    - research-brief-gemini
+- layout: flow
+  scene_id: s07
+  title: 'Worked application: the COO''s sentence'
+  tagline: Illustrative answers to four questions
+  learning_point: Applying the four types to one sentence shows how each illustrative answer changes the next evidence request.
+  example_or_motif: dialogue and board
+  narration: Now we apply the types to the one sentence we have, that claims are too slow. Every answer we hear is illustrative, invented to show the method, and the screen marks each one that way. An interview answer is an
+    account, so its value lies in what it makes us ask for next. We ask the four types in order and watch what each answer adds to the board of requests. An open question, how does a claim move through the company today. Illustrative
+    answer, claims wait for an assessor. A probing question, what happens while a claim waits. Illustrative answer, it sits in a queue. So we request the times recorded at that step. A quantifying question, how many claims
+    wait, and for how long. Illustrative answer, about one in four, for roughly a week. A confirming question, so is the wait where time is lost. Illustrative answer, mostly yes. These leave the real figures open. We now hold
+    a mix of told statements and open items. How do we keep them straight?
+  cues:
+  - id: s07-c1
+    move: ground
+    text: Now we apply the types to the one sentence we have, that claims are too slow. Every answer we hear is illustrative, invented to show the method, and the screen marks each one that way.
+    dur: 14.9
+    beat: The COO sentence appears at the top; a dashed Illustrative tag marks the dialogue panel and an empty request board waits at the right
+    anchor: Every answer we hear
+  - id: s07-c2
+    move: deliver
+    text: An interview answer is an account, so its value lies in what it makes us ask for next. We ask the four types in order and watch what each answer adds to the board of requests.
+    dur: 15.3
+    beat: A board titled Next evidence to ask for appears on the right, empty, with an arrow from the dialogue to it
+    anchor: watch what each answer adds
+  - id: s07-c3
+    move: show
+    text: An open question, how does a claim move through the company today. Illustrative answer, claims wait for an assessor. A probing question, what happens while a claim waits. Illustrative answer, it sits in a queue.
+      So we request the times recorded at that step.
+    dur: 18.7
+    beat: 'Open and Probing questions with illustrative answers appear; the board gains Request: recorded times at the waiting step'
+    anchor: An open question
+  - id: s07-c4
+    move: show
+    text: A quantifying question, how many claims wait, and for how long. Illustrative answer, about one in four, for roughly a week. A confirming question, so is the wait where time is lost. Illustrative answer, mostly yes.
+      These leave the real figures open.
+    dur: 17.8
+    beat: 'Quantifying and Confirming questions with illustrative answers appear; the board gains Open: what do the records say and Open: who else to ask'
+    anchor: A quantifying question
+  - id: s07-c5
+    move: follow
+    text: We now hold a mix of told statements and open items. How do we keep them straight?
+    dur: 7.4
+    beat: The dialogue dims and the board items shuffle loose as unsorted chips
+    anchor: How do we keep them straight
+  sources:
+  - claim: Conceptual and illustrative statements; the one sourced statement is V3-C3 in the claim records
+    refs:
+    - research-brief-gemini
+- layout: flow
+  scene_id: s08
+  title: Recording what is known, assumed and unknown
+  tagline: Three columns and an owner
+  learning_point: Sorting statements into known, assumed and unknown, each with an owner and a date, stops assumptions hardening into facts.
+  example_or_motif: three columns
+  narration: After a good conversation, the danger is memory. A statement that nobody labelled gets repeated until it sounds like a fact, and then a build rests on it. We keep three headings. Known is what we hold from a source
+    we can name. Assumed is what we were told or inferred but have not checked. Unknown is what we still cannot say. Sort the statements from our illustrative dialogue. That the COO calls claims too slow is known, because
+    the sheet records it. The assessor wait and the one in four figure are assumed. How long claims take from start to finish is unknown. Beside each assumed or unknown item we add who can verify it and by when. This is working
+    practice from the program, and a labelled assumption can be tested, while an unlabelled one gets treated as fact. Which unknowns need evidence, and from whom?
+  cues:
+  - id: s08-c1
+    move: ground
+    text: After a good conversation, the danger is memory. A statement that nobody labelled gets repeated until it sounds like a fact, and then a build rests on it.
+    dur: 12.0
+    beat: A loose statement chip is repeated three times and gradually turns solid
+    anchor: sounds like a fact
+  - id: s08-c2
+    move: deliver
+    text: We keep three headings. Known is what we hold from a source we can name. Assumed is what we were told or inferred but have not checked. Unknown is what we still cannot say.
+    dur: 14.5
+    beat: 'Three column headings appear in turn: Known, Assumed, Unknown'
+    anchor: We keep three headings
+  - id: s08-c3
+    move: show
+    text: Sort the statements from our illustrative dialogue. That the COO calls claims too slow is known, because the sheet records it. The assessor wait and the one in four figure are assumed. How long claims take from start
+      to finish is unknown.
+    dur: 17.8
+    beat: 'Statement chips move into the columns: the COO sentence into Known, the wait and the one in four figure into Assumed, the end to end time into Unknown'
+    anchor: Sort the statements
+  - id: s08-c4
+    move: follow
+    text: Beside each assumed or unknown item we add who can verify it and by when. This is working practice from the program, and a labelled assumption can be tested, while an unlabelled one gets treated as fact. Which unknowns
+      need evidence, and from whom?
+    dur: 18.7
+    beat: Owner and date tags attach to the Assumed and Unknown chips; the Known column dims
+    anchor: who can verify it and by when
+  sources:
+  - claim: Conceptual and illustrative statements; the one sourced statement is V3-C3 in the claim records
+    refs:
+    - research-brief-gemini
+- layout: flow
+  scene_id: s09
+  title: Choosing the evidence to ask for
+  tagline: From unknowns to requests
+  learning_point: An interview gives accounts, so the output of discovery is a list of named evidence requests.
+  example_or_motif: request list
+  narration: 'Recollection helps us find where to look. An interview gives us accounts, and accounts must be checked against records. So the output of a discovery conversation is a list of requests. We turn each unknown into
+    a named request: a document, a data extract or a person. Each request says what we ask for and which answer it would settle. A request that names neither is only a wish. Here are three illustrative requests for our insurer.
+    The recorded times at the assessment step, as a data extract. The written handling procedure, as a document. And the people who assess claims, to hear how the queue works. An interview tells us where to look, and the records
+    tell us whether the problem exists and how large it is. So the decision in front of us is which evidence to request next, and from whom. Here, the recorded times come first, because they size the problem.'
+  cues:
+  - id: s09-c1
+    move: ground
+    text: Recollection helps us find where to look. An interview gives us accounts, and accounts must be checked against records. So the output of a discovery conversation is a list of requests.
+    dur: 13.3
+    beat: An Interview pill leads to an Accounts pill, then an arrow to a Records check and a Request list heading
+    anchor: the output of a discovery conversation
+  - id: s09-c2
+    move: deliver
+    text: 'We turn each unknown into a named request: a document, a data extract or a person. Each request says what we ask for and which answer it would settle. A request that names neither is only a wish.'
+    dur: 16.2
+    beat: 'Three source icons appear: Document, Data extract, Person, each labelled with what it asks and which answer it settles'
+    anchor: a document, a data extract or a person
+  - id: s09-c3
+    move: show
+    text: Here are three illustrative requests for our insurer. The recorded times at the assessment step, as a data extract. The written handling procedure, as a document. And the people who assess claims, to hear how the
+      queue works.
+    dur: 16.2
+    beat: A request list fills with three rows, each with a source icon, the unknown it settles and a status of Not yet asked, marked illustrative
+    anchor: Here are three illustrative requests
+  - id: s09-c4
+    move: follow
+    text: An interview tells us where to look, and the records tell us whether the problem exists and how large it is. So the decision in front of us is which evidence to request next, and from whom. Here, the recorded times
+      come first, because they size the problem.
+    dur: 20.3
+    beat: A Told column and a Measured column; the recorded times row moves to Measured and is marked first
+    anchor: the decision in front of us
+  sources:
+  - claim: Conceptual and illustrative statements; the one sourced statement is V3-C3 in the claim records
+    refs:
+    - research-brief-gemini

@@ -1,0 +1,90 @@
+{
+  "title": "Week 1: Why a Fluent Answer Can Still Be Wrong: outro",
+  "module": "Week 1",
+  "segment": 6,
+  "profile": "fde",
+  "scenes": [
+    {
+      "id": "outro",
+      "title": "Key Takeaways",
+      "tagline": "Why a Fluent Answer Can Still Be Wrong",
+      "bg": "bg-fde.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "An answer that reads well has not yet been checked,",
+          "dur": 4.5,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc2",
+          "text": "and reading well says nothing about accuracy or support.",
+          "dur": 4.1,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "Claims are compared with the verified facts,",
+          "dur": 3.3,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc4",
+          "text": "and the facts are compared with the answer,",
+          "dur": 3.7,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc5",
+          "text": "so false statements and gaps both surface.",
+          "dur": 3.3,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "Each finding gets a plain name,",
+          "dur": 2.8,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc7",
+          "text": "incorrect, unsupported, missing or unavailable.",
+          "dur": 2.4,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc8",
+          "text": "A named person signs the version that goes out.",
+          "dur": 4.1,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc9",
+          "text": "We practised this on an illustrative process note,",
+          "dur": 3.7,
+          "beat": "The known card (Insurer's process note) appears top right"
+        },
+        {
+          "id": "outroc10",
+          "text": "and the same habit applies to any answer a client will read.",
+          "dur": 5.3,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any model answer"
+        },
+        {
+          "id": "outroc11",
+          "text": "The check comes before the sending.",
+          "dur": 2.8,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "A good teacher talking to one person beside them. Relaxed, unhurried, conversational.",
+    "Code words are read as words."
+  ],
+  "pronounce": {},
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "-10%"
+}

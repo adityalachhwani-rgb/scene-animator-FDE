@@ -1,0 +1,433 @@
+# First draft, not approved. Generated from authored cues; edit narration and cue together.
+profile: fde
+module: Week 1
+segment: 2
+title: 'Reasoning, Repeatability and Cost: When One Model Call Is Enough'
+description: 'Week 1, Video 2 (first draft, not approved): what a reasoning model adds and costs, why the same request varies, and how one call, a fixed workflow and an agent differ by who chooses the next step.'
+topic: 'How LLMs behave in real work: reasoning vs non-reasoning vs hybrid models, non-determinism, token cost of a task; deciding whether one call is enough'
+learning_outcomes:
+- Explain what a reasoning model adds and costs
+- Explain why the same request can give different answers and why settings cannot guarantee sameness
+- Choose between one model call, a fixed workflow and an agent for a described task, with the reason
+narration_schema: fde-narration-1
+voice_notes:
+- A good teacher talking to one person beside them. Calm, unhurried, conversational.
+- Numbers are spelled out as spoken.
+pronounce:
+  OpenAI: Open A I
+  LLM: L L M
+  LLMs: L L Ms
+  Qwen: Chwen
+  Foundry: Foundry
+  Azure: Azure
+  Anthropic: Anthropic
+  API: A P I
+  tokenizer: token izer
+  kernels: kernels
+  Microsoft: Microsoft
+  vLLM: v L L M
+  seed: seed
+motif: call
+slides:
+- layout: flow
+  scene_id: s01
+  title: What reasoning adds to one model call
+  tagline: Working before the answer takes room and is billed
+  learning_point: A reasoning model adds billed working inside a call; who chooses the next step is a separate choice.
+  example_or_motif: two panels
+  narration: When we choose a model for a client task, two choices get mixed together. One is how much working the model does before it answers. The other is who decides what happens after. A reasoning model writes intermediate tokens before its answer, working through the problem in text. That working is what a reasoning model adds to a call. Microsoft's Foundry reasoning models page, updated in December twenty twenty six, says reasoning tokens occupy space in the context window and are billed as output tokens. So the working takes room and appears on the bill. Picture one call twice. The second time, a block of working sits before the same short reply, and both fill the window. Whether we receive that working depends on the model. Reasoning, variation and cost belong to the call. The arrangement around it is a separate design choice for later. First, how do the kinds of model differ?
+  cues:
+  - id: s1-c1
+    move: ground
+    text: When we choose a model for a client task, two choices get mixed together. One is how much working the model does before it answers. The other is who decides what happens after.
+    dur: 14.1
+    beat: Two separate panels appear, Inside one call and Around the call
+    anchor: how much working the model does
+  - id: s1-c2
+    move: deliver
+    text: A reasoning model writes intermediate tokens before its answer, working through the problem in text. That working is what a reasoning model adds to a call.
+    dur: 11.2
+    beat: In the first panel, a block of working appears ahead of a short answer
+    anchor: intermediate tokens
+  - id: s1-c3
+    move: deliver
+    text: Microsoft's Foundry reasoning models page, updated in December twenty twenty six, says reasoning tokens occupy space in the context window and are billed as output tokens. So the working takes room and appears on the bill.
+    dur: 15.3
+    beat: The working block is tinted, a window bracket spans it and a Billed tag appears
+    anchor: billed as output tokens
+  - id: s1-c4
+    move: show
+    text: Picture one call twice. The second time, a block of working sits before the same short reply, and both fill the window. Whether we receive that working depends on the model.
+    dur: 13.3
+    beat: The two calls appear as stacked rows, without working and with working
+    anchor: a block of working sits
+  - id: s1-c5
+    move: follow
+    text: Reasoning, variation and cost belong to the call. The arrangement around it is a separate design choice for later. First, how do the kinds of model differ?
+    dur: 11.6
+    beat: The first panel dims and the second panel shows an empty Who chooses the next step box
+    anchor: separate design choice
+  sources:
+  - claim: Illustrative and sourced statements as named in the narration; see the claim records
+    refs:
+    - research-brief-claude
+- layout: flow
+  scene_id: s02
+  title: Three kinds of model
+  tagline: Each kind is defined by what the model does
+  learning_point: Non-reasoning, reasoning and hybrid models are defined by behaviour; hybrid is one vendor label.
+  example_or_motif: three lanes
+  narration: So we define each kind by what the model does when a request arrives. That lets us classify a model whatever name it carries. A non-reasoning model answers directly. It writes the reply with no working before it, so it is quick and uses fewer output tokens. A reasoning model always does its working first. We pay for that working and wait for it. A simple task may gain little from it. Some vendors use the label hybrid for a model that can answer directly or reason on request. Microsoft's documentation usually says reasoning models, so for us hybrid is a working label. Supported settings differ by model, so we read the documentation for the model we use. Whichever kind we pick, the working has a price. What does it cost?
+  cues:
+  - id: s2-c1
+    move: ground
+    text: So we define each kind by what the model does when a request arrives. That lets us classify a model whatever name it carries.
+    dur: 10.3
+    beat: The question mark clears and a lane frame appears with a Request entering it
+    anchor: what the model does
+  - id: s2-c2
+    move: deliver
+    text: A non-reasoning model answers directly. It writes the reply with no working before it, so it is quick and uses fewer output tokens.
+    dur: 9.9
+    beat: 'Lane one fills: request, then a short reply'
+    anchor: answers directly
+  - id: s2-c3
+    move: deliver
+    text: A reasoning model always does its working first. We pay for that working and wait for it. A simple task may gain little from it.
+    dur: 10.8
+    beat: 'Lane two fills: request, working block, then reply'
+    anchor: always does its working first
+  - id: s2-c4
+    move: show
+    text: Some vendors use the label hybrid for a model that can answer directly or reason on request. Microsoft's documentation usually says reasoning models, so for us hybrid is a working label.
+    dur: 13.3
+    beat: Lane three fills with a switch routing to lane one or lane two, and a vendor label note appears
+    anchor: can answer directly or reason on request
+  - id: s2-c5
+    move: follow
+    text: Supported settings differ by model, so we read the documentation for the model we use. Whichever kind we pick, the working has a price. What does it cost?
+    dur: 12.0
+    beat: A Settings differ by model tag appears and the lanes dim
+    anchor: Supported settings differ by model
+  sources:
+  - claim: Illustrative and sourced statements as named in the narration; see the claim records
+    refs:
+    - research-brief-claude
+- layout: flow
+  scene_id: s03
+  title: What reasoning costs
+  tagline: Reasoning tokens are billed as output and share the window
+  learning_point: A request is billed on input, visible output and reasoning tokens, and all of them share the window.
+  example_or_motif: cost ledger
+  narration: Now to the cost. First we define the three amounts a request is billed on. Input tokens are what we send. Visible output tokens are the reply we read. Reasoning tokens are the working, billed as output and sharing the window. An illustrative request, at hypothetical rates of two dollars per million input tokens and eight dollars per million output tokens. It sends two thousand input tokens, returns three hundred output tokens and uses fifteen hundred reasoning tokens. Over a thousand such requests, input costs four dollars. Output is eighteen hundred tokens each, so fourteen dollars forty. The total is eighteen dollars forty, against six dollars forty without reasoning. The window feels it too. Microsoft advises reserving at least twenty five thousand tokens for reasoning and output while a workload is being learned. We quote no real price, because the Foundry pricing page showed no per token values when read in December twenty twenty six. If we send the same request twice, is the answer the same?
+  cues:
+  - id: s3-c1
+    move: ground
+    text: Now to the cost. First we define the three amounts a request is billed on.
+    dur: 6.6
+    beat: Three empty ledger lines appear one by one
+    anchor: three amounts
+  - id: s3-c2
+    move: deliver
+    text: Input tokens are what we send. Visible output tokens are the reply we read. Reasoning tokens are the working, billed as output and sharing the window.
+    dur: 11.2
+    beat: The three lines are labelled, the reasoning line in a distinct tint
+    anchor: Reasoning tokens are the working
+  - id: s3-c3
+    move: show
+    text: An illustrative request, at hypothetical rates of two dollars per million input tokens and eight dollars per million output tokens. It sends two thousand input tokens, returns three hundred output tokens and uses fifteen hundred reasoning tokens.
+    dur: 15.8
+    beat: The rates tag appears and each ledger line receives its token count
+    anchor: hypothetical rates
+  - id: s3-c4
+    move: show
+    text: Over a thousand such requests, input costs four dollars. Output is eighteen hundred tokens each, so fourteen dollars forty. The total is eighteen dollars forty, against six dollars forty without reasoning.
+    dur: 13.3
+    beat: Cost cells fill line by line and a without reasoning total is shown beside the total
+    anchor: eighteen hundred tokens each
+  - id: s3-c5
+    move: deliver
+    text: The window feels it too. Microsoft advises reserving at least twenty five thousand tokens for reasoning and output while a workload is being learned.
+    dur: 10.3
+    beat: Two window bars compare, then a reserve marker appears with a Microsoft guidance tag
+    anchor: at least twenty five thousand tokens
+  - id: s3-c6
+    move: follow
+    text: We quote no real price, because the Foundry pricing page showed no per token values when read in December twenty twenty six. If we send the same request twice, is the answer the same?
+    dur: 14.5
+    beat: A No price quoted tag appears and the ledger dims
+    anchor: no real price
+  sources:
+  - claim: Illustrative and sourced statements as named in the narration; see the claim records
+    refs:
+    - research-brief-claude
+- layout: flow
+  scene_id: s04
+  title: Why the same request varies
+  tagline: Settings reduce variation and do not remove it
+  learning_point: Variation comes from the sampling choice and from the serving system; settings address only some of it.
+  example_or_motif: next token tree
+  narration: 'Not always. There are two reasons: how the model chooses words, and how the serving system does arithmetic. A model builds its reply one token at a time, choosing among likely next tokens. Where several are likely, an early difference leads down a different path. A sampling setting can narrow that choice. Narrowing is different from removing. Microsoft''s reproducible output page, published in November twenty twenty five, states that determinism is not guaranteed with reproducible output. The compatible OpenAI chat reference labels the seed best effort. Thinking Machines published one experiment on the tenth of September twenty twenty five. They sampled one prompt one thousand times at temperature zero from one open model, Qwen three, and the default setup produced eighty unique completions. With the authors'' own batch invariant kernels, all one thousand completions were identical. That is one open model on the authors'' setup, and it says nothing about any Azure deployment. So settings reduce some variation and guarantee none. Is a repeatable answer therefore a correct one?'
+  cues:
+  - id: s4-c1
+    move: ground
+    text: 'Not always. There are two reasons: how the model chooses words, and how the serving system does arithmetic.'
+    dur: 7.8
+    beat: One request node appears with two labelled branches, Choosing and Serving
+    anchor: two reasons
+  - id: s4-c2
+    move: deliver
+    text: A model builds its reply one token at a time, choosing among likely next tokens. Where several are likely, an early difference leads down a different path. A sampling setting can narrow that choice.
+    dur: 14.5
+    beat: A branching tree of next token choices grows, ending in a fan of different replies labelled illustrative
+    anchor: choosing among likely next tokens
+  - id: s4-c3
+    move: deliver
+    text: Narrowing is different from removing. Microsoft's reproducible output page, published in November twenty twenty five, states that determinism is not guaranteed with reproducible output. The compatible OpenAI chat reference labels the seed best effort.
+    dur: 14.5
+    beat: A setting dial marked temperature and seed appears, with a Not guaranteed stamp and the source tags
+    anchor: determinism is not guaranteed
+  - id: s4-c4
+    move: show
+    text: Thinking Machines published one experiment on the tenth of September twenty twenty five. They sampled one prompt one thousand times at temperature zero from one open model, Qwen three, and the default setup produced eighty unique completions.
+    dur: 15.8
+    beat: A thousand small dots collect into eighty distinct groups
+    anchor: eighty unique completions
+  - id: s4-c5
+    move: show
+    text: With the authors' own batch invariant kernels, all one thousand completions were identical. That is one open model on the authors' setup, and it says nothing about any Azure deployment.
+    dur: 12.8
+    beat: The dots merge into one group and a limits note appears
+    anchor: all one thousand completions were identical
+  - id: s4-c6
+    move: follow
+    text: So settings reduce some variation and guarantee none. Is a repeatable answer therefore a correct one?
+    dur: 7.0
+    beat: The groups dim and a Repeatable equals correct question mark appears
+    anchor: guarantee none
+  sources:
+  - claim: Illustrative and sourced statements as named in the narration; see the claim records
+    refs:
+    - research-brief-claude
+- layout: flow
+  scene_id: s05
+  title: Repeatable is not the same as right
+  tagline: Consistency and accuracy are measured separately
+  learning_point: A consistent answer can be wrong; variation is measured by sampling many runs against known facts.
+  example_or_motif: target and cluster
+  narration: Sameness alone proves little. Two words help us see why. Consistency is how closely repeated answers agree with each other. Accuracy is how close they are to the facts. On a target, a tight cluster of shots away from the bullseye is consistent and wrong. A loose cluster around the bullseye varies, and its average is right. Here is an illustrative table. We ask a model five times to label a letter about a late delivery. Five runs say Billing. Every run agrees, and every run is wrong. A repeated wrong answer is more dangerous than a varying one, because it looks reliable. Only facts we already know expose it. To design for variation, we sample many runs of one request and judge each against known facts. No single number of runs suits every task. What exactly is a model call?
+  cues:
+  - id: s5-c1
+    move: ground
+    text: Sameness alone proves little. Two words help us see why. Consistency is how closely repeated answers agree with each other. Accuracy is how close they are to the facts.
+    dur: 12.4
+    beat: A target appears and two labels, Consistency and Accuracy, are added
+    anchor: Consistency is how closely
+  - id: s5-c2
+    move: deliver
+    text: On a target, a tight cluster of shots away from the bullseye is consistent and wrong. A loose cluster around the bullseye varies, and its average is right.
+    dur: 12.0
+    beat: A tight off centre cluster and a loose centred cluster appear one after the other
+    anchor: tight cluster of shots
+  - id: s5-c3
+    move: show
+    text: Here is an illustrative table. We ask a model five times to label a letter about a late delivery. Five runs say Billing. Every run agrees, and every run is wrong.
+    dur: 13.3
+    beat: A five row table fills with the label Billing and a wrong mark beside each row
+    anchor: Five runs say Billing
+  - id: s5-c4
+    move: deliver
+    text: A repeated wrong answer is more dangerous than a varying one, because it looks reliable. Only facts we already know expose it.
+    dur: 9.5
+    beat: The table dims and a facts column with Delivery appears beside it
+    anchor: looks reliable
+  - id: s5-c5
+    move: follow
+    text: To design for variation, we sample many runs of one request and judge each against known facts. No single number of runs suits every task. What exactly is a model call?
+    dur: 13.3
+    beat: A loop of Sample, Judge against facts, Decide appears and a question mark follows
+    anchor: sample many runs
+  sources:
+  - claim: Illustrative and sourced statements as named in the narration; see the claim records
+    refs:
+    - research-brief-claude
+- layout: flow
+  scene_id: s06
+  title: One direct model call, as scoped here
+  tagline: One request in, one response used as the answer
+  learning_point: A direct call is one request whose one response is the answer; goal oriented prompting states goal, context and success.
+  example_or_motif: the call boundary
+  narration: So we start with a precise baseline. A comparison needs one fixed meaning for the word call. A direct call is one request whose one response the application uses as the answer. A real call may carry earlier messages or tool definitions. We set those aside for this comparison. We write that request with goal oriented prompting, which means stating the goal, the context and what success looks like. The application then uses the one result. Our shared task is triage of one complaint letter. The input is the letter. The evidence is the relevant policy text. The desired outcome is a triaged letter and a reply drafted from that policy. Microsoft's Azure Architecture Center lists a direct call as the least complex option, and Anthropic's December twenty twenty four guide advises the simplest solution that works. What if the task needs several steps?
+  cues:
+  - id: s6-c1
+    move: ground
+    text: So we start with a precise baseline. A comparison needs one fixed meaning for the word call.
+    dur: 7.4
+    beat: An empty call boundary box appears
+    anchor: precise baseline
+  - id: s6-c2
+    move: deliver
+    text: A direct call is one request whose one response the application uses as the answer. A real call may carry earlier messages or tool definitions. We set those aside for this comparison.
+    dur: 13.7
+    beat: A Request arrow enters the box and a Response arrow becomes the Answer
+    anchor: one request whose one response
+  - id: s6-c3
+    move: deliver
+    text: We write that request with goal oriented prompting, which means stating the goal, the context and what success looks like. The application then uses the one result.
+    dur: 11.6
+    beat: The request is expanded into three labelled parts, Goal, Context and Success
+    anchor: what success looks like
+  - id: s6-c4
+    move: show
+    text: Our shared task is triage of one complaint letter. The input is the letter. The evidence is the relevant policy text. The desired outcome is a triaged letter and a reply drafted from that policy.
+    dur: 14.9
+    beat: Three fixed chips appear, Input, Evidence and Outcome, and stay on screen
+    anchor: triage of one complaint letter
+  - id: s6-c5
+    move: follow
+    text: Microsoft's Azure Architecture Center lists a direct call as the least complex option, and Anthropic's December twenty twenty four guide advises the simplest solution that works. What if the task needs several steps?
+    dur: 14.1
+    beat: Two source tags appear and the box dims with a Several steps question mark
+    anchor: least complex option
+  sources:
+  - claim: Illustrative and sourced statements as named in the narration; see the claim records
+    refs:
+    - research-brief-claude
+- layout: flow
+  scene_id: s07
+  title: A fixed workflow
+  tagline: The program chooses the next step
+  learning_point: In a fixed workflow the engineer writes the order and branches; the model is called at chosen steps.
+  example_or_motif: programmed flowchart
+  narration: 'Then the engineer can arrange the steps in advance. We keep the same complaint letter, policy text and desired outcome, and change only the arrangement. In a fixed workflow, the engineer writes the order. The program classifies the letter, retrieves the policy passage, then drafts the reply. The model is called at chosen steps. Microsoft''s Agent Framework guidance frames the choice between a workflow and an agent as one question: who should decide what happens next. The Azure Architecture Center describes sequential orchestration with the next step fixed as part of the workflow. A branch is written the same way. If the classifier marks the letter as a legal threat, the program sends it to a person. We chose that rule in advance, so we can test it. What we gain is predictability and easier testing. What we lose is flexibility, because a case nobody foresaw has no path. What if the next step cannot be fixed?'
+  cues:
+  - id: s7-c1
+    move: ground
+    text: Then the engineer can arrange the steps in advance. We keep the same complaint letter, policy text and desired outcome, and change only the arrangement.
+    dur: 10.8
+    beat: The three fixed chips return at the top and an empty flow canvas appears
+    anchor: same complaint letter
+  - id: s7-c2
+    move: deliver
+    text: In a fixed workflow, the engineer writes the order. The program classifies the letter, retrieves the policy passage, then drafts the reply. The model is called at chosen steps.
+    dur: 12.4
+    beat: Three step boxes appear left to right joined by arrows, with model call marks on two of them
+    anchor: the engineer writes the order
+  - id: s7-c3
+    move: deliver
+    text: 'Microsoft''s Agent Framework guidance frames the choice between a workflow and an agent as one question: who should decide what happens next. The Azure Architecture Center describes sequential orchestration with the next step fixed as part of the workflow.'
+    dur: 16.6
+    beat: A Who decides next? tag appears above the flow with a Program label and a source tag
+    anchor: who should decide what happens next
+  - id: s7-c4
+    move: show
+    text: A branch is written the same way. If the classifier marks the letter as a legal threat, the program sends it to a person. We chose that rule in advance, so we can test it.
+    dur: 14.9
+    beat: A branch arrow leaves the classify step to a Person box, labelled illustrative
+    anchor: legal threat
+  - id: s7-c5
+    move: follow
+    text: What we gain is predictability and easier testing. What we lose is flexibility, because a case nobody foresaw has no path. What if the next step cannot be fixed?
+    dur: 12.4
+    beat: An unforeseen letter arrives at the flow and stops with no arrow leaving
+    anchor: has no path
+  sources:
+  - claim: Illustrative and sourced statements as named in the narration; see the claim records
+    refs:
+    - research-brief-claude
+- layout: flow
+  scene_id: s08
+  title: An agent, at first level
+  tagline: The model chooses the next step toward a goal
+  learning_point: In an agent the model chooses the next action from what it observes, within a stop condition and limits.
+  example_or_motif: hub and loop
+  narration: If the engineer cannot fix the next step, the model has to choose it. A model that chooses what happens next is an agent at first level. Microsoft's Agent Framework guidance, updated in August twenty twenty six, says that in its agent patterns the LLM decides what happens next. Its overview describes agents that use LLMs to call tools and generate responses. For the complaint letter, the model chooses an action, such as searching the policy, observes the result, and chooses again. It stops when it judges the goal met or a limit is reached. Observation changes the choice. If the policy search finds nothing that matches, the model asks a person instead of drafting. The application sets its tools and what needs approval. An agent needs a goal. With no fixed script, the goal is how it decides the next step and when to stop. More steps can mean more cost and variation. More reasoning inside a call makes that call think longer. The system is still no agent, as the model chooses no action in a loop. How do we choose among the three?
+  cues:
+  - id: s8-c1
+    move: ground
+    text: If the engineer cannot fix the next step, the model has to choose it. A model that chooses what happens next is an agent at first level.
+    dur: 11.6
+    beat: The fixed flow opens up, its arrows removed, and a Model hub appears at the centre
+    anchor: chooses what happens next
+  - id: s8-c2
+    move: deliver
+    text: Microsoft's Agent Framework guidance, updated in August twenty twenty six, says that in its agent patterns the LLM decides what happens next. Its overview describes agents that use LLMs to call tools and generate responses.
+    dur: 14.9
+    beat: A source tag appears and the hub gains a Goal label and a Tools label
+    anchor: the LLM decides what happens next
+  - id: s8-c3
+    move: show
+    text: For the complaint letter, the model chooses an action, such as searching the policy, observes the result, and chooses again. It stops when it judges the goal met or a limit is reached.
+    dur: 14.1
+    beat: A loop arrow runs from Choose action to Observe and back, with a Stop condition box
+    anchor: observes the result
+  - id: s8-c4
+    move: show
+    text: Observation changes the choice. If the policy search finds nothing that matches, the model asks a person instead of drafting. The application sets its tools and what needs approval.
+    dur: 12.4
+    beat: An empty search result appears and a route to a Person box lights up
+    anchor: finds nothing that matches
+  - id: s8-c5
+    move: deliver
+    text: An agent needs a goal. With no fixed script, the goal is how it decides the next step and when to stop. More steps can mean more cost and variation.
+    dur: 12.8
+    beat: Step counters stack up beside the loop with a cost and variation tag
+    anchor: needs a goal
+  - id: s8-c6
+    move: follow
+    text: More reasoning inside a call makes that call think longer. The system is still no agent, as the model chooses no action in a loop. How do we choose among the three?
+    dur: 13.7
+    beat: A single call box with a longer working block is shown without a loop, then dims
+    anchor: think longer
+  sources:
+  - claim: Illustrative and sourced statements as named in the narration; see the claim records
+    refs:
+    - research-brief-claude
+- layout: flow
+  scene_id: s09
+  title: Choosing the simplest that works
+  tagline: Control, cost and variation decide the arrangement
+  learning_point: Start with one call and move up only when a stated need requires it, judged by path, variation and cost of a wrong step.
+  example_or_motif: decision table
+  narration: Now the insurer enters, a mid size general insurer whose chief operating officer says claims are too slow. Three illustrative tasks follow. We ask three questions of every task. Is the path known? How much variation is acceptable? What does a wrong step cost? First, summarise complaint letters. The path is known, some variation is acceptable and a wrong summary is caught on review, so one call is enough. Second, route and check a claim form. The path is known, little variation is acceptable and a wrong route is costly, so a fixed workflow with a person at the branch fits. Third, investigate a delay. The steps depend on what each record shows, so no path can be written in advance. A wrong step costs more. An agent may fit, with limits, approvals and a route to a person. Each row starts with one call and moves up only when a stated need requires it. Microsoft says that if prompt engineering can solve the problem, an agent is not needed.
+  cues:
+  - id: s9-c1
+    move: ground
+    text: Now the insurer enters, a mid size general insurer whose chief operating officer says claims are too slow. Three illustrative tasks follow.
+    dur: 9.5
+    beat: A three row table appears with the three task names as row labels, labelled illustrative
+    anchor: the insurer enters
+  - id: s9-c2
+    move: deliver
+    text: We ask three questions of every task. Is the path known? How much variation is acceptable? What does a wrong step cost?
+    dur: 9.5
+    beat: Three criteria column heads appear one after another
+    anchor: three questions
+  - id: s9-c3
+    move: show
+    text: First, summarise complaint letters. The path is known, some variation is acceptable and a wrong summary is caught on review, so one call is enough.
+    dur: 10.8
+    beat: Row one fills criterion by criterion and receives a One call badge
+    anchor: summarise complaint letters
+  - id: s9-c4
+    move: show
+    text: Second, route and check a claim form. The path is known, little variation is acceptable and a wrong route is costly, so a fixed workflow with a person at the branch fits.
+    dur: 13.7
+    beat: Row two fills and receives a Fixed workflow badge
+    anchor: route and check a claim form
+  - id: s9-c5
+    move: show
+    text: Third, investigate a delay. The steps depend on what each record shows, so no path can be written in advance. A wrong step costs more. An agent may fit, with limits, approvals and a route to a person.
+    dur: 16.2
+    beat: Row three fills and receives an Agent badge with a limits note
+    anchor: investigate a delay
+  - id: s9-c6
+    move: follow
+    text: Each row starts with one call and moves up only when a stated need requires it. Microsoft says that if prompt engineering can solve the problem, an agent is not needed.
+    dur: 13.3
+    beat: A Start simple arrow climbs the three badges and the table holds
+    anchor: moves up only when a stated need
+  sources:
+  - claim: Illustrative and sourced statements as named in the narration; see the claim records
+    refs:
+    - research-brief-claude

@@ -1,0 +1,39 @@
+1
+00:00:00,800 --> 00:00:03,379
+A request is measured in tokens,
+
+2
+00:00:03,629 --> 00:00:07,059
+and its window is shared by input and reply.
+
+3
+00:00:07,609 --> 00:00:10,318
+A request that fits can be read badly,
+
+4
+00:00:10,568 --> 00:00:14,471
+because position and length change what the model uses.
+
+5
+00:00:15,021 --> 00:00:19,257
+A document goes in whole only when four conditions hold,
+
+6
+00:00:19,507 --> 00:00:24,034
+permission, fit, findable and answerable, in that order.
+
+7
+00:00:24,584 --> 00:00:29,251
+When fit or findable fails, we select what can answer.
+
+8
+00:00:29,801 --> 00:00:32,829
+We applied this to the insurer’s paperwork,
+
+9
+00:00:33,079 --> 00:00:36,287
+and the same applies to any client document.
+
+10
+00:00:36,837 --> 00:00:40,310
+We know what may go, what fits and what can be found.

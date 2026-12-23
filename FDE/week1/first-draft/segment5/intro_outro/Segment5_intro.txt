@@ -1,0 +1,14 @@
+INTRO: Goal, Context and Success: Prompting Agentic Work
+Format: speaker full screen, talking to camera. About 30 seconds (72 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+FIRST DRAFT, not approved.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A system that picks its own steps also makes choices about what to use, what to answer and when to stop, and a Forward Deployed Engineer meets this early in an engagement, once discovery has shown what the client needs.
+3. The easy way through: We learn the Goal, Context and Success pattern for writing the prompt, why such a system needs it, and what a prompt still cannot guarantee.
+
+SCRIPT (as spoken)
+Hi everyone. Let a system choose its own steps and it also makes choices nobody discussed, such as what material to use, what to answer and when to stop. A Forward Deployed Engineer meets this early in an engagement, once discovery has shown what the client needs. We learn the Goal, Context and Success pattern for writing the prompt, why such a system needs it, and what a prompt still cannot guarantee.
+
+Pronunciation notes for the speaker: none.

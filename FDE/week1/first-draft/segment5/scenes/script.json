@@ -1,0 +1,1894 @@
+{
+  "title": "Week 1: Goal, Context and Success: Prompting Agentic Work",
+  "module": "Week 1",
+  "segment": 5,
+  "profile": "fde",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "What a task must state",
+      "tagline": "Three statements the system would otherwise settle for itself",
+      "bg": "bg-fde.png",
+      "layout": "flow",
+      "cues": [
+        {
+          "id": "s1-c1",
+          "text": "A system that chooses its own next step has to settle three things before it acts. If our prompt leaves them open, the system settles them itself.",
+          "dur": 11.6,
+          "beat": "An empty task card appears with three blank slots",
+          "move": "ground",
+          "anchor": "settle three things",
+          "frames": [
+            {
+              "id": "s1-c1.f1",
+              "parent": "s1-c1",
+              "text": "A system that chooses its own next step",
+              "f0": 0.0,
+              "f1": 0.2415,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s1-c1.f2",
+              "parent": "s1-c1",
+              "text": "has to settle three things before it acts.",
+              "f0": 0.2415,
+              "f1": 0.5403,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s1-c1.f3",
+              "parent": "s1-c1",
+              "text": "If our prompt leaves them open, the system settles them itself.",
+              "f0": 0.5403,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s1-c2",
+          "text": "The first is the output decision the work is for, meaning what someone will do with the answer, such as approve or escalate. Naming it tells the system what the work must end in.",
+          "dur": 14.5,
+          "beat": "The first slot fills with Goal and the words output decision",
+          "move": "deliver",
+          "anchor": "output decision",
+          "frames": [
+            {
+              "id": "s1-c2.f1",
+              "parent": "s1-c2",
+              "text": "The first is the output decision the work is for, meaning what",
+              "f0": 0.0,
+              "f1": 0.3382,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s1-c2.f2",
+              "parent": "s1-c2",
+              "text": "someone will do with the answer, such as approve or escalate.",
+              "f0": 0.3382,
+              "f1": 0.7013,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s1-c2.f3",
+              "parent": "s1-c2",
+              "text": "Naming it tells the system what the work must end in.",
+              "f0": 0.7013,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s1-c3",
+          "text": "The second is the context the system may use, meaning which material is allowed and which is out of bounds. Without that boundary, we cannot trace where an answer came from.",
+          "dur": 13.3,
+          "beat": "The second slot fills with Context and a permitted and out of bounds pair",
+          "move": "show",
+          "anchor": "context the system may use",
+          "frames": [
+            {
+              "id": "s1-c3.f1",
+              "parent": "s1-c3",
+              "text": "The second is the context the system may use,",
+              "f0": 0.0,
+              "f1": 0.3105,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s1-c3.f2",
+              "parent": "s1-c3",
+              "text": "meaning which material is allowed and which is out of bounds.",
+              "f0": 0.3105,
+              "f1": 0.6453,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s1-c3.f3",
+              "parent": "s1-c3",
+              "text": "Without that boundary, we cannot trace where an answer came from.",
+              "f0": 0.6453,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s1-c4",
+          "text": "The third is how we tell the work is done. Without a finish test, the system stops when the text feels finished, and a feeling is easy to mistake for a result.",
+          "dur": 13.7,
+          "beat": "The third slot fills with Success and a finish test",
+          "move": "deliver",
+          "anchor": "how we tell the work is done",
+          "frames": [
+            {
+              "id": "s1-c4.f1",
+              "parent": "s1-c4",
+              "text": "The third is how we tell the work is done.",
+              "f0": 0.0,
+              "f1": 0.2494,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s1-c4.f2",
+              "parent": "s1-c4",
+              "text": "Without a finish test, the system stops when the text feels finished,",
+              "f0": 0.2494,
+              "f1": 0.6935,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s1-c4.f3",
+              "parent": "s1-c4",
+              "text": "and a feeling is easy to mistake for a result.",
+              "f0": 0.6935,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s1-c5",
+          "text": "We call these Goal, Context and Success, written GCS. It is the program’s own framework and no industry standard. So why does a system that chooses its own steps need them?",
+          "dur": 13.3,
+          "beat": "The card closes up and a GCS badge appears with the tag program framework",
+          "move": "follow",
+          "anchor": "own framework",
+          "frames": [
+            {
+              "id": "s1-c5.f1",
+              "parent": "s1-c5",
+              "text": "We call these Goal, Context and Success, written GCS.",
+              "f0": 0.0,
+              "f1": 0.4094,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s1-c5.f2",
+              "parent": "s1-c5",
+              "text": "It is the program’s own framework and no industry standard.",
+              "f0": 0.4094,
+              "f1": 0.7389,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s1-c5.f3",
+              "parent": "s1-c5",
+              "text": "So why does a system that chooses its own steps need them?",
+              "f0": 0.7389,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        }
+      ],
+      "learning_point": "A task for a system that chooses its own steps must state the output decision, the permitted context and the finish test.",
+      "example_or_motif": "task card"
+    },
+    {
+      "id": "s02",
+      "title": "Why a system that chooses its steps needs a goal",
+      "tagline": "Without a goal the loop has nothing to check against",
+      "bg": "bg-fde.png",
+      "layout": "flow",
+      "cues": [
+        {
+          "id": "s2-c1",
+          "text": "An agent is a system that plans and acts through tools across several steps. Microsoft’s Agent Framework workflow guidance says that in its agent patterns the language model decides what happens next.",
+          "dur": 13.7,
+          "beat": "An Agent label and a source tag for the Microsoft workflow guidance appear",
+          "move": "ground",
+          "anchor": "language model decides what happens next",
+          "frames": [
+            {
+              "id": "s2-c1.f1",
+              "parent": "s2-c1",
+              "text": "An agent is a system that plans and acts through tools across several",
+              "f0": 0.0,
+              "f1": 0.3383,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s2-c1.f2",
+              "parent": "s2-c1",
+              "text": "steps. Microsoft’s Agent Framework workflow guidance says that in",
+              "f0": 0.3383,
+              "f1": 0.6659,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s2-c1.f3",
+              "parent": "s2-c1",
+              "text": "its agent patterns the language model decides what happens next.",
+              "f0": 0.6659,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s2-c2",
+          "text": "An agent works in a loop. It observes, decides, acts and checks the result against its goal. Without a goal, the check has nothing to compare with.",
+          "dur": 11.6,
+          "beat": "The four step loop draws stage by stage and a goal marker joins the check step",
+          "move": "deliver",
+          "anchor": "checks the result against its goal",
+          "frames": [
+            {
+              "id": "s2-c2.f1",
+              "parent": "s2-c2",
+              "text": "An agent works in a loop.",
+              "f0": 0.0,
+              "f1": 0.1848,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s2-c2.f2",
+              "parent": "s2-c2",
+              "text": "It observes, decides, acts and checks the result against its goal.",
+              "f0": 0.1848,
+              "f1": 0.6612,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s2-c2.f3",
+              "parent": "s2-c2",
+              "text": "Without a goal, the check has nothing to compare with.",
+              "f0": 0.6612,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s2-c3",
+          "text": "Take one generic case. The agent needs a policy document and cannot find it. It can search again, ask a person, stop and escalate, or answer from general knowledge.",
+          "dur": 12.4,
+          "beat": "The loop dims and four action options fan out from a missing document",
+          "move": "show",
+          "anchor": "search again",
+          "frames": [
+            {
+              "id": "s2-c3.f1",
+              "parent": "s2-c3",
+              "text": "Take one generic case. The agent needs a policy document",
+              "f0": 0.0,
+              "f1": 0.3461,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s2-c3.f2",
+              "parent": "s2-c3",
+              "text": "and cannot find it. It can search again, ask a person,",
+              "f0": 0.3461,
+              "f1": 0.6853,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s2-c3.f3",
+              "parent": "s2-c3",
+              "text": "stop and escalate, or answer from general knowledge.",
+              "f0": 0.6853,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s2-c4",
+          "text": "The goal says which decision the answer serves, the context rules out general knowledge, and the success test calls an unsupported answer unfinished. These steer the agent to the first three actions and only discourage the fourth.",
+          "dur": 15.8,
+          "beat": "Goal, Context and Success tags attach; three options are marked steered and the fourth is marked discouraged",
+          "move": "deliver",
+          "anchor": "rules out general knowledge",
+          "frames": [
+            {
+              "id": "s2-c4.f1",
+              "parent": "s2-c4",
+              "text": "The goal says which decision the answer serves,",
+              "f0": 0.0,
+              "f1": 0.1899,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s2-c4.f2",
+              "parent": "s2-c4",
+              "text": "the context rules out general knowledge, and the success test",
+              "f0": 0.1899,
+              "f1": 0.4533,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s2-c4.f3",
+              "parent": "s2-c4",
+              "text": "calls an unsupported answer unfinished. These steer the agent",
+              "f0": 0.4533,
+              "f1": 0.7081,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s2-c4.f4",
+              "parent": "s2-c4",
+              "text": "to the first three actions and only discourage the fourth.",
+              "f0": 0.7081,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s2-c5",
+          "text": "A preprint titled What Prompts Don’t Say, third version April twenty twenty six, reports underspecified prompts were about twice as likely to regress across model or prompt changes. A February twenty twenty six preprint found more variance with underspecified classification prompts. Neither tests GCS.",
+          "dur": 18.7,
+          "beat": "Two source tags appear with a two to one marker and the note neither tests GCS",
+          "move": "deliver",
+          "anchor": "about twice as likely",
+          "frames": [
+            {
+              "id": "s2-c5.f1",
+              "parent": "s2-c5",
+              "text": "A preprint titled What Prompts Don’t Say,",
+              "f0": 0.0,
+              "f1": 0.1381,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s2-c5.f2",
+              "parent": "s2-c5",
+              "text": "third version April twenty twenty six, reports underspecified prompts",
+              "f0": 0.1381,
+              "f1": 0.3257,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s2-c5.f3",
+              "parent": "s2-c5",
+              "text": "were about twice as likely to regress across model or prompt changes.",
+              "f0": 0.3257,
+              "f1": 0.5515,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s2-c5.f4",
+              "parent": "s2-c5",
+              "text": "A February twenty twenty six preprint found more variance with",
+              "f0": 0.5515,
+              "f1": 0.7355,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s2-c5.f5",
+              "parent": "s2-c5",
+              "text": "underspecified classification prompts. Neither tests GCS.",
+              "f0": 0.7355,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s2-c6",
+          "text": "So the three statements give the loop something to check against. What does each heading ask a prompt to say?",
+          "dur": 8.7,
+          "beat": "The loop returns with the goal marker and a question mark appears",
+          "move": "follow",
+          "anchor": "give the loop something to check against",
+          "frames": [
+            {
+              "id": "s2-c6.f1",
+              "parent": "s2-c6",
+              "text": "So the three statements give the loop something to check against.",
+              "f0": 0.0,
+              "f1": 0.5788,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s2-c6.f2",
+              "parent": "s2-c6",
+              "text": "What does each heading ask a prompt to say?",
+              "f0": 0.5788,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        }
+      ],
+      "learning_point": "An agent loops through observe, decide, act and check; goal, context and success decide what it does when evidence is missing.",
+      "example_or_motif": "agent loop"
+    },
+    {
+      "id": "s03",
+      "title": "Three headings: Goal, Context, Success",
+      "tagline": "Each heading answers one question the system would otherwise answer alone",
+      "bg": "bg-fde.png",
+      "layout": "flow",
+      "cues": [
+        {
+          "id": "s3-c1",
+          "text": "We have said that three statements matter. Each heading answers one question that the system would otherwise answer by itself.",
+          "dur": 8.7,
+          "beat": "Three empty panes appear side by side",
+          "move": "ground",
+          "anchor": "one question",
+          "frames": [
+            {
+              "id": "s3-c1.f1",
+              "parent": "s3-c1",
+              "text": "We have said that three statements matter. Each heading answers",
+              "f0": 0.0,
+              "f1": 0.4946,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s3-c1.f2",
+              "parent": "s3-c1",
+              "text": "one question that the system would otherwise answer by itself.",
+              "f0": 0.4946,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s3-c2",
+          "text": "Goal answers what outcome we want. Context answers what material may be used. Success answers how we will judge the result. Each answer goes into the prompt in writing.",
+          "dur": 12.4,
+          "beat": "Panes fill in turn with Goal, Context and Success and one question each",
+          "move": "deliver",
+          "anchor": "Goal answers what outcome we want",
+          "frames": [
+            {
+              "id": "s3-c2.f1",
+              "parent": "s3-c2",
+              "text": "Goal answers what outcome we want. Context answers what material",
+              "f0": 0.0,
+              "f1": 0.367,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s3-c2.f2",
+              "parent": "s3-c2",
+              "text": "may be used. Success answers how we will judge the result.",
+              "f0": 0.367,
+              "f1": 0.7551,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s3-c2.f3",
+              "parent": "s3-c2",
+              "text": "Each answer goes into the prompt in writing.",
+              "f0": 0.7551,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s3-c3",
+          "text": "Other guides ask for similar things. Google’s Gemini API prompt design guide, updated October twenty twenty six, advises making the instruction explicit, giving relevant input, and specifying constraints and format.",
+          "dur": 12.8,
+          "beat": "A Google guide tag appears under the panes with its asks linked to Goal and Context",
+          "move": "show",
+          "anchor": "Gemini API prompt design guide",
+          "frames": [
+            {
+              "id": "s3-c3.f1",
+              "parent": "s3-c3",
+              "text": "Other guides ask for similar things.",
+              "f0": 0.0,
+              "f1": 0.1842,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s3-c3.f2",
+              "parent": "s3-c3",
+              "text": "Google’s Gemini API prompt design guide, updated October",
+              "f0": 0.1842,
+              "f1": 0.4995,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s3-c3.f3",
+              "parent": "s3-c3",
+              "text": "twenty twenty six, advises making the instruction explicit,",
+              "f0": 0.4995,
+              "f1": 0.7432,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s3-c3.f4",
+              "parent": "s3-c3",
+              "text": "giving relevant input, and specifying constraints and format.",
+              "f0": 0.7432,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s3-c4",
+          "text": "Anthropic’s prompt engineering documentation, which carries no date, lists clear success criteria and ways to test against them as prerequisites for prompt engineering. So each heading matches something guides already ask for.",
+          "dur": 13.7,
+          "beat": "An Anthropic guide tag appears linked to the Success pane",
+          "move": "deliver",
+          "anchor": "prompt engineering documentation",
+          "frames": [
+            {
+              "id": "s3-c4.f1",
+              "parent": "s3-c4",
+              "text": "Anthropic’s prompt engineering documentation,",
+              "f0": 0.0,
+              "f1": 0.2003,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s3-c4.f2",
+              "parent": "s3-c4",
+              "text": "which carries no date, lists clear success criteria and ways",
+              "f0": 0.2003,
+              "f1": 0.4905,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s3-c4.f3",
+              "parent": "s3-c4",
+              "text": "to test against them as prerequisites for prompt engineering.",
+              "f0": 0.4905,
+              "f1": 0.7592,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s3-c4.f4",
+              "parent": "s3-c4",
+              "text": "So each heading matches something guides already ask for.",
+              "f0": 0.7592,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s3-c5",
+          "text": "The first heading needs the most care, because a vague goal weakens everything after it. So what makes a goal usable?",
+          "dur": 9.1,
+          "beat": "The Goal pane highlights and the others dim, with a question mark",
+          "move": "follow",
+          "anchor": "vague goal weakens everything",
+          "frames": [
+            {
+              "id": "s3-c5.f1",
+              "parent": "s3-c5",
+              "text": "The first heading needs the most care, because a vague goal",
+              "f0": 0.0,
+              "f1": 0.4871,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s3-c5.f2",
+              "parent": "s3-c5",
+              "text": "weakens everything after it. So what makes a goal usable?",
+              "f0": 0.4871,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        }
+      ],
+      "learning_point": "Goal answers what outcome, Context answers with what material, Success answers how it is judged.",
+      "example_or_motif": "three panes"
+    },
+    {
+      "id": "s04",
+      "title": "A goal with limits and sources",
+      "tagline": "One outcome, its constraints and the material it may use",
+      "bg": "bg-fde.png",
+      "layout": "flow",
+      "cues": [
+        {
+          "id": "s4-c1",
+          "text": "A usable goal comes first, because Context and Success both depend on it. A goal has three parts, and one sentence should carry all of them.",
+          "dur": 11.2,
+          "beat": "A blank goal sentence bar appears with three empty tag slots beneath it",
+          "move": "ground",
+          "anchor": "three parts",
+          "frames": [
+            {
+              "id": "s4-c1.f1",
+              "parent": "s4-c1",
+              "text": "A usable goal comes first, because Context and Success both depend on",
+              "f0": 0.0,
+              "f1": 0.4868,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s4-c1.f2",
+              "parent": "s4-c1",
+              "text": "it. A goal has three parts, and one sentence should carry all of them.",
+              "f0": 0.4868,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s4-c2",
+          "text": "The first part is one outcome with a purpose and an audience, for example a short answer for a support lead deciding whether to escalate. The purpose says what the answer is for.",
+          "dur": 14.1,
+          "beat": "The goal sentence fills in and Outcome, Purpose and Audience tags attach",
+          "move": "show",
+          "anchor": "one outcome",
+          "frames": [
+            {
+              "id": "s4-c2.f1",
+              "parent": "s4-c2",
+              "text": "The first part is one outcome with a purpose and an audience,",
+              "f0": 0.0,
+              "f1": 0.3675,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s4-c2.f2",
+              "parent": "s4-c2",
+              "text": "for example a short answer for a support lead deciding",
+              "f0": 0.3675,
+              "f1": 0.6749,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s4-c2.f3",
+              "parent": "s4-c2",
+              "text": "whether to escalate. The purpose says what the answer is for.",
+              "f0": 0.6749,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s4-c3",
+          "text": "The second part is constraints. A constraint says what to avoid, such as legal advice, or an answer longer than five sentences. Constraints keep the answer inside what the client accepts.",
+          "dur": 13.3,
+          "beat": "Two constraint tags attach to the goal with stop marks",
+          "move": "deliver",
+          "anchor": "second part is constraints",
+          "frames": [
+            {
+              "id": "s4-c3.f1",
+              "parent": "s4-c3",
+              "text": "The second part is constraints. A constraint says what to avoid,",
+              "f0": 0.0,
+              "f1": 0.3895,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s4-c3.f2",
+              "parent": "s4-c3",
+              "text": "such as legal advice, or an answer longer than five sentences.",
+              "f0": 0.3895,
+              "f1": 0.718,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s4-c3.f3",
+              "parent": "s4-c3",
+              "text": "Constraints keep the answer inside what the client accepts.",
+              "f0": 0.718,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s4-c4",
+          "text": "The third part is the sources and a when unsure rule. Microsoft’s advanced prompt engineering guide for Foundry, May twenty twenty six, and Google’s Gemini guide both say to tie factual tasks to supplied context and set a clear when unsure policy.",
+          "dur": 17.8,
+          "beat": "A Sources tag and a when unsure rule attach, with Microsoft and Google source tags",
+          "move": "deliver",
+          "anchor": "tie factual tasks to supplied context",
+          "frames": [
+            {
+              "id": "s4-c4.f1",
+              "parent": "s4-c4",
+              "text": "The third part is the sources and a when unsure rule.",
+              "f0": 0.0,
+              "f1": 0.2231,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s4-c4.f2",
+              "parent": "s4-c4",
+              "text": "Microsoft’s advanced prompt engineering guide for Foundry,",
+              "f0": 0.2231,
+              "f1": 0.4413,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s4-c4.f3",
+              "parent": "s4-c4",
+              "text": "May twenty twenty six, and Google’s Gemini guide both say to tie",
+              "f0": 0.4413,
+              "f1": 0.6862,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s4-c4.f4",
+              "parent": "s4-c4",
+              "text": "factual tasks to supplied context and set a clear when unsure policy.",
+              "f0": 0.6862,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s4-c5",
+          "text": "Naming the allowed sources gives the model a permitted answer when they hold no answer, which is not found. That beats a guess. So how much context should we add?",
+          "dur": 12.8,
+          "beat": "A not found answer card appears beside a guess card that is crossed out",
+          "move": "follow",
+          "anchor": "permitted answer",
+          "frames": [
+            {
+              "id": "s4-c5.f1",
+              "parent": "s4-c5",
+              "text": "Naming the allowed sources gives the model a permitted",
+              "f0": 0.0,
+              "f1": 0.2907,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s4-c5.f2",
+              "parent": "s4-c5",
+              "text": "answer when they hold no answer, which is not found.",
+              "f0": 0.2907,
+              "f1": 0.6642,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s4-c5.f3",
+              "parent": "s4-c5",
+              "text": "That beats a guess. So how much context should we add?",
+              "f0": 0.6642,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        }
+      ],
+      "learning_point": "A usable goal states one outcome with a purpose and audience, constraints, and the allowed sources with a when unsure rule.",
+      "example_or_motif": "goal sentence"
+    },
+    {
+      "id": "s05",
+      "title": "Context that earns its place",
+      "tagline": "Every item must help the decision, because every item costs room",
+      "bg": "bg-fde.png",
+      "layout": "flow",
+      "cues": [
+        {
+          "id": "s5-c1",
+          "text": "Once the goal and sources are named, we are tempted to add everything that might help. Context needs a test, because each item has to earn its place.",
+          "dur": 12.0,
+          "beat": "A pile of five context chips appears on the left",
+          "move": "ground",
+          "anchor": "earn its place",
+          "frames": [
+            {
+              "id": "s5-c1.f1",
+              "parent": "s5-c1",
+              "text": "Once the goal and sources are named,",
+              "f0": 0.0,
+              "f1": 0.2567,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s5-c1.f2",
+              "parent": "s5-c1",
+              "text": "we are tempted to add everything that might help.",
+              "f0": 0.2567,
+              "f1": 0.5239,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s5-c1.f3",
+              "parent": "s5-c1",
+              "text": "Context needs a test, because each item has to earn its place.",
+              "f0": 0.5239,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s5-c2",
+          "text": "The test is one question per item. What decision does this help? If the answer is none, the item stays out. If it helps, it goes in.",
+          "dur": 11.6,
+          "beat": "A filter gate appears and purpose tags attach to chips one by one",
+          "move": "deliver",
+          "anchor": "What decision does this help",
+          "frames": [
+            {
+              "id": "s5-c2.f1",
+              "parent": "s5-c2",
+              "text": "The test is one question per item. What decision does this help?",
+              "f0": 0.0,
+              "f1": 0.4813,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s5-c2.f2",
+              "parent": "s5-c2",
+              "text": "If the answer is none, the item stays out. If it helps, it goes in.",
+              "f0": 0.4813,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s5-c3",
+          "text": "The reason is cost. Context sits in the window and is billed as input, so each item takes room and money. Cluttered context can also make it harder to use what matters.",
+          "dur": 13.7,
+          "beat": "A window bar fills as chips enter, with a billed as input tag",
+          "move": "deliver",
+          "anchor": "billed as input",
+          "frames": [
+            {
+              "id": "s5-c3.f1",
+              "parent": "s5-c3",
+              "text": "The reason is cost. Context sits in the window and is billed as input,",
+              "f0": 0.0,
+              "f1": 0.3999,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s5-c3.f2",
+              "parent": "s5-c3",
+              "text": "so each item takes room and money.",
+              "f0": 0.3999,
+              "f1": 0.6639,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s5-c3.f3",
+              "parent": "s5-c3",
+              "text": "Cluttered context can also make it harder to use what matters.",
+              "f0": 0.6639,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s5-c4",
+          "text": "Picture a pile with a policy section, a glossary, a full email thread, last year’s report and a style guide. Only the policy section and the question carry a purpose tag, so only those pass.",
+          "dur": 14.9,
+          "beat": "Two chips pass through the gate and three grey out",
+          "move": "show",
+          "anchor": "Only the policy section",
+          "frames": [
+            {
+              "id": "s5-c4.f1",
+              "parent": "s5-c4",
+              "text": "Picture a pile with a policy section, a glossary, a full email thread,",
+              "f0": 0.0,
+              "f1": 0.4088,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s5-c4.f2",
+              "parent": "s5-c4",
+              "text": "last year’s report and a style guide. Only the policy section",
+              "f0": 0.4088,
+              "f1": 0.7059,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s5-c4.f3",
+              "parent": "s5-c4",
+              "text": "and the question carry a purpose tag, so only those pass.",
+              "f0": 0.7059,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s5-c5",
+          "text": "A longer prompt is therefore no better a prompt. A shorter one is easier to check. How will we check the work when it comes back?",
+          "dur": 11.2,
+          "beat": "The two kept chips remain and a question mark appears at the output",
+          "move": "follow",
+          "anchor": "easier to check",
+          "frames": [
+            {
+              "id": "s5-c5.f1",
+              "parent": "s5-c5",
+              "text": "A longer prompt is therefore no better a prompt. A shorter one is",
+              "f0": 0.0,
+              "f1": 0.5347,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s5-c5.f2",
+              "parent": "s5-c5",
+              "text": "easier to check. How will we check the work when it comes back?",
+              "f0": 0.5347,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        }
+      ],
+      "learning_point": "Context is chosen item by item against the decision it helps; extra context costs room and money.",
+      "example_or_motif": "context filter"
+    },
+    {
+      "id": "s06",
+      "title": "Success you can check",
+      "tagline": "Checks on the output, written before the prompt is sent",
+      "bg": "bg-fde.png",
+      "layout": "flow",
+      "cues": [
+        {
+          "id": "s6-c1",
+          "text": "The last heading decides whether the work can be judged at all. Success criteria are checks on the output that we write before we send the prompt.",
+          "dur": 11.6,
+          "beat": "An empty output card appears beside an empty checklist",
+          "move": "ground",
+          "anchor": "checks on the output",
+          "frames": [
+            {
+              "id": "s6-c1.f1",
+              "parent": "s6-c1",
+              "text": "The last heading decides whether the work can be judged at all.",
+              "f0": 0.0,
+              "f1": 0.4094,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s6-c1.f2",
+              "parent": "s6-c1",
+              "text": "Success criteria are checks on the output",
+              "f0": 0.4094,
+              "f1": 0.7309,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s6-c1.f3",
+              "parent": "s6-c1",
+              "text": "that we write before we send the prompt.",
+              "f0": 0.7309,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s6-c2",
+          "text": "They differ from the client’s acceptance criteria. Acceptance criteria say when the client accepts the delivered system. Success criteria say when one output is good enough to use, and they let us evaluate the output later.",
+          "dur": 15.3,
+          "beat": "Two labelled boxes appear, acceptance criteria for the system and success criteria for one output",
+          "move": "deliver",
+          "anchor": "They differ from",
+          "frames": [
+            {
+              "id": "s6-c2.f1",
+              "parent": "s6-c2",
+              "text": "They differ from the client’s acceptance criteria.",
+              "f0": 0.0,
+              "f1": 0.1945,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s6-c2.f2",
+              "parent": "s6-c2",
+              "text": "Acceptance criteria say when the client accepts the delivered system.",
+              "f0": 0.1945,
+              "f1": 0.5057,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s6-c2.f3",
+              "parent": "s6-c2",
+              "text": "Success criteria say when one output is good enough to use,",
+              "f0": 0.5057,
+              "f1": 0.8313,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s6-c2.f4",
+              "parent": "s6-c2",
+              "text": "and they let us evaluate the output later.",
+              "f0": 0.8313,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s6-c3",
+          "text": "A criterion that cannot be checked cannot guide a model or a reviewer. Good ones include the output format and an allowed answer of not found.",
+          "dur": 11.2,
+          "beat": "A vague criterion appears with a warning mark",
+          "move": "deliver",
+          "anchor": "cannot be checked",
+          "frames": [
+            {
+              "id": "s6-c3.f1",
+              "parent": "s6-c3",
+              "text": "A criterion that cannot be checked cannot guide a model or a reviewer.",
+              "f0": 0.0,
+              "f1": 0.4997,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s6-c3.f2",
+              "parent": "s6-c3",
+              "text": "Good ones include the output format",
+              "f0": 0.4997,
+              "f1": 0.7444,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s6-c3.f3",
+              "parent": "s6-c3",
+              "text": "and an allowed answer of not found.",
+              "f0": 0.7444,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s6-c4",
+          "text": "A weak criterion says be accurate. The rewrite says give one figure, quote its source sentence, and say not found if no passage states it. Each can be ticked on the output.",
+          "dur": 13.7,
+          "beat": "The weak criterion is replaced by three checks that tick against the output card",
+          "move": "show",
+          "anchor": "give one figure",
+          "frames": [
+            {
+              "id": "s6-c4.f1",
+              "parent": "s6-c4",
+              "text": "A weak criterion says be accurate. The rewrite says give one figure,",
+              "f0": 0.0,
+              "f1": 0.4398,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s6-c4.f2",
+              "parent": "s6-c4",
+              "text": "quote its source sentence, and say not found if no passage states it.",
+              "f0": 0.4398,
+              "f1": 0.8482,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s6-c4.f3",
+              "parent": "s6-c4",
+              "text": "Each can be ticked on the output.",
+              "f0": 0.8482,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s6-c5",
+          "text": "OpenAI’s prompt engineering guide, which carries no date, warns that model snapshots can respond differently to the same prompt. Written checks show when an answer shifts. What does all this look like on one task held constant?",
+          "dur": 15.8,
+          "beat": "A snapshot A and snapshot B pair appears with the same checklist applied, then two empty prompt cards",
+          "move": "follow",
+          "anchor": "model snapshots can respond differently",
+          "frames": [
+            {
+              "id": "s6-c5.f1",
+              "parent": "s6-c5",
+              "text": "OpenAI’s prompt engineering guide, which carries no date,",
+              "f0": 0.0,
+              "f1": 0.2901,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s6-c5.f2",
+              "parent": "s6-c5",
+              "text": "warns that model snapshots can respond differently to the same prompt.",
+              "f0": 0.2901,
+              "f1": 0.573,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s6-c5.f3",
+              "parent": "s6-c5",
+              "text": "Written checks show when an answer shifts.",
+              "f0": 0.573,
+              "f1": 0.8022,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s6-c5.f4",
+              "parent": "s6-c5",
+              "text": "What does all this look like on one task held constant?",
+              "f0": 0.8022,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        }
+      ],
+      "learning_point": "Success criteria are checkable tests on one output, written before sending, and differ from the client acceptance criteria.",
+      "example_or_motif": "checklist"
+    },
+    {
+      "id": "s07",
+      "title": "Plain prompt and GCS prompt on the same task",
+      "tagline": "Same question, same sources, only the prompt changes",
+      "bg": "bg-fde.png",
+      "layout": "flow",
+      "cues": [
+        {
+          "id": "s7-c1",
+          "text": "Now the same discipline on an insurer. The client is a mid size general insurer whose chief operating officer says claims are too slow. Everything here is illustrative, and we claim no run.",
+          "dur": 14.1,
+          "beat": "A client tag appears with an Illustrative label",
+          "move": "ground",
+          "anchor": "mid size general insurer",
+          "frames": [
+            {
+              "id": "s7-c1.f1",
+              "parent": "s7-c1",
+              "text": "Now the same discipline on an insurer. The client is a mid size",
+              "f0": 0.0,
+              "f1": 0.308,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s7-c1.f2",
+              "parent": "s7-c1",
+              "text": "general insurer whose chief operating officer says claims are",
+              "f0": 0.308,
+              "f1": 0.6217,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s7-c1.f3",
+              "parent": "s7-c1",
+              "text": "too slow. Everything here is illustrative, and we claim no run.",
+              "f0": 0.6217,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s7-c2",
+          "text": "We hold the task and the sources constant. The question is the target time to first contact after a claim is reported. The paperwork is the process notes and the complaint summaries. A target time appears in neither.",
+          "dur": 16.2,
+          "beat": "A question card and two source documents appear, marked no target",
+          "move": "deliver",
+          "anchor": "hold the task and the sources constant",
+          "frames": [
+            {
+              "id": "s7-c2.f1",
+              "parent": "s7-c2",
+              "text": "We hold the task and the sources constant. The question is",
+              "f0": 0.0,
+              "f1": 0.2525,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s7-c2.f2",
+              "parent": "s7-c2",
+              "text": "the target time to first contact after a claim is reported.",
+              "f0": 0.2525,
+              "f1": 0.5459,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s7-c2.f3",
+              "parent": "s7-c2",
+              "text": "The paperwork is the process notes and the complaint summaries.",
+              "f0": 0.5459,
+              "f1": 0.8331,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s7-c2.f4",
+              "parent": "s7-c2",
+              "text": "A target time appears in neither.",
+              "f0": 0.8331,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s7-c3",
+          "text": "The plain prompt says: tell me the target time to first contact, using our documents. It leaves open what happens when the target is missing. The system may guess, use general knowledge or stop.",
+          "dur": 14.5,
+          "beat": "The plain prompt card appears on the left with three open arrows",
+          "move": "show",
+          "anchor": "plain prompt says",
+          "frames": [
+            {
+              "id": "s7-c3.f1",
+              "parent": "s7-c3",
+              "text": "The plain prompt says: tell me the target time to first contact, using",
+              "f0": 0.0,
+              "f1": 0.3655,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s7-c3.f2",
+              "parent": "s7-c3",
+              "text": "our documents. It leaves open what happens when the target is missing.",
+              "f0": 0.3655,
+              "f1": 0.7098,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s7-c3.f3",
+              "parent": "s7-c3",
+              "text": "The system may guess, use general knowledge or stop.",
+              "f0": 0.7098,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s7-c4",
+          "text": "The GCS prompt states a goal, one figure with its source passage. Its context is those two documents only. Its success test is the figure and a quote, or not found with the missing document named. So the next action is to report not found.",
+          "dur": 19.1,
+          "beat": "The GCS prompt card appears on the right with highlighted Goal, Context and Success lines and one arrow",
+          "move": "show",
+          "anchor": "GCS prompt states a goal",
+          "frames": [
+            {
+              "id": "s7-c4.f1",
+              "parent": "s7-c4",
+              "text": "The GCS prompt states a goal, one figure with its source passage.",
+              "f0": 0.0,
+              "f1": 0.3013,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s7-c4.f2",
+              "parent": "s7-c4",
+              "text": "Its context is those two documents only. Its success test is the",
+              "f0": 0.3013,
+              "f1": 0.5845,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s7-c4.f3",
+              "parent": "s7-c4",
+              "text": "figure and a quote, or not found with the missing document named.",
+              "f0": 0.5845,
+              "f1": 0.8385,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s7-c4.f4",
+              "parent": "s7-c4",
+              "text": "So the next action is to report not found.",
+              "f0": 0.8385,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s7-c5",
+          "text": "We compared what each prompt specifies, and ran neither. Is anything left to chance once the prompt is this clear?",
+          "dur": 8.7,
+          "beat": "A no run claimed note appears and a question mark follows on the prompt pair",
+          "move": "follow",
+          "anchor": "ran neither",
+          "frames": [
+            {
+              "id": "s7-c5.f1",
+              "parent": "s7-c5",
+              "text": "We compared what each prompt specifies, and ran neither.",
+              "f0": 0.0,
+              "f1": 0.5006,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s7-c5.f2",
+              "parent": "s7-c5",
+              "text": "Is anything left to chance once the prompt is this clear?",
+              "f0": 0.5006,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        }
+      ],
+      "learning_point": "Holding task and sources constant, compare what a plain prompt and a GCS prompt tell the system to do when a document is missing.",
+      "example_or_motif": "two prompts"
+    },
+    {
+      "id": "s08",
+      "title": "What a prompt cannot guarantee",
+      "tagline": "Instructions guide; the application controls access",
+      "bg": "bg-fde.png",
+      "layout": "flow",
+      "cues": [
+        {
+          "id": "s8-c1",
+          "text": "Quite a lot is left to chance. A prompt is written guidance, and other things shape a run too.",
+          "dur": 8.3,
+          "beat": "A prompt layer bar appears at the top",
+          "move": "ground",
+          "anchor": "written guidance",
+          "frames": [
+            {
+              "id": "s8-c1.f1",
+              "parent": "s8-c1",
+              "text": "Quite a lot is left to chance.",
+              "f0": 0.0,
+              "f1": 0.3336,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s8-c1.f2",
+              "parent": "s8-c1",
+              "text": "A prompt is written guidance, and other things shape a run too.",
+              "f0": 0.3336,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s8-c2",
+          "text": "Microsoft’s advanced prompt engineering documentation, May twenty twenty six, says a system message influences the model and does not guarantee compliance. So prompt instructions are probabilistic guidance.",
+          "dur": 11.6,
+          "beat": "A Microsoft source tag appears under the prompt layer with the note influences and no guarantee",
+          "move": "deliver",
+          "anchor": "does not guarantee compliance",
+          "frames": [
+            {
+              "id": "s8-c2.f1",
+              "parent": "s8-c2",
+              "text": "Microsoft’s advanced prompt engineering documentation,",
+              "f0": 0.0,
+              "f1": 0.2424,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s8-c2.f2",
+              "parent": "s8-c2",
+              "text": "May twenty twenty six, says a system message influences",
+              "f0": 0.2424,
+              "f1": 0.4912,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s8-c2.f3",
+              "parent": "s8-c2",
+              "text": "the model and does not guarantee compliance.",
+              "f0": 0.4912,
+              "f1": 0.7505,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s8-c2.f4",
+              "parent": "s8-c2",
+              "text": "So prompt instructions are probabilistic guidance.",
+              "f0": 0.7505,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s8-c3",
+          "text": "Explicit policies, tool results, budgets, stop rules and approvals also govern a run. A tool result can change the next step, and a budget can end the run.",
+          "dur": 12.0,
+          "beat": "Five governing items appear one by one beneath the prompt layer",
+          "move": "deliver",
+          "anchor": "tool results",
+          "frames": [
+            {
+              "id": "s8-c3.f1",
+              "parent": "s8-c3",
+              "text": "Explicit policies, tool results, budgets,",
+              "f0": 0.0,
+              "f1": 0.311,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s8-c3.f2",
+              "parent": "s8-c3",
+              "text": "stop rules and approvals also govern a run.",
+              "f0": 0.311,
+              "f1": 0.6041,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s8-c3.f3",
+              "parent": "s8-c3",
+              "text": "A tool result can change the next step, and a budget can end the run.",
+              "f0": 0.6041,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s8-c4",
+          "text": "Take an agent that searches a document store and sends replies. Its permissions are set in code: the store only, and replies behind an approval step. Microsoft’s least privilege guidance for AI agents, November twenty twenty six, recommends allowing only the tools and actions needed and verifying authorization downstream on each call.",
+          "dur": 22.0,
+          "beat": "A control layer boundary appears with the store allowed, the reply tool behind an approval gate, and a Microsoft source tag",
+          "move": "show",
+          "anchor": "least privilege guidance",
+          "frames": [
+            {
+              "id": "s8-c4.f1",
+              "parent": "s8-c4",
+              "text": "Take an agent that searches a document store and sends replies.",
+              "f0": 0.0,
+              "f1": 0.1851,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s8-c4.f2",
+              "parent": "s8-c4",
+              "text": "Its permissions are set in code: the store only, and replies behind",
+              "f0": 0.1851,
+              "f1": 0.3919,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s8-c4.f3",
+              "parent": "s8-c4",
+              "text": "an approval step. Microsoft’s least privilege guidance for AI agents,",
+              "f0": 0.3919,
+              "f1": 0.6189,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s8-c4.f4",
+              "parent": "s8-c4",
+              "text": "November twenty twenty six, recommends allowing only the tools and",
+              "f0": 0.6189,
+              "f1": 0.7939,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s8-c4.f5",
+              "parent": "s8-c4",
+              "text": "actions needed and verifying authorization downstream on each call.",
+              "f0": 0.7939,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s8-c5",
+          "text": "Instructions guide and the application checks access, which is our own synthesis of the two pages. A missing mandatory approval stops the action whatever the prompt says. So what do we decide?",
+          "dur": 13.7,
+          "beat": "The boundary highlights and a synthesis tag appears, then the approval gate shows a stop",
+          "move": "follow",
+          "anchor": "our own synthesis",
+          "frames": [
+            {
+              "id": "s8-c5.f1",
+              "parent": "s8-c5",
+              "text": "Instructions guide and the application checks access, which is",
+              "f0": 0.0,
+              "f1": 0.324,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s8-c5.f2",
+              "parent": "s8-c5",
+              "text": "our own synthesis of the two pages. A missing mandatory approval",
+              "f0": 0.324,
+              "f1": 0.6679,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s8-c5.f3",
+              "parent": "s8-c5",
+              "text": "stops the action whatever the prompt says. So what do we decide?",
+              "f0": 0.6679,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        }
+      ],
+      "learning_point": "A system message influences but does not guarantee compliance; policies, tool results, budgets, stop rules, approvals and permissions in code also govern a run.",
+      "example_or_motif": "two layers"
+    },
+    {
+      "id": "s09",
+      "title": "Decision, and the vocabulary ahead",
+      "tagline": "Write it, check it, decide what the application enforces",
+      "bg": "bg-fde.png",
+      "layout": "flow",
+      "cues": [
+        {
+          "id": "s9-c1",
+          "text": "The decision has three parts. We write the GCS prompt before sending, we check it against its own success criteria, and we decide what the application enforces.",
+          "dur": 11.6,
+          "beat": "Three decision steps appear in a row: write, check, enforce",
+          "move": "ground",
+          "anchor": "three parts",
+          "frames": [
+            {
+              "id": "s9-c1.f1",
+              "parent": "s9-c1",
+              "text": "The decision has three parts. We write the GCS prompt before sending,",
+              "f0": 0.0,
+              "f1": 0.4996,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s9-c1.f2",
+              "parent": "s9-c1",
+              "text": "we check it against its own success criteria,",
+              "f0": 0.4996,
+              "f1": 0.7582,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s9-c1.f3",
+              "parent": "s9-c1",
+              "text": "and we decide what the application enforces.",
+              "f0": 0.7582,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s9-c2",
+          "text": "Writing first matters because a prompt written afterwards tends to describe the output we already have. Checking matters because a criterion we cannot tick against the prompt cannot be ticked against the answer.",
+          "dur": 14.1,
+          "beat": "The write and check steps highlight in turn with a reason tag each",
+          "move": "deliver",
+          "anchor": "written afterwards",
+          "frames": [
+            {
+              "id": "s9-c2.f1",
+              "parent": "s9-c2",
+              "text": "Writing first matters because a prompt written",
+              "f0": 0.0,
+              "f1": 0.1876,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s9-c2.f2",
+              "parent": "s9-c2",
+              "text": "afterwards tends to describe the output we already have.",
+              "f0": 0.1876,
+              "f1": 0.4988,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s9-c2.f3",
+              "parent": "s9-c2",
+              "text": "Checking matters because a criterion we cannot tick",
+              "f0": 0.4988,
+              "f1": 0.7567,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s9-c2.f4",
+              "parent": "s9-c2",
+              "text": "against the prompt cannot be ticked against the answer.",
+              "f0": 0.7567,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s9-c3",
+          "text": "For the insurer, the illustrative first contact prompt would be written and checked for its figure, its quote and its not found option. Only then is anything sent.",
+          "dur": 12.0,
+          "beat": "A prompt card with three checks ticking appears under the steps, labelled idea only",
+          "move": "show",
+          "anchor": "first contact prompt",
+          "frames": [
+            {
+              "id": "s9-c3.f1",
+              "parent": "s9-c3",
+              "text": "For the insurer, the illustrative first contact",
+              "f0": 0.0,
+              "f1": 0.2803,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s9-c3.f2",
+              "parent": "s9-c3",
+              "text": "prompt would be written and checked for its figure,",
+              "f0": 0.2803,
+              "f1": 0.5704,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s9-c3.f3",
+              "parent": "s9-c3",
+              "text": "its quote and its not found option. Only then is anything sent.",
+              "f0": 0.5704,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s9-c4",
+          "text": "Some vocabulary prepares us for later work. Microsoft Foundry is the current name, and Azure AI Studio and Azure AI Foundry are earlier names. Microsoft’s September twenty twenty six overview describes a single Foundry resource with projects.",
+          "dur": 15.8,
+          "beat": "A Foundry name card with earlier names and a source tag appears",
+          "move": "deliver",
+          "anchor": "single Foundry resource",
+          "frames": [
+            {
+              "id": "s9-c4.f1",
+              "parent": "s9-c4",
+              "text": "Some vocabulary prepares us for later work.",
+              "f0": 0.0,
+              "f1": 0.1895,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s9-c4.f2",
+              "parent": "s9-c4",
+              "text": "Microsoft Foundry is the current name, and Azure AI Studio and Azure",
+              "f0": 0.1895,
+              "f1": 0.4724,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s9-c4.f3",
+              "parent": "s9-c4",
+              "text": "AI Foundry are earlier names. Microsoft’s September twenty twenty",
+              "f0": 0.4724,
+              "f1": 0.7211,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s9-c4.f4",
+              "parent": "s9-c4",
+              "text": "six overview describes a single Foundry resource with projects.",
+              "f0": 0.7211,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        },
+        {
+          "id": "s9-c5",
+          "text": "A project holds our work, a deployment is a named model our code can call, and a model call is one request to it. We write and check the prompt, send it that way, and the application enforces the rest.",
+          "dur": 17.0,
+          "beat": "A path of project, deployment and model call boxes draws left to right and the prompt travels along it",
+          "move": "follow",
+          "anchor": "model call is one request",
+          "frames": [
+            {
+              "id": "s9-c5.f1",
+              "parent": "s9-c5",
+              "text": "A project holds our work, a deployment is a named model our code can",
+              "f0": 0.0,
+              "f1": 0.3241,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s9-c5.f2",
+              "parent": "s9-c5",
+              "text": "call, and a model call is one request to it. We write and check the",
+              "f0": 0.3241,
+              "f1": 0.6527,
+              "timing": "measured",
+              "overlong": false
+            },
+            {
+              "id": "s9-c5.f3",
+              "parent": "s9-c5",
+              "text": "prompt, send it that way, and the application enforces the rest.",
+              "f0": 0.6527,
+              "f1": 1.0,
+              "timing": "measured",
+              "overlong": false
+            }
+          ]
+        }
+      ],
+      "learning_point": "Write the GCS prompt before sending, check it against its criteria, decide what the application enforces; name project, deployment and model call.",
+      "example_or_motif": "decision path"
+    }
+  ],
+  "voice_notes": [
+    "A good teacher talking to one person beside them. Calm, unhurried, conversational.",
+    "Numbers are spelled out as spoken. GCS is read as the letters G C S."
+  ],
+  "pronounce": {
+    "OpenAI": "Open A I",
+    "GCS": "G C S",
+    "arXiv": "archive",
+    "Foundry": "Foundry",
+    "Anthropic": "Anthropic",
+    "Azure": "Azure",
+    "Gemini": "Jemini",
+    "API": "A P I",
+    "LLM": "L L M",
+    "preprint": "pre print",
+    "preprints": "pre prints"
+  },
+  "motif": "prompt",
+  "narration_schema": "fde-narration-1",
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "-10%",
+  "review_only": false
+}

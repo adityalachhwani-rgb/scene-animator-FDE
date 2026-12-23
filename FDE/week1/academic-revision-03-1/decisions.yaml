@@ -1,0 +1,224 @@
+schema: fde-decisions-1
+note: Every entry is open. A person decides; this file records no decision.
+decisions:
+- id: G1-01
+  status: open
+  owner: Vishnu, Nishchay
+  question: Keep seven videos with the agent introduction in Video 2 and the rationale in Video 5 (Option A), or add an eighth video (Option B).
+  recommendation: Option A
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-02
+  status: open
+  owner: Nishchay, sheet owner
+  question: 'P1 (W1-23): add the conceptual topic Evaluating LLM outputs to the sheet, with the proposed wording in 14.'
+  recommendation: Accept
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-03
+  status: open
+  owner: Sheet owner
+  question: 'P2: make Goal-oriented prompting (GCS) its own numbered topic.'
+  recommendation: Accept
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-04a
+  status: open
+  owner: Sheet owner
+  question: 'P3: add how LLMs process information, and deciding whether goal-oriented prompting is enough, as subtopics of topic 1.'
+  recommendation: Accept
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-04b
+  status: open
+  owner: Sheet owner
+  question: 'P4: add problem hypothesis and open questions as subtopics of Client discovery.'
+  recommendation: Accept
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-05a
+  status: open
+  owner: Sheet owner
+  question: 'P5: give the MLS case a title.'
+  recommendation: Decide separately
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-05b
+  status: open
+  owner: Sheet owner
+  question: 'P6: clarify or remove Azure ML in the Week 1 tools list.'
+  recommendation: Decide separately
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-06
+  status: open
+  owner: Vishnu
+  question: 'P7: add understanding stakeholder expectations as a subtopic of Client discovery.'
+  recommendation: Accept
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-07
+  status: open
+  owner: Vishnu, Nishchay
+  question: 'P8: record the first-level introduction to the term agent, and the rationale for goal-oriented prompting with agentic systems, as in scope.'
+  recommendation: Accept
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-08
+  status: open
+  owner: Academic owner
+  question: 'Recency exceptions for the sources in the effective exception list (03 section 5): decide each one.'
+  recommendation: Accept the foundational items; replace nothing yet
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-09
+  status: open
+  owner: Academic owner
+  question: 'W1-26: whether Video 6 names any public incident. Revision 03.1 builds the video on the insurer exercise and leaves the incidents optional.'
+  recommendation: Leave optional; at most one sentence, with sources
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-10
+  status: open
+  owner: Academic owner
+  question: 'W1-13: the sheet''s term discovery as meta-prompting.'
+  recommendation: Plain words in narration
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-11
+  status: open
+  owner: Academic owner
+  question: Whether Week 1 needs a separate module close.
+  recommendation: 'No: Key Takeaways of Video 7 only'
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-12
+  status: open
+  owner: Academic owner
+  question: Confirm the working baselines (8 to 10 minutes of main speech, 12 minute ceiling, 144 words a minute, 130 words per main scene, 65 to 88 word presenter and outro) as estimates.
+  recommendation: Confirm as estimates
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-13
+  status: open
+  owner: Academic owner
+  question: Accept the supplementary evidence in 04b (Microsoft pages and four papers read by a delegated reader on 23 December 2026) as evidence, after one human confirmation of the passages against the
+    live pages.
+  recommendation: Accept after confirmation
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-14
+  status: open
+  owner: Academic owner
+  question: 'Hybrid models: say hybrid is a label some vendors use, with no origin or date, or drop the term.'
+  recommendation: Say some vendors use it; no date
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-15
+  status: open
+  owner: Vishnu, Nishchay
+  question: 'W1-17: the counting convention for precision and recall in 13 (proposed rule, two examples).'
+  recommendation: Approve the proposed rule
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-16
+  status: open
+  owner: Vishnu, Nishchay
+  question: Proposed FDE override of the design guide rule that every ground cue names the running example. For FDE, the presenter, every scene before the case enters and the closing bridge need not name
+    the MLS case; the presenter names the topic and the decision; the first teaching scene explains the mechanism and why it matters, grounded in a learner need, risk or constraint; no story, analogy, agenda
+    or case is forced into an opening; the last main scene lands on an applied decision without repeating the outro (12). The shared guide is not edited.
+  recommendation: Accept
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-17
+  status: open
+  owner: Vishnu, Nishchay
+  question: The last teaching scene ends with a bridge into the separate Key Takeaways asset and no summary scene (12).
+  recommendation: Accept
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-18
+  status: open
+  owner: Academic owner
+  question: Dispositions for the remaining research gaps G3, G5, G7, G8 and G9 (03 section 7).
+  recommendation: Accept the listed dispositions
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-19
+  status: open
+  owner: Vishnu, Nishchay
+  question: Whether the approved AINP teaching reference may be read to check Video 5 for alignment.
+  recommendation: Allow reading, no import of examples
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: G1-20
+  status: open
+  owner: Academic owner
+  question: 'Optional or removed claims: S16 (NaPiRE) and S15 (RAND) unused; the court case and the consulting report optional; the NAIC count removed.'
+  recommendation: Accept
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: W1-13
+  status: open
+  owner: Academic owner
+  question: 'Carried id: the sheet''s term ''discovery as meta-prompting''. The same question as G1-10; one answer closes both, but the answer must be recorded under each id with its own named person and
+    instruction.'
+  recommendation: 'Same as G1-10: plain words in narration'
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true
+- id: W1-23
+  status: open
+  owner: Sheet owner
+  question: 'Carried id: whether the sheet gains a conceptual topic for outcome four at all (a curriculum amendment). G1-02 approves the proposed topic wording; W1-23 is the decision to amend the sheet.
+    Both are needed; neither is inferred from the other.'
+  recommendation: Accept together with G1-02
+  decided_by: ''
+  decided_on: ''
+  instruction: ''
+  required_for_gate_1: true

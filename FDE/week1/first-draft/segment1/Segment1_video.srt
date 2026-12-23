@@ -1,0 +1,583 @@
+1
+00:00:00,800 --> 00:00:04,897
+Before we design anything for a client, we need to know whether
+
+2
+00:00:04,897 --> 00:00:09,147
+the client’s paperwork can go into a single request to a model.
+
+3
+00:00:09,147 --> 00:00:11,948
+Every later decision depends on that answer.
+
+4
+00:00:12,498 --> 00:00:17,017
+A model call is one request in and one response out.
+
+5
+00:00:17,017 --> 00:00:20,782
+The model can use only what sits inside the request,
+
+6
+00:00:20,782 --> 00:00:24,484
+so the room inside it caps what it can read and write back.
+
+7
+00:00:25,034 --> 00:00:28,998
+Three things share that room: the instructions we write, the
+
+8
+00:00:28,998 --> 00:00:34,233
+document and question we attach, and the reply the model generates.
+
+9
+00:00:34,233 --> 00:00:36,757
+All three come out of one allowance.
+
+10
+00:00:37,307 --> 00:00:42,242
+As a Forward Deployed Engineer, we decide what goes into the request.
+
+11
+00:00:42,242 --> 00:00:43,700
+The client’s permission to send a
+
+12
+00:00:43,700 --> 00:00:46,862
+document at all comes before that choice.
+
+13
+00:00:47,412 --> 00:00:52,389
+So one request has a fixed capacity, shared by input and output.
+
+14
+00:00:52,389 --> 00:00:54,576
+What is that capacity counted in?
+
+15
+00:00:56,876 --> 00:01:01,904
+We left one question open, which is the unit that room is counted in.
+
+16
+00:01:01,904 --> 00:01:05,913
+Every limit and every charge is stated in that unit.
+
+17
+00:01:06,463 --> 00:01:11,245
+The unit is the token. A tokenizer is the program that cuts text
+
+18
+00:01:11,245 --> 00:01:15,719
+into tokens before the model reads it. A token can be a word,
+
+19
+00:01:15,719 --> 00:01:19,547
+a piece of a word, a number or a mark of punctuation.
+
+20
+00:01:20,097 --> 00:01:25,323
+Here is a short sentence cut into tokens. The cuts are illustrative,
+
+21
+00:01:25,323 --> 00:01:28,837
+because each model’s tokenizer cuts differently.
+
+22
+00:01:28,837 --> 00:01:31,333
+Common words tend to stay whole.
+
+23
+00:01:31,883 --> 00:01:36,484
+Now a reference number, shorter than the sentence. It splits into many
+
+24
+00:01:36,484 --> 00:01:41,373
+small pieces and uses more tokens than the sentence did. The ratio
+
+25
+00:01:41,373 --> 00:01:46,605
+of characters to tokens varies with language, formatting and model.
+
+26
+00:01:47,155 --> 00:01:50,757
+So we never plan from pages or words.
+
+27
+00:01:50,757 --> 00:01:54,061
+We count with the tokenizer of the model we will call.
+
+28
+00:01:54,061 --> 00:01:58,548
+Which limit applies to what, since a request has more than one?
+
+29
+00:02:00,848 --> 00:02:04,931
+Now that we can count tokens, we can look at the limits.
+
+30
+00:02:04,931 --> 00:02:09,316
+A model publishes more than one, and they are easy to mix up.
+
+31
+00:02:09,866 --> 00:02:15,079
+The context window is the total one request can hold, input and output
+
+32
+00:02:15,079 --> 00:02:19,967
+together. The output cap is a separate maximum on what the model
+
+33
+00:02:19,967 --> 00:02:24,755
+may generate, an upper limit that promises no particular length.
+
+34
+00:02:25,305 --> 00:02:28,365
+The third amount is the output we reserve,
+
+35
+00:02:28,365 --> 00:02:30,559
+our own allowance for the reply.
+
+36
+00:02:30,559 --> 00:02:34,999
+It must fit in the window beside the input and under the output cap.
+
+37
+00:02:35,549 --> 00:02:37,930
+Reasoning models add a wrinkle.
+
+38
+00:02:37,930 --> 00:02:41,873
+Microsoft’s Foundry documentation on reasoning models,
+
+39
+00:02:41,873 --> 00:02:46,192
+read in December twenty twenty six, says reasoning tokens occupy
+
+40
+00:02:46,192 --> 00:02:51,494
+space in the context window and are billed as output tokens.
+
+41
+00:02:52,044 --> 00:02:55,966
+Microsoft’s Foundry documentation, updated in November twenty
+
+42
+00:02:55,966 --> 00:03:00,909
+twenty six, lists limits model by model. A later version of
+
+43
+00:03:00,909 --> 00:03:05,474
+one listed model has a larger window than the earlier one.
+
+44
+00:03:06,024 --> 00:03:11,279
+Three amounts, then, each read for the exact model version: input,
+
+45
+00:03:11,279 --> 00:03:15,478
+reserved output and the cap. How do we turn them into a check?
+
+46
+00:03:17,778 --> 00:03:20,625
+A budget turns those three amounts into a
+
+47
+00:03:20,625 --> 00:03:23,847
+check we can run before anything is sent.
+
+48
+00:03:23,847 --> 00:03:27,343
+These numbers are made up and belong to no real model.
+
+49
+00:03:27,893 --> 00:03:32,454
+Say the window holds twenty thousand tokens and the output cap
+
+50
+00:03:32,454 --> 00:03:36,981
+is eight thousand. The instructions take one thousand tokens,
+
+51
+00:03:36,981 --> 00:03:40,967
+because instructions are tokens too. The document takes
+
+52
+00:03:40,967 --> 00:03:45,421
+twelve thousand, and we reserve four thousand for the reply.
+
+53
+00:03:45,971 --> 00:03:50,670
+Input is thirteen thousand and the reserve is four thousand,
+
+54
+00:03:50,670 --> 00:03:53,572
+so seventeen thousand are spoken for.
+
+55
+00:03:53,572 --> 00:03:56,461
+That leaves three thousand to spare,
+
+56
+00:03:56,461 --> 00:04:00,832
+and the reserve sits under the eight thousand cap. Both checks pass.
+
+57
+00:04:01,382 --> 00:04:06,164
+Now suppose the document takes nineteen thousand tokens.
+
+58
+00:04:06,164 --> 00:04:08,803
+The total becomes twenty four thousand,
+
+59
+00:04:08,803 --> 00:04:12,622
+four thousand over the window, so we act before sending,
+
+60
+00:04:12,622 --> 00:04:16,549
+by shortening the document or selecting the parts that matter.
+
+61
+00:04:17,099 --> 00:04:20,200
+So the budget tells us whether a request fits,
+
+62
+00:04:20,200 --> 00:04:23,284
+and nothing about how well the model uses it.
+
+63
+00:04:23,284 --> 00:04:27,322
+Does a document that fits always get read properly?
+
+64
+00:04:29,622 --> 00:04:34,136
+A request that fits can still be used badly. Researchers have
+
+65
+00:04:34,136 --> 00:04:38,979
+measured this, and each finding comes with its date and its limits.
+
+66
+00:04:39,529 --> 00:04:42,297
+In a July twenty twenty three paper,
+
+67
+00:04:42,297 --> 00:04:47,019
+Liu and colleagues reported that performance is often highest when
+
+68
+00:04:47,019 --> 00:04:51,312
+relevant information sits at the beginning or end of the input,
+
+69
+00:04:51,312 --> 00:04:55,237
+and degrades in the middle. This is called lost in the middle.
+
+70
+00:04:55,787 --> 00:04:58,653
+In July twenty twenty five the vendor Chroma
+
+71
+00:04:58,653 --> 00:05:02,528
+published a technical report on eighteen models.
+
+72
+00:05:02,528 --> 00:05:07,763
+Holding task complexity constant and varying only input length,
+
+73
+00:05:07,763 --> 00:05:13,009
+it reported worse performance as input grew. It is not peer reviewed.
+
+74
+00:05:13,559 --> 00:05:18,772
+A May twenty twenty six preprint, version one and not peer reviewed,
+
+75
+00:05:18,772 --> 00:05:22,703
+reports that on reasoning tasks some models do much worse when
+
+76
+00:05:22,703 --> 00:05:26,411
+the task sits in the middle of a long context than at the end.
+
+77
+00:05:26,411 --> 00:05:29,854
+The effect depends on the model and the filler text,
+
+78
+00:05:29,854 --> 00:05:33,615
+and grows with context length for the vulnerable models.
+
+79
+00:05:34,165 --> 00:05:37,100
+None of this describes a deployment of ours,
+
+80
+00:05:37,100 --> 00:05:41,239
+so we test our own model before trusting it with long input.
+
+81
+00:05:41,239 --> 00:05:45,478
+Apart from missed detail, what does a long input cost?
+
+82
+00:05:47,778 --> 00:05:52,834
+Missed detail is not the only price of a long input. Length also
+
+83
+00:05:52,834 --> 00:05:57,565
+changes what each request costs, and may change how long we wait.
+
+84
+00:05:58,115 --> 00:06:02,495
+Billing counts the input tokens we send and the output tokens we
+
+85
+00:06:02,495 --> 00:06:09,286
+receive, so a larger request generally costs more. Delay may rise too,
+
+86
+00:06:09,286 --> 00:06:12,685
+depending on the model and deployment, so we measure it.
+
+87
+00:06:13,235 --> 00:06:17,559
+At a hypothetical two dollars per million input tokens,
+
+88
+00:06:17,559 --> 00:06:21,934
+a twelve thousand token document sent once costs about two cents.
+
+89
+00:06:21,934 --> 00:06:24,239
+Sent with each of a thousand requests,
+
+90
+00:06:24,239 --> 00:06:28,651
+it is twelve million tokens, about twenty four dollars.
+
+91
+00:06:29,201 --> 00:06:31,802
+So sending everything has a price,
+
+92
+00:06:31,802 --> 00:06:36,650
+in money and possibly in waiting time. Resending a long document
+
+93
+00:06:36,650 --> 00:06:40,844
+on every call multiplies that price by the number of calls.
+
+94
+00:06:40,844 --> 00:06:43,932
+When is the whole document still the right choice?
+
+95
+00:06:46,232 --> 00:06:48,801
+Sometimes the whole document should go in,
+
+96
+00:06:48,801 --> 00:06:51,121
+and sometimes it should not.
+
+97
+00:06:51,121 --> 00:06:56,214
+We use four conditions, checked in a fixed order, for every document.
+
+98
+00:06:56,764 --> 00:07:01,561
+First, permission: the client allows the document to be sent,
+
+99
+00:07:01,561 --> 00:07:06,089
+which prevents sending without consent. Microsoft’s May twenty twenty
+
+100
+00:07:06,089 --> 00:07:10,991
+six data privacy documentation says prompts and completions for models
+
+101
+00:07:10,991 --> 00:07:16,575
+sold directly by Azure are not made available to OpenAI or other model
+
+102
+00:07:16,575 --> 00:07:20,769
+providers or used to train foundation models without permission.
+
+103
+00:07:20,769 --> 00:07:24,541
+That informs the client’s decision and never replaces it.
+
+104
+00:07:25,091 --> 00:07:30,888
+Second, fit: the document and reserved output fit with room to spare.
+
+105
+00:07:30,888 --> 00:07:33,466
+That prevents a document that is too long.
+
+106
+00:07:34,016 --> 00:07:39,118
+Third, findable: the relevant part can be located among the rest.
+
+107
+00:07:39,118 --> 00:07:41,294
+That prevents a buried answer.
+
+108
+00:07:41,844 --> 00:07:46,724
+Fourth, answerable: the answer is in the document and our instructions
+
+109
+00:07:46,724 --> 00:07:52,071
+allow a reply of not found, which prevents the model filling a gap.
+
+110
+00:07:52,071 --> 00:07:55,475
+Microsoft’s May twenty twenty six guidance and Google’s
+
+111
+00:07:55,475 --> 00:07:59,695
+guidance both advise locking factual tasks to the supplied
+
+112
+00:07:59,695 --> 00:08:04,066
+context and setting a policy for missing information.
+
+113
+00:08:04,616 --> 00:08:09,885
+That gives us four checks, in order, each tied to one failure.
+
+114
+00:08:09,885 --> 00:08:11,950
+What do we do when a check fails?
+
+115
+00:08:14,250 --> 00:08:17,847
+The checks run in a fixed order, so the failures follow
+
+116
+00:08:17,847 --> 00:08:21,718
+the same order. Each response matches its failure.
+
+117
+00:08:22,268 --> 00:08:27,132
+If permission fails, we stop and ask the client, because asking
+
+118
+00:08:27,132 --> 00:08:32,744
+afterwards is too late. If fit fails, the document is too long,
+
+119
+00:08:32,744 --> 00:08:35,240
+so we select the parts that can answer the question.
+
+120
+00:08:35,790 --> 00:08:37,585
+If findable fails,
+
+121
+00:08:37,585 --> 00:08:40,906
+the answer is buried among pages that do not matter,
+
+122
+00:08:40,906 --> 00:08:46,031
+so we rank and select the pages that can answer. If answerable fails,
+
+123
+00:08:46,031 --> 00:08:50,776
+the document lacks the answer, so we tell the model to say not found.
+
+124
+00:08:51,326 --> 00:08:55,415
+Without that instruction a model may fill the gap with something
+
+125
+00:08:55,415 --> 00:09:00,387
+plausible, as the grounding guidance warns, though not every time.
+
+126
+00:09:00,387 --> 00:09:04,706
+Picture one short generic document altered four ways,
+
+127
+00:09:04,706 --> 00:09:06,743
+once for each failure.
+
+128
+00:09:07,293 --> 00:09:12,839
+Four failures, four responses, in the same order as the checks.
+
+129
+00:09:12,839 --> 00:09:15,730
+What does that mean for a client’s real paperwork?
+
+130
+00:09:18,030 --> 00:09:22,904
+The client is a mid-size general insurer with three kinds of document,
+
+131
+00:09:22,904 --> 00:09:26,890
+namely an annual report, notes on its claims process,
+
+132
+00:09:26,890 --> 00:09:30,503
+and complaint summaries. We know the kinds and nothing
+
+133
+00:09:30,503 --> 00:09:35,248
+about their contents, so every figure here is illustrative.
+
+134
+00:09:35,798 --> 00:09:39,455
+We run the conditions in order, permission first.
+
+135
+00:09:39,455 --> 00:09:44,023
+Before anything is sent we ask the client which kinds we may send,
+
+136
+00:09:44,023 --> 00:09:48,010
+to which deployment, and whether any hold personal data.
+
+137
+00:09:48,010 --> 00:09:51,714
+Vendor terms inform that answer and never replace it.
+
+138
+00:09:52,264 --> 00:09:57,783
+Then fit and findable. The annual report is likely long, so we would
+
+139
+00:09:57,783 --> 00:10:03,422
+select its pages. The process notes may be short enough to send whole.
+
+140
+00:10:03,422 --> 00:10:07,889
+Of the complaint summaries we would select those that mention delay.
+
+141
+00:10:08,439 --> 00:10:10,138
+Last, answerable.
+
+142
+00:10:10,138 --> 00:10:15,624
+If the process notes record no timings, the model cannot find one,
+
+143
+00:10:15,624 --> 00:10:19,273
+so we tell it to say not found and look in other records.
+
+144
+00:10:19,823 --> 00:10:24,299
+The decision rule is the same for every document: permission,
+
+145
+00:10:24,299 --> 00:10:30,133
+then fit, then findable, then answerable. Send whole only when all
+
+146
+00:10:30,133 --> 00:10:35,350
+four pass, and select what can answer when fit or findable fails.

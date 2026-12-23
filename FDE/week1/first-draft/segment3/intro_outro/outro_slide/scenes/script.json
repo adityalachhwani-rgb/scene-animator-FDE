@@ -1,0 +1,72 @@
+{
+  "title": "Week 1: Client Discovery: From a Vague Brief to the Right Questions: outro",
+  "module": "Week 1",
+  "segment": 3,
+  "profile": "fde",
+  "scenes": [
+    {
+      "id": "outro",
+      "title": "Key Takeaways",
+      "tagline": "Client Discovery: From a Vague Brief to the Right Questions",
+      "bg": "bg-fde.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A client request describes a wish, and only evidence shows a problem.",
+          "dur": 5.3,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "Four kinds of question do different jobs,",
+          "dur": 3.3,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc3",
+          "text": "and we ask them from wide to narrow.",
+          "dur": 3.7,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "We write down what is known, assumed and unknown,",
+          "dur": 4.1,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "and each unknown becomes a named request for evidence.",
+          "dur": 4.1,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "Discovery starts from a one line request,",
+          "dur": 3.3,
+          "beat": "The known card (One line request) appears top right"
+        },
+        {
+          "id": "outroc7",
+          "text": "and it ends with a list of evidence requests.",
+          "dur": 4.1,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Evidence requests"
+        },
+        {
+          "id": "outroc8",
+          "text": "So we know what to ask for next, and from whom.",
+          "dur": 4.9,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "A good teacher talking to one person beside them. Relaxed, unhurried, conversational.",
+    "Code words are read as words."
+  ],
+  "pronounce": {},
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "-10%"
+}

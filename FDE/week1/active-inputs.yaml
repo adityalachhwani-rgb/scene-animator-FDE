@@ -1,0 +1,898 @@
+# Active input manifest for FDE Week 1 (versioned, deny by default). Read by scripts/fde_inputs.py.
+# Path rules: relative to the repository root. A file not listed here cannot reach planning, a prompt, a worker pack or a build.
+# production_inputs is EMPTY on purpose: no narration or visual plan is approved, so every real build is blocked.
+# Stages: planning, prompt, worker, build, audit. historical / pending-reconciliation files are readable at audit only.
+manifest_version: 1
+unit: FDE/week1
+profile: fde
+revision: 1
+status: 'PROPOSED: reviewed by nobody. Listing a file here approves nothing; approvals exist only as gate-log rows written by gate.py.'
+selected_narration_revision: FDE/week1/narration-revision-02
+production_inputs: []
+excluded_trees:
+- path: FDE/week1/animated-video/segment1
+  reason: Old Draft 1.1 build output. Removal was intentional; left in place, never an input.
+- path: FDE/week1/animated-video/segment2
+  reason: Old Draft 1.1 build output.
+- path: FDE/week1/animated-video/segment3
+  reason: Old Draft 1.1 build output.
+- path: FDE/week1/animated-video/segment4
+  reason: Old Draft 1.1 build output.
+- path: FDE/week1/animated-video/segment5
+  reason: Old Draft 1.1 build output.
+- path: FDE/week1/animated-video/segment6
+  reason: Old Draft 1.1 build output.
+- path: FDE/week1/animated-video/segment7
+  reason: Old Draft 1.1 build output.
+- path: FDE/week1/animated-video/plan/worker-packs
+  reason: Packs produced from the broken parser; they showed an unknown topic and zero passages.
+- path: FDE/week1/draft-1-review
+  reason: Review package, historical.
+- path: FDE/_archive
+  reason: Read-only archive area (reserved; nothing recovered into it).
+- path: _archive-scene-animator
+  reason: Frozen predecessor pipeline.
+entries:
+- path: FDE/program-documents/FDE_Program_Structure.xlsx
+  role: scope
+  status: active
+  purpose: Master sheet. Governs scope. Never modified by the pipeline.
+  provenance: Program owners; read-only
+  revision: '3775307'
+  allowed_stages: &id001
+  - planning
+  - prompt
+  - worker
+  - audit
+  sha256: 0cc4f799df058e81e401849064206895a2281383e2909ec65db1d14eaca77f08
+- path: FDE/week1/module-inputs.md
+  role: scope
+  status: active
+  purpose: Week 1 outcomes, topics, deferred hands-on and MLS items, generated from the master sheet.
+  provenance: intake.py from the master sheet; intake check reports no errors
+  revision: '3775307'
+  allowed_stages: *id001
+  sha256: 362b9c62d1e0b41349368ea529dc970cc36a721d9546c269af426abb4fb1f0ff
+- path: FDE/week1/research/research-brief-chatgpt.md
+  role: evidence
+  status: active
+  purpose: Current research brief (chatgpt). Supplies claims; each claim still needs a registered source and a located passage.
+  provenance: Same deep-research prompt run in three tools; gate.py briefs passes
+  revision: '3775307'
+  allowed_stages: *id001
+  sha256: e9cda879d7d7ceba6495577d4720283529e280a293c43010c132c419c14b3b73
+- path: FDE/week1/research/research-brief-gemini.md
+  role: evidence
+  status: active
+  purpose: Current research brief (gemini). Supplies claims; each claim still needs a registered source and a located passage.
+  provenance: Same deep-research prompt run in three tools; gate.py briefs passes
+  revision: '3775307'
+  allowed_stages: *id001
+  sha256: b783e4a9cdc379581656d5420e6dceb3d9fd2f25deece1592032c9b60aa00e8f
+- path: FDE/week1/research/research-brief-claude.md
+  role: evidence
+  status: active
+  purpose: Current research brief (claude). Supplies claims; each claim still needs a registered source and a located passage.
+  provenance: Same deep-research prompt run in three tools; gate.py briefs passes
+  revision: '3775307'
+  allowed_stages: *id001
+  sha256: 7799759a32fb20f137d1a4dcad37fcc8a6e77a7d9bcab514c815ffc15a9a52e5
+- path: FDE/week1/research/deep-research-prompt.md
+  role: evidence
+  status: active
+  purpose: The prompt the three briefs answered. Provenance only.
+  provenance: research_prompt.py
+  revision: '3775307'
+  allowed_stages:
+  - audit
+  sha256: 1039215221264c8ce5a3e33d7e61792817a54109d4c952fc39d52512d6c47b7d
+- path: module-animator/references/writing.md
+  role: program_document
+  status: active
+  purpose: Shared narration rules
+  provenance: Repository guidance; profile.py --context
+  revision: e452b09
+  allowed_stages: *id001
+- path: module-animator/references/script-design-principles.md
+  role: program_document
+  status: active
+  purpose: The single script design guide
+  provenance: Repository guidance; profile.py --context
+  revision: e452b09
+  allowed_stages: *id001
+- path: module-animator/profiles/fde/writing.md
+  role: program_document
+  status: active
+  purpose: FDE narration additions
+  provenance: Repository guidance; profile.py --context
+  revision: '3775307'
+  allowed_stages: *id001
+- path: module-animator/profiles/fde/overrides.md
+  role: program_document
+  status: active
+  purpose: Scoped FDE overrides of shared guidance (proposed)
+  provenance: Repository guidance; profile.py --context
+  revision: untracked (working tree, 22 December 2026)
+  allowed_stages: *id001
+- path: module-animator/profiles/fde/program-context.md
+  role: program_document
+  status: active
+  purpose: Audience and program context
+  provenance: Repository guidance; profile.py --context
+  revision: '3775307'
+  allowed_stages: *id001
+- path: module-animator/profiles/fde/qc-guidelines.md
+  role: program_document
+  status: active
+  purpose: FDE QC criteria
+  provenance: Repository guidance; profile.py --context
+  revision: '3775307'
+  allowed_stages: *id001
+- path: FDE/program-documents/production-guidelines.md
+  role: program_document
+  status: active
+  purpose: Production guidelines
+  provenance: Repository guidance; profile.py --context
+  revision: '3775307'
+  allowed_stages: *id001
+- path: FDE/program-documents/stakeholder-feedback.md
+  role: program_document
+  status: active
+  purpose: Recorded stakeholder findings
+  provenance: Repository guidance; profile.py --context
+  revision: '3775307'
+  allowed_stages: *id001
+- path: FDE/week1/FDE-Week1-Revision-01-QC.md
+  role: editorial
+  status: active
+  purpose: 22 December 2026 stakeholder QC of Revision 01, applied in Revision 02.
+  provenance: Academic QC feedback
+  revision: untracked (working tree, 22 December 2026)
+  allowed_stages:
+  - planning
+  - audit
+  sha256: f0e3b761c9d37415b2ef280f901ea9512e6dba66de14700db4aca0e5b18fbd04
+- path: FDE/week1/narration-revision-02/01-Gate-1-plan.md
+  role: editorial
+  status: candidate
+  purpose: Revision 02 Gate 1 academic plan. Proposed; nothing approved.
+  provenance: Claude Code, from the 22 December QC
+  revision: untracked (working tree, 22 December 2026)
+  allowed_stages:
+  - planning
+  - audit
+  sha256: 766ebeea1dbf8022503b215e285a67ae5d3660e8f242d32cb39411b063f73fe2
+- path: FDE/week1/narration-revision-02/02-Gate-1.5-narration.md
+  role: proposed_narration
+  status: candidate
+  purpose: Revision 02 word-for-word narration. The working editorial candidate; not approved.
+  provenance: Claude Code, from the 22 December QC
+  revision: untracked (working tree, 22 December 2026)
+  allowed_stages:
+  - planning
+  - audit
+  sha256: e3fa8431d112d76752bf3a2ed39f75ae16617fc0a681283e3e07b2ae3170b907
+- path: FDE/week1/narration-revision-02/03-Review-notes.md
+  role: editorial
+  status: candidate
+  purpose: Revision 02 review notes and open decisions.
+  provenance: Claude Code, from the 22 December QC
+  revision: untracked (working tree, 22 December 2026)
+  allowed_stages:
+  - planning
+  - audit
+  sha256: 3916813731623d66231feb292558f935bc3817b86d5970416fe7fd7b3e4f4666
+- path: FDE/week1/animated-video/qc-tracker.xlsx
+  role: decision_record
+  status: active
+  purpose: Existing QC workbook. Protected; never edited by a check.
+  provenance: Reviewers
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/animated-video/plan/source-register.md
+  role: evidence
+  status: pending-reconciliation
+  purpose: Historical source register S1 to S32. Needs explicit reconciliation before it can resolve a claim for a writer.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/animated-video/plan/reconciliation.md
+  role: evidence
+  status: pending-reconciliation
+  purpose: Historical reconciliation of the three briefs. Needs re-reconciliation against the current evidence window.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/animated-video/plan/open-decisions.md
+  role: decision_record
+  status: pending-reconciliation
+  purpose: Open decisions W1-11 to W1-26. Still open; must be reconciled before active use.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/program-documents/open-decisions.md
+  role: decision_record
+  status: pending-reconciliation
+  purpose: Program level open decisions.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/animated-video/plan/coverage-matrix.md
+  role: historical
+  status: historical
+  purpose: Old coverage matrix (pre Revision 02).
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/animated-video/plan/segment-plan.md
+  role: historical
+  status: historical
+  purpose: Old segment plan index.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/animated-video/plan/individual-plans/segment1-plan.md
+  role: historical
+  status: historical
+  purpose: Old individual plan for segment 1. Never a production input.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/animated-video/plan/individual-plans/segment2-plan.md
+  role: historical
+  status: historical
+  purpose: Old individual plan for segment 2. Never a production input.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/animated-video/plan/individual-plans/segment3-plan.md
+  role: historical
+  status: historical
+  purpose: Old individual plan for segment 3. Never a production input.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/animated-video/plan/individual-plans/segment4-plan.md
+  role: historical
+  status: historical
+  purpose: Old individual plan for segment 4. Never a production input.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/animated-video/plan/individual-plans/segment5-plan.md
+  role: historical
+  status: historical
+  purpose: Old individual plan for segment 5. Never a production input.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/animated-video/plan/individual-plans/segment6-plan.md
+  role: historical
+  status: historical
+  purpose: Old individual plan for segment 6. Never a production input.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/animated-video/plan/individual-plans/segment7-plan.md
+  role: historical
+  status: historical
+  purpose: Old individual plan for segment 7. Never a production input.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/educational-storyline.md
+  role: historical
+  status: historical
+  purpose: Earlier or derived document; classified, not deleted.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/recommended-video-structure.md
+  role: historical
+  status: historical
+  purpose: Earlier or derived document; classified, not deleted.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/week1-consolidated-narration-review.md
+  role: historical
+  status: historical
+  purpose: Earlier or derived document; classified, not deleted.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/academic-scope.md
+  role: historical
+  status: pending-reconciliation
+  purpose: Earlier or derived document; classified, not deleted.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/curriculum-traceability.md
+  role: historical
+  status: pending-reconciliation
+  purpose: Earlier or derived document; classified, not deleted.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/academic-qc-checklist.md
+  role: historical
+  status: pending-reconciliation
+  purpose: Earlier or derived document; classified, not deleted.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/FDE-Week1-Opening-Readthrough.md
+  role: historical
+  status: pending-reconciliation
+  purpose: Earlier or derived document; classified, not deleted.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: untracked (working tree, 22 December 2026)
+  allowed_stages:
+  - audit
+- path: FDE/week1/FDE-Week1-Claude-Code-Reset.md
+  role: historical
+  status: historical
+  purpose: Earlier or derived document; classified, not deleted.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: untracked (working tree, 22 December 2026)
+  allowed_stages:
+  - audit
+- path: FDE/week1/research/consolidated-research-brief.md
+  role: historical
+  status: pending-reconciliation
+  purpose: Earlier or derived document; classified, not deleted.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/research/reconciliation-matrix.md
+  role: historical
+  status: pending-reconciliation
+  purpose: Earlier or derived document; classified, not deleted.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/research/research-questions.md
+  role: historical
+  status: pending-reconciliation
+  purpose: Earlier or derived document; classified, not deleted.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: '3775307'
+  allowed_stages:
+  - audit
+- path: FDE/week1/narration-revision-01/01-Gate-1-plan.md
+  role: historical
+  status: historical
+  purpose: Earlier or derived document; classified, not deleted.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: 5e24f4a
+  allowed_stages:
+  - audit
+- path: FDE/week1/narration-revision-01/02-Gate-1.5-narration.md
+  role: historical
+  status: historical
+  purpose: Earlier or derived document; classified, not deleted.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: 5e24f4a
+  allowed_stages:
+  - audit
+- path: FDE/week1/narration-revision-01/03-Review-notes.md
+  role: historical
+  status: historical
+  purpose: Earlier or derived document; classified, not deleted.
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: 5e24f4a
+  allowed_stages:
+  - audit
+- path: FDE/week1/draft-1-review/A-narration-review.md
+  role: historical
+  status: historical
+  purpose: Draft 1 review package (one draft behind Draft 1.1).
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: 923d259
+  allowed_stages:
+  - audit
+- path: FDE/week1/draft-1-review/B-intro-outro-review.md
+  role: historical
+  status: historical
+  purpose: Draft 1 review package (one draft behind Draft 1.1).
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: 923d259
+  allowed_stages:
+  - audit
+- path: FDE/week1/draft-1-review/C-content-team-handover.md
+  role: historical
+  status: historical
+  purpose: Draft 1 review package (one draft behind Draft 1.1).
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: 923d259
+  allowed_stages:
+  - audit
+- path: FDE/week1/draft-1-review/E-draft-generation-report.md
+  role: historical
+  status: historical
+  purpose: Draft 1 review package (one draft behind Draft 1.1).
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: 923d259
+  allowed_stages:
+  - audit
+- path: FDE/week1/draft-1-review/progress.md
+  role: historical
+  status: historical
+  purpose: Draft 1 review package (one draft behind Draft 1.1).
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: 923d259
+  allowed_stages:
+  - audit
+- path: FDE/week1/draft-1-review/worker-brief-1.1.md
+  role: historical
+  status: historical
+  purpose: Draft 1 review package (one draft behind Draft 1.1).
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: d144651
+  allowed_stages:
+  - audit
+- path: FDE/week1/draft-1-review/worker-brief.md
+  role: historical
+  status: historical
+  purpose: Draft 1 review package (one draft behind Draft 1.1).
+  provenance: Earlier draft; superseded or awaiting reconciliation
+  revision: 923d259
+  allowed_stages:
+  - audit
+# --- academic-revision-03 entries (generated; candidate, never approved) ---
+- path: FDE/week1/academic-revision-03/00-Executive-Review.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 3ab44983bc354c219403f64ad5c45297eaddd06844ec9216a896e6e6d6b753bc
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03/01-Revised-Academic-Scope.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 002e36d8d48669b6b7cb42f86c979f52d8472a30fe939cc120db4752c056291a
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03/02-Curriculum-Traceability.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 162cc527634a540d1d52ebf86b7072fada1575617dd5545b9e60268b15b8b6e7
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03/03-Research-Reconciliation.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 8b76bfb01fe144cc6ca92adf02161def3418da99b6842ac300b3e6e7d7760782
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03/04-Source-and-Evidence-Register.md
+  role: evidence
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 5235542d2f23e1c226d75f65af4fbb6e3bc20a1f2aae5d866da5c0ca1c717cae
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03/05-Revised-Educational-Storyline.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 05053610298bf84af916285082fe8c36a2bb318f7828929f7868d407a974166a
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03/06-Video-Structure-and-Sequencing.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 6924c90b7d01d72a0424ae6358da8680f65b6ee6b4b6eb1f0d16a76e03541387
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03/07-Case-Study-Strategy.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 0f93cea83431aa820f2d99fc46ebc53352b0e174766074c9d442de129947c8f4
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03/08-Visual-Design-Requirements.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 47346cca8466abbb84d21294d76f96406c917de75aa81c779127c16853c52ee1
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03/09-Academic-QC-Checklist.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 412512160a4d41d0ef64d4e2739b8ae4c9eec33d0c8ce13224871e9a6fb31576
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03/10-Stakeholder-Decisions.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 628041bfdaa68fe3c81c5442ef61dd4409b6b5b641f40600b1083cb9916fc110
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03/11-Validation-Report.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 38750922eb788005bc3ba1ef290375d008ca98a0b78b91d670236b6b317119f1
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03/FDE-Week1-Gate1-Review.xlsx
+  role: editorial
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 6f98964e830bca10e863a966f9f1b8df35de1718a7f2866558a59e23cd910082
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03/individual-plans/video-01-plan.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 62878f4fc6ddb12146761d2561aca05053bb7a906a50598e5d3adf710ed1ba74
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03/individual-plans/video-02-plan.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: fc12d7d7d77f69261a458762ba05b85e0281fe307c1e3df388014fb0634fcae0
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03/individual-plans/video-03-plan.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 74f9b6110856fbb5a6429b006ae7e0a3e05fd935cd619a6a0c6b7f1104a33265
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03/individual-plans/video-04-plan.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 98ce367a2f802bffb00283008b000a1a9300e24d26fbce3e06e680752c89bb65
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03/individual-plans/video-05-plan.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 0c17d759b091ab731e39b74f7120e6f18fc985cbcb973da3beecbdd7142563b9
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03/individual-plans/video-06-plan.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: bb07a34b0d68b742b0b74ae491f16371cc12225fdf26b2e5083debd495ff82c0
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03/individual-plans/video-07-plan.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: b60bd4f31eab857b48da7d04852e8d25d5517d6ef5a182371aea40e73f71491b
+  allowed_stages:
+  - planning
+  - audit
+# --- academic-revision-03-1 entries (generated; candidate, never approved) ---
+- path: FDE/week1/academic-revision-03-1/00-Executive-Review.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: fd6c09a51020f93caa90afa5a10d1fa97c4c65a5f0157f36db0784cc0c9facbd
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/01-Revised-Academic-Scope.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 5d5d98c4296c6cccb58164aac4de3f40a6a66530f2dd80693cfe1b8b833208f7
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/02-Curriculum-Traceability.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 39c3675e86d254c3ca9be23cd745c9aa56149284958e4b1895461d63d0f30f96
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/03-Research-Reconciliation.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 69e883e9584a92af9bd4da9daef37aec18134623f4b58e3229c206ac35fd1e61
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/04-Source-and-Evidence-Register.md
+  role: evidence
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 089e8ae145cf5c433e8d3313543cbaf3a2d0d48a03c6bdd759123ef28b52e4a7
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/04b-Supplementary-Evidence.md
+  role: evidence
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 9d282ae61b59f992b92d83822540e94a6c0c1d292bc6ca06e78ab9e38800c8b1
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/05-Revised-Educational-Storyline.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 29e469be728a044e37e9f868eb40827f9178db382a0ffc7e7c56cea045b37f28
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/06-Video-Structure-and-Sequencing.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 4a70214b900109237083be32adf3460f1bcc26660f7985443c985c3b2ab6cf72
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/07-Case-Study-Strategy.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 97a3815ebbddae7f60f53ccf2c029e0cdead8792b55edf40cad850070f1e908e
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/08-Visual-Design-Requirements.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 2ce67872351db3f4576c99004adf8bb96aa526a93f8a95b4181d78f05380a5a3
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/09-Academic-QC-Checklist.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 1bc75239fa682231ee3d95dd02cc9d9367395fe0eea1c5aa5856aebcd236ec30
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/10-Stakeholder-Decisions.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 939c05d6fc1ad3f864d6a217f8a86b7c361832c1da61c1ca7f2e97e504c15144
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/11-Validation-Report.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 27b46d66e8065d58f66b98366a69e40f03daefcd563e34065229f386e40a6cc0
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/12-Opening-Intentions.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: da9abef931e136cbb624e0797eae0668f899f0eb9b7cbf68a4e1cbf1ea8da9ed
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/13-Counting-Rule-G1-15.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: d8429f8748c8308753fe885db2a730537ccfc5524343ddbac9e7fe737b0f838b
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/14-P1-Proposed-Sheet-Language.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 8c4d5bc2c0721aa417feb69f43f2adcea7b36a064d68c33dcff2c123b78986e1
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/15-Claim-Records.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: db06954527f264f852d919247367ed4f8870989568c2a77d6bd2b0acd4461455
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/16-Change-Log.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 311fbaae249b9b641be0e78fc90f8b5ee407fbc458a01a696fe2f72f319808a6
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/decisions.yaml
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 94618a18acc95f0dcf80673072b2ca3d956d49646cf86301f469dda3caa37711
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/FDE-Week1-Gate1-Review.xlsx
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 8e99af45e4ad07f2e1b92e9849e0707b2393e40f329c91f05376908c39be5901
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/individual-plans/video-01-plan.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 4a7a8be40cf084dc774a1b2daf94122f7bb7c1810351524b640d9932b4952fab
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/individual-plans/video-02-plan.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: fd34e68359a68c1b4c367dfb60e8dd5066126efdb5635f108bd6d41c98295ec0
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/individual-plans/video-03-plan.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 804635dc8ef0c25051dc9aa5135c568aef5ba116df20ed56a8ab8dad09571059
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/individual-plans/video-04-plan.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: a5441aa47eae4d5da9cb820173b73cdfe78ae8582bf9044c5659343a9637f78a
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/individual-plans/video-05-plan.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 98fc852260e2e41e481db1b7d882c265fb9c13113ab18dfae894dc2cb5928711
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/individual-plans/video-06-plan.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 515b23b3582142908340ad3fc2b3b2e2bc3b477410f5df607a55a7c065ef3c93
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/individual-plans/video-07-plan.md
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 4f920cfdc69dbfe203a0ab1c9cf7017b6cd800b1395ef118f8cd5517f1064ebe
+  allowed_stages:
+  - planning
+  - audit
+- path: FDE/week1/academic-revision-03-1/review-set.yaml
+  role: editorial
+  status: candidate
+  purpose: Revision 03.1 Gate 1 review package (proposed, unreviewed).
+  provenance: Prepared 23 December 2026; reviewed by nobody
+  sha256: 6f4346090488e1a208ada136a97d3223b25dfe0422474a85887a18e6d05d6692
+  allowed_stages:
+  - planning
+  - audit

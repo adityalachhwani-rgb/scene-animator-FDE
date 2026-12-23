@@ -1,0 +1,73 @@
+# FDE narration schema, version fde-narration-1. STATUS: PROPOSED (pending academic confirmation; see overrides.md O1 to O10).
+# This file is the single source of the limits read by scripts/fde_narration.py and scripts/check_humanized.py.
+# It holds structure only. It contains no course content and no approved wording.
+#
+# A narration document (YAML or JSON), one per video, looks like this (field names are the contract):
+#
+#   schema: fde-narration-1
+#   video:
+#     id: v1
+#     title: ...
+#     running_example: ...            # the unit's case, introduced only after the concept
+#     example_terms: [insurer, claim] # words the presenter intro must not use (concept first)
+#   presenter:
+#     text: ...                       # standalone, plain language, no named case and no worked numbers
+#   scenes:
+#     - id: s1                        # stable
+#       title: ...
+#       tagline: ...
+#       learning_point: ...
+#       example_or_motif: ...
+#       title_treatment: false        # true allows a brief title treatment inside this teaching scene
+#       concrete: false               # true allows no `show` cue; needs concrete_reason
+#       concrete_reason: ...
+#       dense: false                  # true asks for extra time on visual actions
+#       defines: [token]              # terms this scene defines (checked for double definitions)
+#       cues:
+#         - id: s1-c1                 # stable, unique in the video
+#           move: ground|deliver|show|follow
+#           text: ...                 # the exact spoken text
+#           dur: 9.4                  # intended (planned) seconds; never below the floor
+#           beat: ...                 # the visual beat this cue carries
+#           anchor: ...               # precise phrase inside `text`, said exactly once, that triggers the beat
+#       measured: {seconds: 0, source: "edge word boundaries"}   # optional; measured speech time, kept apart from `dur`
+#   outro:
+#     title: Key Takeaways            # exactly this
+#     text: ...
+#
+# The shape of the scenes follows references/script-design-principles.md Part 0: ground, then deliver (with its reason),
+# then show when the point needs it, then follow. Each non-final scene ends with a question the next scene answers.
+
+schema: fde-narration-1
+version: 1
+status: PROPOSED
+
+limits:
+  scene_min_words: 130            # guide rule 2; applies to main teaching scenes (overrides.md O8 is open for presenter and outro)
+  scene_min_cues: 4
+  cue_words: [15, 60]
+  cue_sentences: [2, 5]
+  presenter_words: [65, 88]       # separate format, proposed, pending confirmation
+  outro_words: [65, 88]           # separate format, proposed, pending confirmation
+  outro_title: "Key Takeaways"
+  caption_max_chars: 70           # applies to derived caption frames only, never to a cue
+  anchor_words: [1, 8]
+  duration:
+    words_per_second: 2.4         # guide rule 25: a cue lasts at least words / 2.4 + 0.3 seconds, rounded up to a tenth
+    fixed_seconds: 0.3
+    dense_factor: 1.3             # a dense scene is planned 1.3 times the floor, or longer if the visual needs it
+    gap_seconds: 0.3              # the plan allows this between cues
+    pad_before: 0.8
+    pad_after: 1.5
+  runtime_minutes:
+    speech_minimum: 8             # guide rule 1; the profile sets no floor, so this conflict is reported and not resolved (O4)
+    advise: 10
+    ceiling: 12
+  planning_wpm: [134, 144, 150]   # reported side by side; no pace is chosen here (O5)
+
+moves: [ground, deliver, show, follow]
+forbidden_scene_layouts: [cover, agenda, summary, landing]
+second_recap_titles: ["key takeaways", "key principles", "summary", "recap", "wrap up", "in summary"]
+scene_required_fields: [id, title, tagline, learning_point, example_or_motif, cues]
+cue_required_fields: [id, move, text, dur, beat, anchor]
+id_pattern: "^[a-z][a-z0-9-]*$"

@@ -1,0 +1,36 @@
+# First draft, not approved. Key Takeaways outro for Week 1, Video 2.
+profile: fde
+module: Week 1
+segment: 2
+video_title: "Reasoning, Repeatability and Cost: When One Model Call Is Enough"
+slide_title: Key Takeaways
+points:
+  - head: Reasoning is billed text
+    body: Working before the answer is billed as output and fills the window.
+  - head: Answers can vary
+    body: The same request can differ, and a repeated answer can be wrong.
+  - head: Who chooses the next step
+    body: A call, a fixed workflow and an agent differ in who decides what is next.
+  - head: Start simple
+    body: Move up from one call only when a stated need requires it.
+known: Insurer's three tasks
+unknown: Any client task
+pronounce: {}
+cues:
+  - text: Reasoning is extra generated text that takes window space
+  - text: and is billed as output.
+    show: p1
+  - text: The same request can give different answers,
+  - text: and a repeated answer can still be wrong.
+    show: p2
+  - text: One call, a fixed workflow and an agent differ
+  - text: in who chooses the next step.
+    show: p3
+  - text: We start with the simplest arrangement that meets the need.
+    show: p4
+  - text: That held for the insurer's three tasks,
+    show: known
+  - text: and it holds for any client task.
+    show: unknown
+  - text: We can justify each choice by control, cost and variation.
+    show: output

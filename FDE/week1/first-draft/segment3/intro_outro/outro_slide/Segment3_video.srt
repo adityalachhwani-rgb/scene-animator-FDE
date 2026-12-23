@@ -1,0 +1,31 @@
+1
+00:00:00,800 --> 00:00:05,879
+A client request describes a wish, and only evidence shows a problem.
+
+2
+00:00:06,429 --> 00:00:08,943
+Four kinds of question do different jobs,
+
+3
+00:00:09,193 --> 00:00:12,082
+and we ask them from wide to narrow.
+
+4
+00:00:12,632 --> 00:00:16,937
+We write down what is known, assumed and unknown,
+
+5
+00:00:17,187 --> 00:00:21,159
+and each unknown becomes a named request for evidence.
+
+6
+00:00:21,709 --> 00:00:24,834
+Discovery starts from a one line request,
+
+7
+00:00:25,084 --> 00:00:28,446
+and it ends with a list of evidence requests.
+
+8
+00:00:28,996 --> 00:00:31,806
+So we know what to ask for next, and from whom.

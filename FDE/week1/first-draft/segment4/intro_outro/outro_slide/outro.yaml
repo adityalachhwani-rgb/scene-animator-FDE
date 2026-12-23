@@ -1,0 +1,38 @@
+# First draft, not approved. Key Takeaways outro for Week 1, Video 4.
+profile: fde
+module: Week 1
+segment: 4
+video_title: From Symptom to Testable Hypothesis
+slide_title: Key Takeaways
+points:
+  - head: Seen, told, assumed
+    body: Each statement is an observation, a report or an assumption.
+  - head: Several candidate causes
+    body: One symptom can sit in front of many suspected causes.
+  - head: A falsifiable hypothesis
+    body: It names comparable records and the findings that would weaken it.
+  - head: Confidence and open questions
+    body: We record confidence, open questions and who verifies.
+known: A slow service
+unknown: Any client problem
+pronounce:
+  COO: C O O
+cues:
+  - text: A client statement is an observation, a report or an assumption,
+  - text: and we keep the three apart.
+    show: p1
+  - text: One symptom can sit in front of several suspected causes,
+  - text: so we keep the candidates open.
+    show: p2
+  - text: A hypothesis names its comparable records,
+    show: p3
+  - text: and the findings that would weaken it.
+  - text: We record confidence, open questions and who verifies.
+    show: p4
+  - text: This works on a slow service,
+    show: known
+  - text: and on any client problem.
+    show: unknown
+  - text: We bring a hypothesis, the evidence still needed,
+    show: output
+  - text: and open questions to the next meeting.

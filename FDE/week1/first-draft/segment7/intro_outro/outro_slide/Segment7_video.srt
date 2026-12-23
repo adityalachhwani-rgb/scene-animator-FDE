@@ -1,0 +1,35 @@
+1
+00:00:00,800 --> 00:00:03,240
+Precision checks what the answer said,
+
+2
+00:00:03,490 --> 00:00:06,462
+and recall checks what it was required to say.
+
+3
+00:00:07,012 --> 00:00:11,221
+Each has its own denominator, and neither is enough alone.
+
+4
+00:00:11,771 --> 00:00:16,840
+A missing critical fact blocks release whatever the percentages show.
+
+5
+00:00:17,390 --> 00:00:21,223
+A pass mark is a risk decision agreed with the client.
+
+6
+00:00:21,773 --> 00:00:24,482
+Tokens are tracked for every run.
+
+7
+00:00:25,032 --> 00:00:27,615
+We scored two worked answers this way,
+
+8
+00:00:27,865 --> 00:00:31,212
+and the same scoring applies to any client answer.
+
+9
+00:00:31,762 --> 00:00:34,960
+We report what an answer scored and what it cost.

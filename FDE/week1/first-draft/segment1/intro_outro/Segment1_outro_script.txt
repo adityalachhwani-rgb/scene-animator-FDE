@@ -1,0 +1,13 @@
+OUTRO: Key Takeaways, Tokens, Context Windows and Long Documents
+FIRST DRAFT, not approved.
+
+On screen:
+  1. Count in tokens: Input and reply share one window, under a separate output cap.
+  2. Fitting is not finding: Position and length change what the model actually uses.
+  3. Four conditions: Permission, fit, findable and answerable, checked in that order.
+  4. Select when needed: Select the parts that can answer when fit or findable fails.
+  Right side: Insurer's paperwork -> Any client document
+
+Voice-over (87 words, measured 35.8 s):
+
+A request is measured in tokens, and its window is shared by input and reply. A request that fits can be read badly, because position and length change what the model uses. A document goes in whole only when four conditions hold, permission, fit, findable and answerable, in that order. When fit or findable fails, we select what can answer. We applied this to the insurer's paperwork, and the same applies to any client document. We know what may go, what fits and what can be found.

@@ -1,0 +1,13 @@
+OUTRO: Key Takeaways, Why a Fluent Answer Can Still Be Wrong
+FIRST DRAFT, not approved.
+
+On screen:
+  1. Fluent is not checked: Reading well says nothing about accuracy or source support.
+  2. Check both ways: Claims go against the facts, and facts go against the answer.
+  3. Name each finding: Incorrect, unsupported, missing or explicitly unavailable.
+  4. A person signs: A named person signs the version that goes out.
+  Right side: Insurer's process note -> Any model answer
+
+Voice-over (87 words):
+
+An answer that reads well has not yet been checked, and reading well says nothing about accuracy or support. Claims are compared with the verified facts, and the facts are compared with the answer, so false statements and gaps both surface. Each finding gets a plain name, incorrect, unsupported, missing or unavailable. A named person signs the version that goes out. We practised this on an illustrative process note, and the same habit applies to any answer a client will read. The check comes before the sending.

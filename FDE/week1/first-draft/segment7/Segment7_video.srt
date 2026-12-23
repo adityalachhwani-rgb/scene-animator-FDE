@@ -1,0 +1,563 @@
+1
+00:00:00,800 --> 00:00:02,883
+When a model writes an answer,
+
+2
+00:00:02,883 --> 00:00:06,439
+one score can hide a failure that another score would show.
+
+3
+00:00:06,439 --> 00:00:10,393
+Two measures cover this, and they differ in what they divide by.
+
+4
+00:00:10,943 --> 00:00:14,864
+Precision asks, of everything the answer says,
+
+5
+00:00:14,864 --> 00:00:19,197
+how much is supported by the material we supplied. Its denominator
+
+6
+00:00:19,197 --> 00:00:23,568
+is the number of distinct claims made, so it looks at what was said.
+
+7
+00:00:24,118 --> 00:00:28,857
+Recall asks, of everything the answer was required to contain,
+
+8
+00:00:28,857 --> 00:00:33,983
+how much is present. Its denominator is the number of required facts,
+
+9
+00:00:33,983 --> 00:00:37,729
+a list fixed before the run that we call the gold set.
+
+10
+00:00:38,279 --> 00:00:41,533
+The same answer is counted against both totals,
+
+11
+00:00:41,533 --> 00:00:46,228
+and the two can differ. An answer may say little and say it correctly,
+
+12
+00:00:46,228 --> 00:00:49,293
+or cover everything and add inventions.
+
+13
+00:00:49,843 --> 00:00:52,958
+Each denominator answers a different question,
+
+14
+00:00:52,958 --> 00:00:55,639
+so neither number can stand in for the other.
+
+15
+00:00:55,639 --> 00:01:00,000
+What exactly is a claim, the unit that precision counts?
+
+16
+00:01:02,300 --> 00:01:05,661
+Precision starts from a plain unit, the claim.
+
+17
+00:01:05,661 --> 00:01:09,536
+A claim is one checkable statement in the answer,
+
+18
+00:01:09,536 --> 00:01:13,018
+and a statement repeated in other words counts once.
+
+19
+00:01:13,568 --> 00:01:17,031
+Precision is the supported claims divided by the distinct
+
+20
+00:01:17,031 --> 00:01:20,976
+claims the answer makes. A claim is supported when the supplied
+
+21
+00:01:20,976 --> 00:01:25,101
+material backs it. Google’s Machine Learning Crash Course,
+
+22
+00:01:25,101 --> 00:01:29,337
+in its January twenty twenty six version, defines it for classified
+
+23
+00:01:29,337 --> 00:01:34,984
+items as true positives over true positives plus false positives.
+
+24
+00:01:35,534 --> 00:01:39,234
+The FActScore method, published in May twenty twenty three by Min
+
+25
+00:01:39,234 --> 00:01:43,887
+and colleagues, reports the percentage of atomic facts supported by
+
+26
+00:01:43,887 --> 00:01:48,885
+a reliable knowledge source. It considers precision but not recall.
+
+27
+00:01:48,885 --> 00:01:53,774
+ChatGPT scored fifty eight percent on biographies,
+
+28
+00:01:53,774 --> 00:01:55,521
+with models of that year.
+
+29
+00:01:56,071 --> 00:02:00,769
+A low precision shows invented or unsupported content.
+
+30
+00:02:00,769 --> 00:02:04,103
+A high precision is silent on what was left out.
+
+31
+00:02:04,103 --> 00:02:06,398
+What does the other side of the count look like?
+
+32
+00:02:08,698 --> 00:02:13,490
+Recall starts from a list written before the run, the required facts.
+
+33
+00:02:13,490 --> 00:02:16,767
+Each is a single fact the answer must contain,
+
+34
+00:02:16,767 --> 00:02:19,624
+and the verified list is the gold set.
+
+35
+00:02:20,174 --> 00:02:24,761
+Recall is the required facts covered divided by the required facts.
+
+36
+00:02:24,761 --> 00:02:28,594
+Its denominator comes from the gold set and not from the answer,
+
+37
+00:02:28,594 --> 00:02:33,206
+so a short answer cannot shrink it. Google’s course gives the matching
+
+38
+00:02:33,206 --> 00:02:38,799
+definition, true positives over true positives plus false negatives.
+
+39
+00:02:39,349 --> 00:02:44,659
+A low recall shows omissions. An April twenty twenty six preprint
+
+40
+00:02:44,659 --> 00:02:49,410
+titled Beyond Precision, version one, argues that factuality
+
+41
+00:02:49,410 --> 00:02:54,534
+evaluation checking only precision overlooks recall, meaning whether
+
+42
+00:02:54,534 --> 00:02:58,257
+the response covers the relevant facts that should be included.
+
+43
+00:02:58,257 --> 00:03:01,674
+It measures against facts from retrieved documents,
+
+44
+00:03:01,674 --> 00:03:04,419
+a different reference from a client’s gold set.
+
+45
+00:03:04,969 --> 00:03:09,348
+So one answer can look strong on precision and weak on recall.
+
+46
+00:03:09,348 --> 00:03:12,940
+Why does that make a single number unsafe to rely on?
+
+47
+00:03:15,240 --> 00:03:18,976
+Each measure is blind to the other’s failure.
+
+48
+00:03:18,976 --> 00:03:22,726
+Take two answers to one question, where the gold set
+
+49
+00:03:22,726 --> 00:03:27,263
+holds ten required facts. The counts are illustrative.
+
+50
+00:03:27,813 --> 00:03:30,679
+The first answer is careful and short.
+
+51
+00:03:30,679 --> 00:03:36,068
+It makes two claims, both supported, so precision is two over two.
+
+52
+00:03:36,068 --> 00:03:41,897
+It covers two of the ten required facts, so recall is two over ten.
+
+53
+00:03:42,447 --> 00:03:47,132
+The second is complete and padded. It makes twenty claims,
+
+54
+00:03:47,132 --> 00:03:52,284
+ten of them supported, and those ten cover every required fact.
+
+55
+00:03:52,284 --> 00:03:57,016
+Precision is ten over twenty, and recall is ten over ten.
+
+56
+00:03:57,566 --> 00:04:00,960
+Which failure matters depends on what the answer is for.
+
+57
+00:04:00,960 --> 00:04:06,376
+If the reader acts on every sentence, invented content hurts most.
+
+58
+00:04:06,376 --> 00:04:11,261
+If the reader relies on completeness, a missing fact hurts most.
+
+59
+00:04:11,811 --> 00:04:15,773
+Neither number alone tells us which answer to trust.
+
+60
+00:04:15,773 --> 00:04:18,760
+What does the counting look like on one worked answer?
+
+61
+00:04:21,060 --> 00:04:26,060
+Now we score one worked answer, an illustrative and fictional extract
+
+62
+00:04:26,060 --> 00:04:31,073
+from an insurer’s claim file. An answer is free text, so we count
+
+63
+00:04:31,073 --> 00:04:35,736
+supported claims for precision and matched required facts for recall.
+
+64
+00:04:36,286 --> 00:04:39,221
+This counting rule is our own proposal.
+
+65
+00:04:39,221 --> 00:04:43,332
+It is not a published standard, and it is not the preprint’s rule.
+
+66
+00:04:43,332 --> 00:04:48,661
+Google’s formulas cover classified items, and we adapt the idea.
+
+67
+00:04:49,211 --> 00:04:54,285
+The gold set has four required facts. The first is the loss date, the
+
+68
+00:04:54,285 --> 00:04:58,967
+second is the policy section that applies, the third is the required
+
+69
+00:04:58,967 --> 00:05:04,322
+approval step, marked critical, and the fourth is the appeal window.
+
+70
+00:05:04,872 --> 00:05:08,321
+Answer A makes three distinct claims.
+
+71
+00:05:08,321 --> 00:05:12,321
+Two state the loss date and the policy section correctly,
+
+72
+00:05:12,321 --> 00:05:17,752
+and one is an invented assertion. So precision is two over three.
+
+73
+00:05:17,752 --> 00:05:22,969
+It matched two of four required facts, so recall is two over four.
+
+74
+00:05:23,519 --> 00:05:27,913
+The approval step and the appeal window were omitted, and that is
+
+75
+00:05:27,913 --> 00:05:32,044
+where the rest of recall went. What happens when the prompt changes?
+
+76
+00:05:34,344 --> 00:05:36,705
+We change the prompt and run again,
+
+77
+00:05:36,705 --> 00:05:41,497
+scoring on the same four required facts. A comparison is evidence
+
+78
+00:05:41,497 --> 00:05:47,478
+only when both runs face the same facts and the same counting rule.
+
+79
+00:05:48,028 --> 00:05:52,087
+Answer B makes three distinct claims, all supported.
+
+80
+00:05:52,087 --> 00:05:56,727
+They state the loss date, the policy section and the appeal window,
+
+81
+00:05:56,727 --> 00:05:59,310
+and add no further assertion.
+
+82
+00:05:59,310 --> 00:06:05,112
+So precision is three over three, and recall is three over four.
+
+83
+00:06:05,662 --> 00:06:10,000
+Side by side, precision rose from two thirds to one,
+
+84
+00:06:10,000 --> 00:06:13,944
+and recall rose from one half to three quarters.
+
+85
+00:06:13,944 --> 00:06:18,092
+Both numbers improved, and the invented assertion has gone.
+
+86
+00:06:18,642 --> 00:06:24,202
+Still, answer B omits the required approval step, the critical fact.
+
+87
+00:06:24,202 --> 00:06:29,564
+Answer A omitted the same step, so the release decision has not moved.
+
+88
+00:06:29,564 --> 00:06:32,837
+Both answers need revising before release.
+
+89
+00:06:33,387 --> 00:06:37,141
+A better score informs the next change to the prompt and does not
+
+90
+00:06:37,141 --> 00:06:42,088
+settle release. How good must the percentages be before we say yes?
+
+91
+00:06:44,388 --> 00:06:49,055
+A pass mark means little unless the counting rule stays fixed
+
+92
+00:06:49,055 --> 00:06:53,832
+from run to run. We propose one, as our own convention,
+
+93
+00:06:53,832 --> 00:06:57,634
+and it is neither a published standard nor the preprint’s recall.
+
+94
+00:06:58,184 --> 00:07:02,980
+Repeated claims count once, and each required fact matches at
+
+95
+00:07:02,980 --> 00:07:07,882
+most one claim. A partial answer earns no half credit. An extra
+
+96
+00:07:07,882 --> 00:07:12,586
+supported claim counts in precision and does not count in recall.
+
+97
+00:07:13,136 --> 00:07:17,391
+A contradicted claim counts as unsupported and is flagged.
+
+98
+00:07:17,391 --> 00:07:20,238
+A fact whose right answer is that evidence
+
+99
+00:07:20,238 --> 00:07:24,210
+is unavailable is matched only by saying so.
+
+100
+00:07:24,210 --> 00:07:29,150
+An answer with no claims is reported as that, never scored as perfect.
+
+101
+00:07:29,700 --> 00:07:35,454
+One rule sits above the percentages. If any critical required fact
+
+102
+00:07:35,454 --> 00:07:40,274
+is missing, the answer cannot be released, whatever its scores.
+
+103
+00:07:40,274 --> 00:07:44,867
+A percentage averages facts of unequal consequence.
+
+104
+00:07:45,417 --> 00:07:49,519
+The pass mark is a separate decision. A search for published guidance
+
+105
+00:07:49,519 --> 00:07:54,338
+found no universal threshold, which is a limit of that search
+
+106
+00:07:54,338 --> 00:07:58,505
+and does not show none exists. As a Forward Deployed Engineer,
+
+107
+00:07:58,505 --> 00:08:02,250
+we agree the pass mark with the client as a risk decision.
+
+108
+00:08:02,800 --> 00:08:07,360
+The cost of a wrong or missing fact depends on who acts on it.
+
+109
+00:08:07,360 --> 00:08:09,266
+What do the numbers still leave out?
+
+110
+00:08:11,566 --> 00:08:15,580
+A score is a count, and a count answers only the question
+
+111
+00:08:15,580 --> 00:08:19,937
+it was built for. Three things sit outside the numbers.
+
+112
+00:08:20,487 --> 00:08:25,172
+One thing a score does not show is whether claims were split sensibly.
+
+113
+00:08:25,172 --> 00:08:28,755
+One large claim hides several facts,
+
+114
+00:08:28,755 --> 00:08:32,547
+and many tiny claims can flatter the percentage.
+
+115
+00:08:32,547 --> 00:08:36,278
+Another is whether the required facts were the right ones.
+
+116
+00:08:36,828 --> 00:08:40,333
+The last is what the numbers mean to a regulator.
+
+117
+00:08:40,333 --> 00:08:44,776
+The European insurance supervisor’s August twenty twenty five opinion
+
+118
+00:08:44,776 --> 00:08:49,735
+on AI governance and risk management takes a proportionate approach
+
+119
+00:08:49,735 --> 00:08:55,037
+in insurance. We treat it as context and draw no pass mark from it.
+
+120
+00:08:55,587 --> 00:09:00,174
+A high score can therefore hide one serious error. A person
+
+121
+00:09:00,174 --> 00:09:04,531
+still reads the answer against what the client will do with it.
+
+122
+00:09:05,081 --> 00:09:09,349
+Producing and scoring an answer uses model capacity,
+
+123
+00:09:09,349 --> 00:09:12,878
+and that has a price. What does one run cost?
+
+124
+00:09:15,178 --> 00:09:18,497
+Evaluation consumes tokens too,
+
+125
+00:09:18,497 --> 00:09:22,747
+so each run has a cost beside its score. We record both,
+
+126
+00:09:22,747 --> 00:09:26,729
+so a prompt change is judged on quality and cost together.
+
+127
+00:09:27,279 --> 00:09:31,131
+Microsoft’s Foundry documentation on reasoning models,
+
+128
+00:09:31,131 --> 00:09:35,199
+updated in December twenty twenty six, describes a usage object that
+
+129
+00:09:35,199 --> 00:09:41,381
+returns input, cached, output and reasoning token counts, and a total.
+
+130
+00:09:41,381 --> 00:09:44,599
+That is the basis for tracking tokens per run.
+
+131
+00:09:45,149 --> 00:09:50,667
+Product status changes quickly. Microsoft’s general availability page,
+
+132
+00:09:50,667 --> 00:09:53,946
+dated the thirtieth of November twenty twenty six,
+
+133
+00:09:53,946 --> 00:09:59,500
+lists Cost as preview and Evaluations as generally available, with
+
+134
+00:09:59,500 --> 00:10:04,301
+some evaluators in preview. We check it again before relying on it.
+
+135
+00:10:04,851 --> 00:10:08,467
+Now the decision for the worked example. Neither answer can go
+
+136
+00:10:08,467 --> 00:10:13,328
+out as it stands, because both omit the critical approval step.
+
+137
+00:10:13,328 --> 00:10:16,587
+This answer does not yet go to a regulator.
+
+138
+00:10:17,137 --> 00:10:20,739
+Before the next run, we change the prompt to require the
+
+139
+00:10:20,739 --> 00:10:25,614
+approval step, to restrict claims to the supplied extract,
+
+140
+00:10:25,614 --> 00:10:28,822
+and to say when evidence is unavailable.
+
+141
+00:10:28,822 --> 00:10:32,906
+Then we score the same four facts again and record the tokens.

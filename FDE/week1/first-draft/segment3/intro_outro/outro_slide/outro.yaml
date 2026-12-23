@@ -1,0 +1,34 @@
+# First draft, not approved. Key Takeaways outro for Week 1, Video 3.
+profile: fde
+module: Week 1
+segment: 3
+video_title: "Client Discovery: From a Vague Brief to the Right Questions"
+slide_title: Key Takeaways
+points:
+  - head: A request is a start
+    body: Only records or measurements show that a problem exists.
+  - head: Four question types
+    body: Open, probing, quantifying and confirming, asked wide to narrow.
+  - head: Record three things
+    body: Write down what is known, assumed and unknown.
+  - head: Unknowns become requests
+    body: Each unknown becomes a named request for evidence.
+known: One line request
+unknown: Evidence requests
+pronounce: {}
+cues:
+  - text: A client request describes a wish, and only evidence shows a problem.
+    show: p1
+  - text: Four kinds of question do different jobs,
+  - text: and we ask them from wide to narrow.
+    show: p2
+  - text: We write down what is known, assumed and unknown,
+    show: p3
+  - text: and each unknown becomes a named request for evidence.
+    show: p4
+  - text: Discovery starts from a one line request,
+    show: known
+  - text: and it ends with a list of evidence requests.
+    show: unknown
+  - text: So we know what to ask for next, and from whom.
+    show: output

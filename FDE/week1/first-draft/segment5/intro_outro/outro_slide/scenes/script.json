@@ -1,0 +1,74 @@
+{
+  "title": "Week 1: Goal, Context and Success: Prompting Agentic Work: outro",
+  "module": "Week 1",
+  "segment": 5,
+  "profile": "fde",
+  "scenes": [
+    {
+      "id": "outro",
+      "title": "Key Takeaways",
+      "tagline": "Goal, Context and Success: Prompting Agentic Work",
+      "bg": "bg-fde.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "Goal, Context and Success are three written statements,",
+          "dur": 3.7,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc2",
+          "text": "the decision served, the material allowed, and the finish test.",
+          "dur": 4.5,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "A system choosing its own steps needs a goal to check against.",
+          "dur": 5.3,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "A prompt only guides, so the application enforces access.",
+          "dur": 4.1,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "Each output is judged against criteria written before sending.",
+          "dur": 4.1,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "We shaped one illustrative insurer question this way,",
+          "dur": 3.7,
+          "beat": "The known card (Illustrative insurer) appears top right"
+        },
+        {
+          "id": "outroc7",
+          "text": "and the same shape fits any agentic task.",
+          "dur": 3.7,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any agentic task"
+        },
+        {
+          "id": "outroc8",
+          "text": "We know what to state, what to check and what to enforce.",
+          "dur": 5.3,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "A good teacher talking to one person beside them. Relaxed, unhurried, conversational.",
+    "Code words are read as words."
+  ],
+  "pronounce": {
+    "GCS": "G C S"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "-10%"
+}
