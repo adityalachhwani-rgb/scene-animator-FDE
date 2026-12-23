@@ -58,6 +58,8 @@ Run everything from the repository root. Invocation: `/module-animator fde FDE/w
 
 **Resume, do not repeat.** Before doing anything on a unit, read what exists (`gate.py status`, the plan folder, any segment folders). Never regenerate research, reconciliation or plans that exist unless the user asks for a revision. Never run a step whose output already exists without saying so first.
 
+**Mandatory for every FDE task (research, plans, narration, build, QC, gates):** before doing anything else read `module-animator/profiles/fde/overrides.md` (scoped overrides that decide contradictions between instructions), the unit's `active-inputs.yaml` (the only list of files a task may read; deny by default, checked by `module-animator/scripts/fde_inputs.py`) and `module-animator/references/script-design-principles.md` (the single script design guide). Files not listed as active in the manifest, historical segments, generated pages, worker packs and archives are never authoring examples.
+
 Before any work, read in this order: `module-animator/SKILL.md`, `module-animator/references/writing.md`, then every file printed by `python module-animator/scripts/profile.py fde --context`.
 
 ## 4. Approval gates (enforced by `module-animator/scripts/gate.py`)

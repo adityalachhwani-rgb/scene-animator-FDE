@@ -296,12 +296,9 @@ The next topic uses the same window idea.
     check("TBD left in a plan fails", pc().returncode == 1)
     pf.write_text(good_plan, encoding="utf-8")
     r = run(HERE / "worker_context.py", "--profile", "fde", "--unit", unit, "--segment", "1", "--write")
-    pack = (plan / "worker-packs" / "segment1-pack.md")
-    check("worker pack is written with the cited passages and the topic block",
-          r.returncode == 0 and pack.is_file() and "Reasoning models spend extra tokens thinking" in pack.read_text(encoding="utf-8")
-          and "token cost of a task" in pack.read_text(encoding="utf-8"))
-    check("worker pack does not carry the other brief paragraphs or the sheet's other topics",
-          "Client discovery" not in pack.read_text(encoding="utf-8").split("## The segment plan")[0].split("## Topic block")[1])
+    check("FDE worker pack refuses a unit with no active-input manifest and writes nothing (no fallback to the legacy parser)",
+          r.returncode != 0 and "manifest" in (r.stderr + r.stdout).lower() and not (plan / "worker-packs" / "segment1-pack.md").exists())
+    # The legacy `Topic N` plus quoted-passage parser still serves profiles with no manifest; test_fde_reset.py covers the strict path.
 
     # research briefs
     bq = lambda: run(HERE / "gate.py", "briefs", "--profile", "fde", "--unit", unit)
@@ -326,22 +323,45 @@ The next topic uses the same window idea.
     (plan / "reconciliation.md").write_text("# Reconciliation\n\nReads research-brief-chatgpt.md, research-brief-gemini.md and research-brief-claude.md.\n", encoding="utf-8")
     check("plan check passes again", pc().returncode == 0)
 
-    # gates
-    g = lambda *a: run(HERE / "gate.py", *a, "--profile", "fde", "--unit", unit)
+    # gates: the original v1 sequence, kept as a regression. The FDE profile is now on the fde-v2 workflow, so this section runs
+    # gate.py in-process against a v1 copy of the profile, in a folder that is not an FDE path. test_fde_reset.py covers fde-v2.
+    import contextlib, copy, io, types
+    sys.path.insert(0, str(HERE))
+    import gate as G
+    legacy = copy.deepcopy(load("fde"))
+    legacy["gates"]["workflow"], legacy["active_inputs"] = "v1", None
+    real_load = G.load
+    G.load = lambda n: legacy if n == "fde" else real_load(n)
+    lunit = work / "legacy" / "wk"
+    shutil.copytree(unit, lunit)
+
+    def g(*a):
+        out, err, code, old = io.StringIO(), io.StringIO(), 0, sys.argv
+        sys.argv = ["gate.py", *map(str, a), "--profile", "fde", "--unit", str(lunit)]
+        try:
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                G.main()
+        except SystemExit as e:
+            code = e.code if isinstance(e.code, int) else (1 if e.code else 0)
+            if isinstance(e.code, str):
+                err.write(e.code)
+        finally:
+            sys.argv = old
+        return types.SimpleNamespace(returncode=code, stdout=out.getvalue(), stderr=err.getvalue())
+
     check("gate 1 is blocked before it is recorded", g("require", "--gate", "1").returncode == 1)
     check("gate 2 cannot be approved before gate 1", g("record", "--gate", "2", "--decision", "approved", "--by", "T").returncode != 0)
     check("a decision needs a named person", g("record", "--gate", "1", "--decision", "approved").returncode != 0)
     check("pilot is refused before gate 1", g("pilot", "--segment", "1").returncode != 0)
-    gem.unlink()
+    gem_l = lunit / "research" / "research-brief-gemini.md"
+    gem_l.unlink()
     check("gate 1 is refused with a brief missing", g("record", "--gate", "1", "--decision", "approved", "--by", "R").returncode != 0)
-    gem.write_text(keep, encoding="utf-8")
-    seg = unit / "animated-video" / "segment1"
-    seg2 = unit / "animated-video" / "segment2"
+    gem_l.write_text(keep, encoding="utf-8")
+    seg = lunit / "animated-video" / "segment1"
+    seg2 = lunit / "animated-video" / "segment2"
     for d, n in ((seg, 1), (seg2, 2)):
         d.mkdir()
         (d / f"segment{n}.yaml").write_text(f"profile: fde\nmodule: M\nsegment: {n}\n", encoding="utf-8")
-    sys.path.insert(0, str(HERE))
-    import gate as G
     def blocked(folder, gate):
         try:
             G.enforce(folder, gate)
@@ -363,7 +383,7 @@ The next topic uses the same window idea.
     check("pilot approved by a person", g("pilot-approve", "--by", "Reviewer").returncode == 0)
     check("the other videos may now be built", not blocked(seg2, 1))
     check("export is still blocked after gate 1 only", blocked(seg, 2))
-    tr = unit / "animated-video" / "qc-tracker.xlsx"
+    tr = lunit / "animated-video" / "qc-tracker.xlsx"
     check("gate 2 is refused with no QC tracker", g("record", "--gate", "2", "--decision", "approved", "--by", "R").returncode != 0)
     run(HERE / "qc_tracker.py", "build", "--profile", "fde", "--videos", "Video A", "--out", tr)
     r = g("record", "--gate", "2", "--decision", "approved", "--by", "R")
@@ -383,7 +403,7 @@ The next topic uses the same window idea.
     check("release is refused before MP4 and SRT exist", g("release", "--by", "R").returncode != 0)
     for n in (1, 2):
         for ext in ("mp4", "srt"):
-            ((unit / "animated-video" / f"segment{n}") / f"Segment{n}_video.{ext}").write_text("x", encoding="utf-8")
+            ((lunit / "animated-video" / f"segment{n}") / f"Segment{n}_video.{ext}").write_text("x", encoding="utf-8")
     r = g("release", "--by", "R")
     check("release is refused while the after-export rows are Not tested", r.returncode != 0 and "after export" in (r.stderr + r.stdout))
     fill(True)
@@ -392,6 +412,7 @@ The next topic uses the same window idea.
     check("a later 'revise' takes the export approval away", blocked(seg, 2))
     (seg / "segment1.yaml").write_text("profile: ainp_sample\nmodule: M\nsegment: 1\n", encoding="utf-8")
     check("AINP is not gated", not blocked(seg, 2) and not blocked(seg, 1))
+    G.load = real_load
 finally:
     shutil.rmtree(work, ignore_errors=True)
 

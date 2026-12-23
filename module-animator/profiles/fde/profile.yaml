@@ -71,12 +71,13 @@ voice:
 rule_packs: [course_label, fde_internal]
 
 writing_additions: writing.md
+overrides: overrides.md
 program_context: program-context.md
 qc_guidelines: qc-guidelines.md
 qc_parameters: qc-parameters.yaml
 qc_tracker: qc-tracker-template.xlsx
 research_prompt: research-prompt.md
-require_files: [writing_additions, program_context, qc_guidelines, qc_parameters, qc_tracker, research_prompt]
+require_files: [writing_additions, overrides, program_context, qc_guidelines, qc_parameters, qc_tracker, research_prompt]
 
 # Logo-free scene background (Content team request). The copyright line stays. Other programs keep bg.png.
 background: bg-fde.png
@@ -94,6 +95,12 @@ plans: {individual: true, dir: plan/individual-plans}
 gates:
   log: plan/gate-log.md
   enforce_export: true
+  workflow: fde-v2               # Gate 1, Gate 1.5, storyboard, pilot, Gate 2, release; each approval bound to an input digest
+
+# Proposed (pending academic confirmation): a segment spec may opt into the authored-cue narration schema with
+# `narration_schema: fde-narration-1`. Without it the legacy cover / agenda / summary frame applies unchanged.
+narration_modes: [fde-narration-1]
+active_inputs: active-inputs.yaml
 
 research:
   product_window_months: 6       # model names, product features, pricing, limits, documentation

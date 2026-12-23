@@ -115,8 +115,9 @@
     subCue = cue || null;
     if (!EXPORT && showSubs && cue) {
       sub.hidden = false;
-      if (document.activeElement !== st) st.textContent = cue.q.text;
-      st.contentEditable = playing || EMB ? 'false' : 'true';
+      const fr = hasFrames(cue.q);
+      if (document.activeElement !== st) st.textContent = fr ? frameAt(cue, local).text : cue.q.text;
+      st.contentEditable = fr || playing || EMB ? 'false' : 'true';   // schema captions are derived from the cue; edit the spec
     } else if (document.activeElement !== st) sub.hidden = true;
     // transport
     $('scrub').value = total ? Math.round(t / total * 10000) : 0;
@@ -309,9 +310,18 @@
   });
 
   /* ---------------- jobs (voiceover / export) ---------------- */
+  /* Review-only page (script.review_only, set by build_scenes.py when gate.py has not cleared export): the export buttons
+     stay disabled. This is an accident guard only: a saved page can be edited, so the real block is gate.py, which
+     refuses MP4/SRT export from the command line until Gate 2. */
+  const REVIEW_LOCKED = ['exportBtn', 'approveBtn', 'mp4Btn', 'srtBtn', 'embBtn'];
+  function applyReviewLock() {
+    if (!script || !script.review_only) return;
+    REVIEW_LOCKED.forEach(id => { const e = $(id); if (e) { e.disabled = true; e.title = 'Review copy: export opens only after Gate 2 (gate.py).'; } });
+  }
   function setBusy(b) {
     busy = b;
     ['genBtn', 'exportBtn', 'approveBtn', 'genAllBtn', 'mp4Btn', 'srtBtn', 'dlBtn', 'loadBtn', 'resetBtn', 'embBtn'].forEach(id => { const e = $(id); if (e) e.disabled = b; });
+    applyReviewLock();
     ['voKey', 'voBase', 'voModel', 'voVoice', 'voInstr', 'voShow', 'frEngine', 'frVoice', 'frSpeed', 'frHelper', 'frLoad'].forEach(id => { const e = $(id); if (e) e.disabled = b; });
     voCheck(); frCheck();
     $('scenes').classList.toggle('busy', b);
@@ -368,6 +378,13 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
+  /* Caption frames (fde-narration-1): a cue may carry frames [{text,f0,f1}] of at most MAXCH characters. The preview and
+     the SRT use the same arithmetic as module-animator/scripts/captions.py: start + f * (end - start). */
+  const hasFrames = q => !!(script && script.narration_schema && Array.isArray(q.frames) && q.frames.length);
+  function frameAt(c, local) {
+    const span = c.end - c.start, f = span > 0 ? (local - c.start) / span : 0;
+    return c.q.frames.find(fr => f >= fr.f0 && f < fr.f1) || c.q.frames[c.q.frames.length - 1];
+  }
   const srtTime = x => {
     let ms = Math.round(x * 1000); const h = Math.floor(ms / 3600000); ms %= 3600000;
     const m = Math.floor(ms / 60000); ms %= 60000; const s = Math.floor(ms / 1000); ms %= 1000;
@@ -377,6 +394,13 @@
     const out = []; let n = 0;
     SC.forEach(sc => sc.cues.forEach(c => {
       const txt = (c.q.text || '').trim(); if (!txt) return;
+      if (hasFrames(c.q)) {
+        c.q.frames.forEach(fr => {
+          const a = sc.start + c.start + fr.f0 * (c.end - c.start), b = sc.start + c.start + fr.f1 * (c.end - c.start);
+          out.push(String(++n), `${srtTime(a)} --> ${srtTime(b)}`, fr.text, '');
+        });
+        return;
+      }
       out.push(String(++n), `${srtTime(sc.start + c.start)} --> ${srtTime(sc.start + c.end)}`, txt, '');
     }));
     return out.join('\r\n');
@@ -952,7 +976,7 @@
       const total_ = script.scenes.reduce((a, s) => a + (s.cues || []).length, 0);
       embMsg(lines === total_ ? `Voice ready: ${V.voice || 'Edge'}, ${lines} lines. Press Play.`
         : `Voice ready for ${lines} of ${total_} lines; the rest changed after the build. Rebuild the page.`, lines === total_ ? 'ok' : 'bad');
-      $('embBtn').disabled = lines !== total_;
+      $('embBtn').disabled = lines !== total_; applyReviewLock();
     } catch (e) { embMsg('Could not load the voice: ' + (e.message || e), 'bad'); }
   }
   if (EMB) {
@@ -981,7 +1005,7 @@
     } else script = await (await fetch('/api/script', { cache: 'no-store' })).json();
     layout();
     if (!EXPORT) { buildPanel(); $('saveState').textContent = 'Saved'; }
-    curSceneId = null; render(t);
+    curSceneId = null; render(t); applyReviewLock();
   }
   function loadScenesJs() {
     if (STANDALONE) return Promise.resolve();   // scenes are inlined in the page

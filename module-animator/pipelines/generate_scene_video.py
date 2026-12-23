@@ -288,6 +288,7 @@ def main():
     ap.add_argument("--fake-voice", action="store_true", help="stand-in voice, no API calls")
     ap.add_argument("--audio-only", action="store_true", help="stop after the voice track and SRT (skip the render)")
     ap.add_argument("--ignore-gates", action="store_true", help="dry run: build without gate 2 (profiles that enforce gates); never hand the output over")
+    ap.add_argument("--draft", action="store_true", help="explicit first-draft path (needs first-draft/DRAFT-AUTHORISATION.md); gates stay unmet; output is not approved")
     ap.add_argument("--timeout", type=int, default=4 * 3600, help="seconds to wait for the render")
     a = ap.parse_args()
     if a.list_voices is not None:
@@ -299,7 +300,7 @@ def main():
     folder = Path(a.segment).resolve()
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
     from gate import enforce          # no MP4 or SRT before gate 2 for profiles that enforce gates
-    enforce(folder, 2, ignore=a.ignore_gates)
+    enforce(folder, 2, ignore=a.ignore_gates, draft=a.draft)
     proj = folder / "scenes"
     if not (proj / "script.json").is_file() or not (proj / "scenes.js").is_file():
         sys.exit(f"{proj} needs script.json and scenes.js: run build_scenes.py first")
@@ -356,9 +357,17 @@ def main():
         else:
             log(f"scene {si}: cached voice")
         length = seconds(wav)
-        starts = line_starts([tokens(t) for t in lines], json.loads(wj.read_text(encoding="utf-8")), length)
+        words_ = json.loads(wj.read_text(encoding="utf-8"))
+        starts = line_starts([tokens(t) for t in lines], words_, length)
         for k in range(1, len(starts)):
             starts[k] = max(starts[k - 1] + 0.3, starts[k] - LEAD)
+        if script.get("narration_schema"):
+            import captions as CAP
+            CAP.apply_scene_measurement(sc["cues"], words_, starts, length, lambda t: tokens(spoken(t)))
+            if engine == "fake":                         # a stand-in voice has no real word boundaries: never "measured"
+                for q_ in sc["cues"]:
+                    for f_ in q_["frames"]:
+                        f_["timing"] = "estimated"
         pcm = read_pcm(wav)
         clips = []
         for k, q in enumerate(sc["cues"]):
@@ -396,11 +405,33 @@ def main():
                     "-ar", str(SR), "-ac", "1", str(norm_track)], check=True)
     srt = folder / f"Segment{n}_video.srt"
     k, L = 0, []
-    for _, _, cues in timeline:
-        for s, e, t, _ in cues:
-            k += 1
-            L += [str(k), f"{srt_time(s)} --> {srt_time(e)}", t, ""]
-    srt.write_text("\n".join(L), encoding="utf-8")
+    if script.get("narration_schema"):
+        # fde-narration-1: subtitles are caption frames (70 characters at most) derived from the authored cues. Each frame sits at
+        # cue_start + f * cue_length, the same rule the preview player uses, so the SRT and the preview agree.
+        import captions as CAP
+        items, side = [], []
+        for sc, (_, _, cues) in zip(script["scenes"], timeline):
+            for q, (cs, ce, _, _) in zip(sc["cues"], cues):
+                for f in q["frames"]:
+                    fs, fe = CAP.frame_times(f, cs, ce)
+                    items.append((fs, fe, f["text"]))
+                    side.append({"id": f["id"], "parent": f["parent"], "text": f["text"], "start": round(fs, 3), "end": round(fe, 3),
+                                 "timing": f["timing"]})
+        k = len(items)
+        srt.write_text(CAP.to_srt(items), encoding="utf-8")
+        (folder / f"Segment{n}_captions.json").write_text(json.dumps({
+            "schema": script["narration_schema"], "segment": n, "engine": engine,
+            "timing_source": "voice service word boundaries" if engine != "fake" else "stand-in voice (estimated)",
+            "frames": side}, indent=2, ensure_ascii=False), encoding="utf-8")
+        blockers = CAP.release_blockers(side)
+        if blockers:
+            log("NOTE: " + blockers[0] + "; release will refuse this export until every frame is measured")
+    else:
+        for _, _, cues in timeline:
+            for s, e, t, _ in cues:
+                k += 1
+                L += [str(k), f"{srt_time(s)} --> {srt_time(e)}", t, ""]
+        srt.write_text("\n".join(L), encoding="utf-8")
     log(f"voice track {total / 60:.1f} min, {k} subtitle lines; wrote {srt.name}")
     if a.audio_only:
         return

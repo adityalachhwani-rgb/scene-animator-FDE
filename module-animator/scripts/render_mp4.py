@@ -25,17 +25,17 @@ async def main(html: Path, out: Path, timeout_s: int):
         await page.wait_for_timeout(1500)
 
         async with page.expect_download() as d:
-            await page.click("#srtBtn")
+            await page.click("#srtBtn", timeout=300000)
         dl = await d.value
         await dl.save_as(str(out / dl.suggested_filename))
         print("srt:", dl.suggested_filename, flush=True)
 
         async with page.expect_download(timeout=timeout_s * 1000) as d:
-            await page.click("#mp4Btn")
+            await page.click("#mp4Btn", timeout=300000)
             t0 = time.time()
             while time.time() - t0 < timeout_s:
                 await page.wait_for_timeout(15000)
-                log = (await page.inner_text("#log")).replace("\n", " | ")
+                log = (await page.inner_text("#log", timeout=300000)).replace("\n", " | ")
                 print(round(time.time() - t0), log[:240], flush=True)
                 if "FAILED" in log or "Done" in log:
                     break

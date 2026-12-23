@@ -323,7 +323,14 @@ def main():
             if not t:
                 err(f"{tag}: empty")
                 continue
-            if len(t) > MAXCH:
+            if script.get("narration_schema"):
+                # Authored cues are 15 to 60 words; only the derived caption frames are held to 70 characters.
+                for fr in q.get("frames") or []:
+                    if len(fr.get("text", "")) > MAXCH and not fr.get("overlong"):
+                        err(f"{tag}: caption frame {fr.get('id')} is {len(fr['text'])} characters (max {MAXCH})")
+                if not q.get("frames"):
+                    err(f"{tag}: schema-mode cue has no caption frames; build_scenes.py derives them")
+            elif len(t) > MAXCH:
                 err(f"{tag}: {len(t)} characters (max {MAXCH}): {t}")
             low = t.lower()
             for m in META:

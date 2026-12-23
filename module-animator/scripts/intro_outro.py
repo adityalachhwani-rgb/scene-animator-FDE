@@ -240,7 +240,7 @@ def outro(folder, build=False):
     if c.get("edge_voice"): spec["edge_voice"] = c["edge_voice"]
     if c.get("pronounce"): spec["pronounce"] = c["pronounce"]
     spec["slides"] = [{
-        "layout": "numbered_list", "scene_id": "outro", "title": c.get("slide_title", "Key principles"),
+        "layout": "numbered_list", "scene_id": "outro", "title": c.get("slide_title", "Key Takeaways" if str(c.get("profile")) == "fde" else "Key principles"),
         "subheader": c["video_title"],
         "items": [{"head": str(p["head"]).strip(), "body": str(p["body"]).strip()} for p in pts],
         "narration": narration,
@@ -260,7 +260,7 @@ def outro(folder, build=False):
 
     if build:
         py, sk = sys.executable, SKILL / "scripts"
-        steps = [[py, str(sk / "build_scenes.py"), str(folder)], [py, str(sk / "check_animate.py"), str(folder)]]
+        steps = [[py, str(sk / "build_scenes.py"), str(folder)] + (["--draft"] if "--draft" in sys.argv else []), [py, str(sk / "check_animate.py"), str(folder)]]
         for cmd in steps:
             p = subprocess.run(cmd, capture_output=True, text=True)
             out = (p.stdout + p.stderr).strip()

@@ -47,7 +47,13 @@ DEFAULTS = {
     "qc_guidelines": None,                # the program's QC criteria (read before the review sheet and at gate 2)
     "qc_tracker": None,                   # reusable QC tracker template (xlsx), copied into the unit at gate 2
     "qc_parameters": None,                # yaml: QC categories and parameters; scripts/qc_tracker.py builds the tracker from it
-    "gates": {"log": "plan/gate-log.md", "enforce_export": False, "tracker": "qc-tracker.xlsx"},   # where approvals are recorded; refuse export before gate 2
+    # where approvals are recorded; refuse export before gate 2. workflow "v1" is the original four-gate sequence; "fde-v2"
+    # adds Gate 1.5 (exact narration) and a storyboard review, and binds every approval to a digest of its inputs.
+    "gates": {"log": "plan/gate-log.md", "enforce_export": False, "tracker": "qc-tracker.xlsx", "workflow": "v1"},
+    # Narration schemas a segment spec may opt into with `narration_schema:`. Empty means the legacy cover/agenda/summary frame only.
+    "narration_modes": [],
+    "overrides": None,                    # file in the profile folder: scoped overrides of shared guidance (read after writing additions)
+    "active_inputs": None,                # path under the unit folder to the versioned active-input manifest (fde_inputs.py)
     "background": "bg.png",                # file in assets/backgrounds: the scene background (a program may ship a logo-free one)
     "extra_reads": [],                    # repo-relative files outside the profile folder that runs and workers also read
     "plans": {"individual": False, "dir": "plan/individual-plans"},   # True: one plan file per segment; workers get only their own
@@ -56,7 +62,7 @@ DEFAULTS = {
     "research": {"product_window_months": 6, "evidence_window_months": 12, "required_briefs": [], "brief_exception": "research/brief-exception.md"},
 }
 KNOWN_PACKS = {"course_label", "dev_format", "fde_internal"}
-FILE_KEYS = ("writing_additions", "program_context", "qc_guidelines", "qc_tracker", "qc_parameters", "research_prompt")
+FILE_KEYS = ("writing_additions", "overrides", "program_context", "qc_guidelines", "qc_tracker", "qc_parameters", "research_prompt")
 
 
 class ProfileError(Exception):
@@ -117,7 +123,8 @@ def load(name):
 def context(prof):
     """The files a run reads for this profile, in reading order. Shared writing guide first, program files after."""
     out = [{"role": "shared writing guide", "path": str(SKILL / "references" / "writing.md")}]
-    labels = (("writing_additions", "program writing additions"), ("program_context", "program context"),
+    labels = (("writing_additions", "program writing additions"), ("overrides", "program scoped overrides"),
+              ("program_context", "program context"),
               ("qc_guidelines", "program QC guidelines"), ("research_prompt", "research prompt template"))
     for key, role in labels:
         f = prof["files"].get(key)

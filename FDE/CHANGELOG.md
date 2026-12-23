@@ -1,5 +1,82 @@
 # Changelog
 
+## Phase 7: Week 1 academic package corrected, Revision 03.1, and the fde-v2 Gate 1 preflight (23 December 2026)
+
+PROPOSED, reviewed by nobody. No gate is recorded, no gate log or tracker exists or was edited, no narration, presenter script, takeaways script, storyboard, animation, speech or export was produced, and `production_inputs` is still empty. Revision 02, Revision 03 and the three research briefs are unchanged.
+
+### Added
+
+- `FDE/week1/academic-revision-03-1/`: the corrected candidate package. Documents 00 to 16 (new: 12 opening intentions on one page, 13 the proposed precision and recall counting rule, 14 P1 sheet language with a fallback, 15 complete claim records, 16 change log), `04b-Supplementary-Evidence.md` (Microsoft pages and four papers read by a delegated reader, passages recorded verbatim, human confirmation pending), seven matched plans, a ten tab workbook, `decisions.yaml` (every decision open) and `review-set.yaml` (the exact files an approval would bind to).
+- `scripts/academic_package.py`: read-only preflight of a selected academic package (complete review set, manifest status and pins, one register, evidence documents bound, required decisions decided, plans reflecting decisions, exact file list, digest, expected videos derived from the scope).
+- `gate.py preflight`; `gate.py status` names the academic revision bound at Gate 1 separately from the selected narration revision.
+- `scripts/test_academic_gate.py`: disposable synthetic fixtures (valid path, missing plan, unresolved P1, changed claim, wrong revision, historical plan beside an invalid revision, CRLF and LF, real text edits, a file added after approval, a comments workbook alone).
+- `evidence.py`: a permitted claim text is required and must be complete (clipped, ellipsis or unfinished text is rejected as `CLAIM_TEXT_CLIPPED`); lesson text and amendment text are no longer cut to 80 or 90 characters; `worker_context.py` prints the permitted claim and what is excluded beside each located passage.
+
+### Changed
+
+- `gate.py`: for fde-v2, Gate 1 binds to the whole package review set through the preflight and no longer calls `plan_check.py` (v1 profiles unchanged); Gate 1.5 refuses narration whose `academic_basis` is not the package bound at Gate 1; Gate 2 refuses an `expected_videos` that differs from the scope bound at Gate 1; the empty-name refusal is kept for every workflow.
+- `overrides.md`: the stale note that CLAUDE.md was not edited is corrected; working decisions for the first scene and the bridge into Key Takeaways recorded as proposals.
+
+### Second pass (23 December 2026): Gate 1 corrections inside the same candidate
+
+- Changed (plans, evidence and decisions, `academic-revision-03-1`): scene corrections for Videos 1 to 7, V2-C3 direction corrected against the primary page, V7-C3 narrowed, V6-C6 reclassified as a course definition, 04b compared with the live primary text (SUP-02, 08, 12 and 20 corrected, SUP-24 and 25 added), visible dates kept apart from front matter dates, W1-13 and W1-23 added so all 24 decision ids appear in every view, a single decision table with owners and cross references, and counts moved from 62 uses over 43 claims to 59 uses over 42 (main words unchanged at 9,015). Details in `16-Change-Log.md`.
+- Changed (profile): `overrides.md` carries the proposed override O9 (G1-16), not yet approved.
+- Not changed: no script, player or gate file; the five offline suites listed in `11-Validation-Report.md` were run once and passed. A pre-edit copy of the candidate was kept outside the repository.
+
+### Not changed
+
+The master sheet, Revision 02, Revision 03, historical segments, the active-input `production_inputs` list, the real gate log (none), the QC tracker, `_archive-scene-animator/`.
+
+## Phase 6: Week 1 academic redesign and Gate 1 review package (23 December 2026)
+
+PROPOSED, reviewed by nobody. No gate is recorded, no gate log or tracker exists, no narration, storyboard, voice or video was produced.
+
+### Added
+
+- `FDE/week1/academic-revision-03/`: twelve review documents (00 to 11), seven individual plans with `refs` blocks, and `FDE-Week1-Gate1-Review.xlsx` (ten tabs with blank comment and decision columns). Candidate manifest entries, planning and audit stages only.
+- `evidence.py`: plan-named source register and proposed amendments (P-ids). An amendment is OPEN (`PROPOSED_AMENDMENT`), never a topic mapping, and must be carried by a listed open decision.
+- `CLAUDE.md`: pointer to overrides, the active-input manifest and the script design principles.
+- `overrides.md`: working decisions for runtime, pace and word floors, marked as not approvals.
+- Regression tests in `test_fde_reset.py` for the scoped person check and the amendment resolver.
+- Backup checksum record `SHA256SUMS-corrected.txt` (original kept); six protected files verified.
+
+### Changed
+
+- `gate.py`: the person-name rules (no AI approver, instruction required) apply to `fde-v2` only; other workflows keep the old behaviour and still refuse an empty name.
+
+### Not changed
+
+Revision 02, the master sheet, historical segments, `production_inputs` (still empty), `_archive-scene-animator/`.
+
+## Phase 5: Week 1 pipeline reset, protective checks only (22 December 2026)
+
+PROPOSED, reviewed by nobody. No approval is recorded, no gate log or tracker was created or edited, and no course content was written. The `fde-v2` workflow and the `fde-narration-1` schema are opt-in proposals; the open academic decisions are listed in `module-animator/profiles/fde/overrides.md`.
+
+### Added
+
+- **Active-input manifest.** `FDE/week1/active-inputs.yaml` and `scripts/fde_inputs.py`: deny by default, repository-relative, stages planning, prompt, worker, build and audit. Rejects missing, conflicting, escaped, linked, archived, excluded, stale (digest) and unapproved inputs. `production_inputs` is empty, so every real build is blocked.
+- **Evidence resolver.** `scripts/evidence.py`: explicit `refs` block (topics, outcomes, open decisions, claims); a factual claim needs a registered source, an evidence document the manifest allows and an anchor found in exactly one paragraph. Existence is checked, never truth.
+- **Narration schema.** `profiles/fde/narration-schema-v1.yaml`, `scripts/fde_narration.py`, `scripts/check_humanized.py`: cue limits, duration floor, planned time kept apart from measured time, runtime flags.
+- **Captions.** `scripts/captions.py`: caption frames of at most 70 characters derived from cues, with parent cue IDs, shared by the preview and the SRT exporter.
+- **Scoped overrides.** `profiles/fde/overrides.md` records eleven conflicts (O1 to O11); O4 and O8 stay open.
+- **Blank storyboard schema.** `profiles/fde/storyboard-schema-v1.yaml`, fields only.
+- **Tests.** `scripts/test_fde_reset.py`, synthetic fixtures only.
+
+### Changed
+
+- `gate.py`: new `fde-v2` workflow (Gates 1, 1.5, storyboard, pilot, pilot acceptance, 2, release); approvals bound to an input digest and a named person's instruction; stale after an edit or a later revise; nested outros judged as their owning segment; a missing or unreadable profile in an FDE path blocks; `--ignore-gates` honoured in an FDE tree only in a synthetic fixture under the system temp folder; release needs measured caption timing. v1 behaviour is unchanged. `--by` now rejects non-person names for every profile.
+- `worker_context.py`: FDE units use the manifest and the evidence resolver and never write a pack with an unresolved reference. Other profiles keep the old parser.
+- `qc_tracker.py`: `complete` checks every expected video for duplicate, blank, missing, unexpected and unjustified Not applicable rows.
+- `build_scenes.py`, `edge_voice.py`, `generate_scene_video.py`, `check_script.py`, `check_animate.py`: schema mode (opt-in per spec) keeps cue IDs, moves and anchors, never splits a cue, and uses the same frame timings for the page and the SRT.
+- `player.js`: review-only pages disable export buttons; schema captions follow frames. Browser controls are an accident guard only, since a saved page can be edited; `gate.py` is the real block.
+- `pipelines/generate_video.py`: refuses FDE folders (it had no gate check). `intro_outro.py`: FDE outro title defaults to "Key Takeaways".
+- `test_fde_profile.py`: the legacy worker-pack checks now assert that an FDE unit with no manifest gets no pack; the v1 gate checks run on a v1 copy of the profile.
+
+### Not changed
+
+- The master sheet, the real QC tracker, `_archive-scene-animator/`, any historical plan, segment, voice or export file, and the Revision 02 narration (hashes verified).
+- No branch, remote, staging or commit.
+
 ## Phase 4: Week 1 Draft 1, all seven videos (21 December 2026)
 
 These are internal review drafts, authorised by the user's Phase 4 instruction and built with `--ignore-gates` on branch `fde/week1-pilot`. Gate 1, pilot acceptance, Gate 2 and release are all pending. No approval is recorded, and W1-23 stays open.

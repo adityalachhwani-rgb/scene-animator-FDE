@@ -544,6 +544,15 @@ def main():
     args = parser.parse_args()
 
     folder = args.folder.resolve()
+    # Legacy PPTX/Whisper path: it has no gate check, so it must never run inside an FDE tree.
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    try:
+        import fde_inputs as _FI
+        if _FI.is_fde_path(folder):
+            sys.exit("BLOCKED: this legacy renderer has no approval gates and is closed to FDE folders. "
+                     "Use pipelines/generate_scene_video.py, which enforces gate.py.")
+    except ImportError:
+        pass
     if not folder.is_dir():
         sys.exit(f"ERROR: {folder} is not a directory.")
 

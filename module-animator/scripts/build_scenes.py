@@ -25,7 +25,8 @@ The spec is described in assets/segment-spec.md. The top-level `profile` names t
                 pronounce: {written: spoken} map; rewrites the text the voice reads, never the subtitle
     per slide   tagline: grey line under the scene title (default: subheader, cover subtitle or takeaway when short)
                 scene_id: JS identifier for SCENES.<id> (default s01, s02, ...)
-                cues: list of {text, beat, dur?}. The texts joined with spaces must equal the narration exactly
+                cues: list of {text, beat, dur?} (with `narration_schema: fde-narration-1` at the top level the cues are authored
+                      units, {id, move, text, dur, beat, anchor}, kept as written; see profiles/fde/narration-schema-v1.yaml). The texts joined with spaces must equal the narration exactly
                       (after whitespace and quote normalisation): the narration stays the source of truth for
                       provenance; the cues only decide where it breaks into subtitle lines and what moves on each.
                       Without `cues`, the narration is split automatically and every beat is empty.
@@ -44,6 +45,9 @@ SKILL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(SKILL / "scripts"))
 from profile import ProfileError, load as load_profile  # noqa: E402
 MAXCH = 70
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import captions as CAP  # noqa: E402
+SCHEMA_CUE_FIELDS = ("id", "move", "text", "dur", "beat", "anchor")
 WPS = 2.4                       # keep in sync with player/player.js and check_script.py
 LAYOUTS = {"cover", "agenda", "summary", "bullets", "two_card", "three_column", "grid_2x2", "numbered_list", "table", "stat_hero",
            "two_number", "pivotal_moment", "timeline", "flow", "artifact", "landing"}
@@ -249,6 +253,22 @@ def validate(spec):
         if re.search(r"\d", slide_text(s) + " " + s["narration"]) and not srcs:
             raise SpecError(f"slide {i}: carries numbers but lists no sources")
         cues = s.get("cues")
+        if spec.get("narration_schema"):
+            mode = str(spec["narration_schema"])
+            if mode not in (spec["_profile"].get("narration_modes") or []):
+                raise SpecError(f"narration_schema '{mode}' is not enabled for profile '{spec['profile']}' (narration_modes)")
+            if lay in ("cover", "agenda", "summary", "landing"):
+                raise SpecError(f"slide {i}: layout '{lay}' is a standalone frame scene; {mode} has none (use a teaching layout)")
+            if not isinstance(cues, list) or not cues:
+                raise SpecError(f"slide {i}: {mode} needs authored cues")
+            for k, q in enumerate(cues, 1):
+                miss = [f for f in SCHEMA_CUE_FIELDS if not str(q.get(f) if isinstance(q, dict) and q.get(f) is not None else "").strip()]
+                if miss:
+                    raise SpecError(f"slide {i} cue {k}: {mode} needs {', '.join(miss)}")
+                cid = str(q["id"])
+                if cid in spec.setdefault("_cue_ids", set()):
+                    raise SpecError(f"slide {i} cue {k}: cue id '{cid}' is used twice in the video")
+                spec["_cue_ids"].add(cid)
         if cues is not None:
             if not isinstance(cues, list) or not cues:
                 raise SpecError(f"slide {i}: 'cues' must be a non-empty list of {{text, beat}}")
@@ -282,6 +302,7 @@ def to_script(spec):
     scenes = []
     for i, s in enumerate(spec["slides"], 1):
         title = s.get("title") or ("One thing to keep" if s["layout"] == "landing" else "")
+        schema_mode = bool(spec.get("narration_schema"))
         if s.get("cues"):
             raw = [(str(q["text"]).strip(), str(q.get("beat") or "").strip(), q.get("dur")) for q in s["cues"]]
         else:
@@ -290,15 +311,27 @@ def to_script(spec):
         for k, (text, beat, d) in enumerate(raw, 1):
             text = typographic(" ".join(text.split()))
             floor = ceil1(dur_floor(text))
-            cues.append({"id": f"{s['scene_id']}c{k}", "text": text,
-                         "dur": max(floor, float(d)) if d else floor, "beat": beat})
-        scenes.append({"id": s["scene_id"], "title": typographic(title), "tagline": typographic(tagline(s)),
-                       "bg": spec["_profile"]["background"], "layout": s["layout"], "cues": cues})
+            cue = {"id": f"{s['scene_id']}c{k}", "text": text, "dur": max(floor, float(d)) if d else floor, "beat": beat}
+            if schema_mode:
+                a = s["cues"][k - 1]
+                # Authored identity survives the build exactly: the cue is never cut to 70 characters; only its frames are derived.
+                cue.update(id=str(a["id"]), move=str(a["move"]).strip(), anchor=str(a["anchor"]).strip(),
+                           frames=CAP.frames_for_cue(str(a["id"]), text))
+            cues.append(cue)
+        scene = {"id": s["scene_id"], "title": typographic(title), "tagline": typographic(tagline(s)),
+                 "bg": spec["_profile"]["background"], "layout": s["layout"], "cues": cues}
+        if schema_mode:
+            for f in ("learning_point", "example_or_motif"):
+                if s.get(f):
+                    scene[f] = typographic(str(s[f]))
+        scenes.append(scene)
     voice = spec["_profile"]["voice"]
     out = {"title": f"{spec['module']}: {spec['title']}", "module": spec["module"], "segment": spec["segment"],
            "profile": spec["profile"], "scenes": scenes, "voice_notes": spec.get("voice_notes") or [], "pronounce": spec.get("pronounce") or {}}
     if spec.get("motif"):
         out["motif"] = str(spec["motif"]).strip().lower()
+    if spec.get("narration_schema"):
+        out["narration_schema"] = str(spec["narration_schema"])
     out["edge_voice"] = str(spec.get("edge_voice") or voice["edge_voice"]).strip()
     out["edge_rate"] = str(spec.get("edge_rate") or voice["edge_rate"]).strip()
     return out
@@ -405,7 +438,7 @@ def suggest(spec):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     flags = {a for a in sys.argv[1:] if a.startswith("--")}
-    if len(args) != 1 or not flags <= {"--suggest", "--no-bundle", "--no-voice", "--ignore-gates"}:
+    if len(args) != 1 or not flags <= {"--suggest", "--no-bundle", "--no-voice", "--ignore-gates", "--draft"}:
         sys.exit(__doc__)
     try:
         spec, path = load_spec(args[0])
@@ -418,10 +451,16 @@ def main():
     folder, n = path.parent, spec["segment"]
     sys.path.insert(0, str(SKILL / "scripts"))
     from gate import enforce          # profiles with gates.enforce_export need gate 1 before anything is built
-    enforce(folder, 1, ignore="--ignore-gates" in flags)
+    enforce(folder, 1, ignore="--ignore-gates" in flags, draft="--draft" in flags)
     proj = folder / "scenes"
     proj.mkdir(exist_ok=True)
     script = merge_player_edits(to_script(spec), proj / "script.json")
+    if script.get("narration_schema"):
+        # A review page must not offer MP4 or SRT export. Only a build made while Gate 2 is current may enable the page's own
+        # export, and the CLI export (gated) is the supported route either way. Browser controls are a guard against accident,
+        # not security: anyone can edit a saved page, which is why release also checks the exported files.
+        from gate import export_allowed
+        script["review_only"] = False if "--draft" in flags else not export_allowed(folder)   # draft path: the CLI export of a first draft is allowed; nothing is approved
     (proj / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if not (proj / "scenes.js").is_file():
         write_stub(script, proj / "scenes.js")

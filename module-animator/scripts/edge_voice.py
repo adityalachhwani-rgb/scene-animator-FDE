@@ -24,7 +24,9 @@ from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]  # module-animator/
 sys.path.insert(0, str(SKILL_ROOT / "pipelines"))
+sys.path.insert(0, str(SKILL_ROOT / "scripts"))
 import generate_scene_video as G  # noqa: E402
+import captions as CAP  # noqa: E402
 
 EDGE_VOICE = G.EDGE_VOICE
 LEAD = G.LEAD
@@ -58,9 +60,13 @@ def voice_project(folder, script, voice=None, rate=None, log=print):
             wj.write_text(json.dumps(words), encoding="utf-8")
             made += 1
         length = G.seconds(wav)
-        starts = G.line_starts([G.tokens(t) for t in lines], json.loads(wj.read_text(encoding="utf-8")), length)
+        words = json.loads(wj.read_text(encoding="utf-8"))
+        starts = G.line_starts([G.tokens(t) for t in lines], words, length)
         for k in range(1, len(starts)):
             starts[k] = max(starts[k - 1] + 0.3, starts[k] - LEAD)
+        if script.get("narration_schema"):
+            # Caption frames are placed against Edge's own word boundaries, by the same helper the exporter uses.
+            CAP.apply_scene_measurement(sc["cues"], words, starts, length, lambda t: G.tokens(spoken(t)))
         enc = cache / f"scene{si:02d}-{key}.norm{BITRATE}.mp3"
         if not enc.is_file():
             subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", str(wav), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
@@ -71,6 +77,8 @@ def voice_project(folder, script, voice=None, rate=None, log=print):
                                    "gaps": [G.pause_after(q["text"]) for q in sc["cues"]],
                                    "seconds": round(length, 3)}
     (proj / "voice.json").write_text(json.dumps(out), encoding="utf-8")
+    if script.get("narration_schema"):
+        (proj / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     secs = sum(v["seconds"] + sum(v["gaps"]) + G.PAD_BEFORE + G.PAD_AFTER for v in out["scenes"].values())
     log(f"voice: {voice}, {len(out['scenes'])} scenes, {secs / 60:.1f} min with pauses, rate {rate}"
         + (f" ({made} scene(s) voiced now, the rest from cache)" if made else " (all from cache)"))

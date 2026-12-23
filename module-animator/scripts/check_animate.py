@@ -53,6 +53,14 @@ def frame_checks(spec, errors):
     cap = spec["_profile"]["limits"]["content_scenes_max"]
     if not lays:
         return
+    if spec.get("narration_schema"):
+        # fde-narration-1 (profiles/fde/overrides.md O1, O10): no mandatory cover, agenda or summary; the cap counts teaching scenes.
+        for k, lay in enumerate(lays, 1):
+            if lay in ("cover", "agenda", "summary", "landing"):
+                errors.append(f"frame: scene {k} is a `{lay}`; schema mode has no standalone frame scenes (use title_treatment inside a teaching scene)")
+        if len(lays) > cap:
+            errors.append(f"frame: {len(lays)} teaching scenes; the cap is {cap}")
+        return
     if lays[0] != "cover":
         errors.append(f"frame: scene 1 is `{lays[0]}`; every segment opens on a `cover`")
     if len(lays) < 2 or lays[1] != "agenda":
