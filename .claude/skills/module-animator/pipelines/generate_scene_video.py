@@ -3,12 +3,12 @@
 generate_scene_video.py: the animated segment (Segment{N}_video.html) to a narrated MP4 plus SRT, with no browser to
 click through. The animated counterpart of generate_video.py.
 
-    python module-animator/pipelines/generate_scene_video.py module5/animated-video/segment2                 # free Edge voice, 1080p60
-    python module-animator/pipelines/generate_scene_video.py module5/animated-video/segment2 --voice en-GB-RyanNeural --rate +5%
-    python module-animator/pipelines/generate_scene_video.py module5/animated-video/segment2 --engine openai # OpenAI voice (paid, needs a key)
-    python module-animator/pipelines/generate_scene_video.py module5/animated-video/segment2 --clean         # discard cached voice and renders
-    python module-animator/pipelines/generate_scene_video.py module5/animated-video/segment2 --fake-voice    # no network: stand-in voice, for tests
-    python module-animator/pipelines/generate_scene_video.py --list-voices en-                  # Edge voices whose name starts so
+    python .claude/skills/module-animator/pipelines/generate_scene_video.py module5/animated-video/segment2                 # free Edge voice, 1080p60
+    python .claude/skills/module-animator/pipelines/generate_scene_video.py module5/animated-video/segment2 --voice en-GB-RyanNeural --rate +5%
+    python .claude/skills/module-animator/pipelines/generate_scene_video.py module5/animated-video/segment2 --engine openai # OpenAI voice (paid, needs a key)
+    python .claude/skills/module-animator/pipelines/generate_scene_video.py module5/animated-video/segment2 --clean         # discard cached voice and renders
+    python .claude/skills/module-animator/pipelines/generate_scene_video.py module5/animated-video/segment2 --fake-voice    # no network: stand-in voice, for tests
+    python .claude/skills/module-animator/pipelines/generate_scene_video.py --list-voices en-                  # Edge voices whose name starts so
 
 Steps
   1. One TTS call per scene. The text is each subtitle line as spoken: the spec's `pronounce` map is applied, the
@@ -24,7 +24,7 @@ Steps
   3. Each line's length in script.json becomes (next line's start - this start - 0.3 s gap), so the player's own timeline
      (0.5 s lead-in, 0.3 s between lines, 0.5 s tail) puts every line exactly where the voice says it.
   4. The page is rebuilt with those timings into _build/ and rendered headless by the page's own exporter
-     (module-animator/scripts/render_mp4.py): silent 1080p60 MP4.
+     (.claude/skills/module-animator/scripts/render_mp4.py): silent 1080p60 MP4.
   5. The scene audio is laid onto one track at each scene's start, normalised to -16 LUFS, and muxed (AAC 192k).
      The SRT is written from the same timings.
 
@@ -48,7 +48,7 @@ import wave
 from array import array
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]  # module-animator/ (holds .env for --engine openai)
+REPO = Path(__file__).resolve().parents[1]  # .claude/skills/module-animator/ (holds .env for --engine openai)
 SKILL = REPO
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from generate_video import TONE_INSTRUCTIONS, TTS_MODEL, VOICE, find_tool  # noqa: E402

@@ -41,6 +41,6 @@ rule_packs: [course_label]
 writing_additions: writing.md
 research_prompt: research-prompt.md
 seed_material:
-  - module-animator/profiles/maia/prompt-template-seed.md
+  - .claude/skills/module-animator/profiles/maia/prompt-template-seed.md
 intro_outro: true
 intro_outro_in_video: true

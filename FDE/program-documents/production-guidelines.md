@@ -1,6 +1,6 @@
 # FDE production guidelines
 
-For everyone who produces FDE video units: the person running the pipeline, the workers it dispatches and the reviewers. The pipeline's rules live in `module-animator/SKILL.md`; this file adds what is specific to the program. Workers read it with the profile's writing and QC guidelines.
+For everyone who produces FDE video units: the person running the pipeline, the workers it dispatches and the reviewers. The pipeline's rules live in `.claude/skills/module-animator/SKILL.md`; this file adds what is specific to the program. Workers read it with the profile's writing and QC guidelines.
 
 ## What a unit is
 

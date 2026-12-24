@@ -13,6 +13,16 @@ Turn one unit of a programme (a week, a module) into a planned, built and checke
 
 Invocation: `/module-animator ainp_sample module5` (`$1` is the profile, `$2` the unit folder). Everything runs from the repository root. `{SKILL}` is this skill's folder, `{UNIT}` the unit folder, `{OUT}` is `{UNIT}/{output_folder}` from the profile (AINP: `animated-video`, so the slide pipeline's `video-content` is never touched).
 
+## Context (load only this)
+
+Work on one unit at a time: the unit folder named in the invocation (`$2`, for example `module5/`).
+
+- **Read:** this skill's own folder (`SKILL.md`, `references/`, `assets/`, `scripts/`, `profiles/<chosen profile>/`) and the named unit folder (its `module-inputs.md`, research briefs, plan, segment specs and scenes).
+- **Never read:** any other module folder (`module1/`, `module2/`, ... other than the unit being built), because earlier modules are not context for a fresh module. Do not borrow their narration, examples, plans or wording. Reuse comes only from this skill's `references/` and `assets/`, or from a module the user names explicitly.
+- **Never read:** other profiles, `_archive-scene-animator/`, `PIPELINE.md`, `README.md`, `PIPELINE.pdf`, `__pycache__/`.
+- **Profile exception:** whatever the chosen profile names always counts as the unit's context: the files `profile.py <profile> --context` prints, its `extra_reads`, and for FDE the unit's `active-inputs.yaml` and the files it lists (for example `FDE/program-documents/`). This block never overrides them.
+- Subagents (transcript and animation workers) get only their own segment spec, the brief and the files that brief names.
+
 ## What is shared and what the profile sets
 
 Shared by every programme, never changed per programme: the narration style (`references/narration.md`: the style rules, the voice and how it teaches, and the six-beat segment arc), the segment frame (`references/segment-planning.md`), the scene kinds and scene design, the GL brand, the voice engine, the checkers' core rules, the three gates, and the prompt template every brief follows (`references/prompt-template.md`).
@@ -66,12 +76,12 @@ A unit built by a slide pipeline (for AINP, `ainp-module` in `video-content/`) a
 {OUT}/segment{M}/source/intro_outro/              Segment{M}_intro.txt and outro.yaml
 {OUT}/segment{M}/source/Segment{M}_video_script.md      generated: the narration, scene by scene, with the voice notes
 {OUT}/segment{M}/source/Segment{M}_video_provenance.md  generated: read this first when auditing
-{OUT}/segment{M}/source/content_page/             content.json and slide screenshots for the reading page
+{OUT}/segment{M}/source/content_page/             written later by /content-page: content.json and slide screenshots
 {OUT}/segment{M}/source/_build/sheets/            contact sheets from verify.py
 {OUT}/segment{M}/content/Segment{M}_video.html    generated: the player (preview, built-in voice, export)
 {OUT}/segment{M}/content/Segment{M}_video.srt     generated: subtitles, written by every voiced build
 {OUT}/segment{M}/content/Segment{M}_video.mp4     rendered after gate 2
-{OUT}/segment{M}/content/<video title>.html, .pdf  the reading page, built after gate 2
+{OUT}/segment{M}/content/<video title>.html, .pdf  the content page, built later by /content-page
 ```
 
 ## Scenes (`scenes.js` API)
@@ -142,6 +152,6 @@ Each segment's one video runs: a blank, silent intro slot (white, about 30 s; th
 - `references/segment-planning.md`, `references/narrative-arc.md`, `references/slide-elements.md`, `references/provenance.md`: inputs, reconciliation, coverage, spine, frame, arc, layouts, sources.
 - `references/scene-design.md`, `references/animation-patterns.md`, `references/visual-qa.md`: slide to scene, motion rules, the eyes-only checklist.
 - `assets/module-inputs-template.md`, `assets/segment-plan-template.md`, `assets/individual-segment-plan-template.md`, `assets/worker-brief-template.md`, `assets/segment-spec.md`, `assets/example-segment.yaml`; `assets/project_template/` (helper kit); `assets/examples/agentic-rag/` (a worked animation); `assets/backgrounds/`, `assets/fonts/` (the GL template and Montserrat).
-- Added from the module-animator branch (used by profiles that opt in; FDE keeps the workflow above): `references/narration.md` (one narration guide) and `references/scene-kinds.md` (scene kinds); `assets/module-plan-template.md` and `assets/transcript-brief-template.md` (transcript-first, gate 1.5 flow); `scripts/layout.py` (split `source/`, `scenes/`, `content/` segment folders; a segment without `source/` keeps its old layout), `scripts/monologue.py`, `scripts/build_content_page.py`, `scripts/build_reading_page.py`; profiles `maia` and `excel_for_beginners`. Profile key `intro_outro_in_video: true` folds `intro_outro/` into the segment video (maia); without it the intro and outro stay separate videos (FDE).
+- Added from scene-animator PR 2 (used by profiles that opt in; FDE keeps the workflow above): `references/narration.md` (one narration guide) and `references/scene-kinds.md` (scene kinds); `assets/module-plan-template.md` and `assets/transcript-brief-template.md` (transcript-first, gate 1.5 flow); `scripts/layout.py` (split `source/`, `scenes/`, `content/` segment folders; a segment without `source/` keeps its old layout), `scripts/monologue.py`; the separate `/content-page` skill (`.claude/skills/content-page/`) builds the reading page and PDF after gate 2; profiles `maia` and `excel_for_beginners`. Profile key `intro_outro_in_video: true` folds `intro_outro/` into the segment video (maia); without it the intro and outro stay separate videos (FDE).
 - `scripts/profile.py` (load a profile), `scripts/intake.py` (sheet row to module-inputs.md; check), `scripts/build_scenes.py` (yaml to script, voice, video script, provenance, HTML), `scripts/check_animate.py` (frame, narration, subtitle and build checks), `scripts/narrationrules.py` (shared rules and rule packs), `scripts/check_script.py` (subtitle checker), `scripts/edge_voice.py` (built-in voice), `scripts/build_preview.py` (bundler), `scripts/verify.py` (overlap, bounds, sheets, frames), `scripts/render_mp4.py` (headless render), `scripts/research_prompt.py` (fill the research prompt template, date required), `scripts/plan_check.py` (structure of the plan folder), `scripts/worker_context.py` (a segment worker's minimal pack), `scripts/gate.py` (record and enforce gates 1 and 2), `scripts/qc_tracker.py` (build and check the QC tracker).
 - `player/`: the page. `pipelines/generate_scene_video.py`: headless narrated MP4 + SRT.

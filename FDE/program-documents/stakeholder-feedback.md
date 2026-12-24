@@ -1,6 +1,6 @@
 # Stakeholder feedback on the pre-work videos
 
-Consolidated QC feedback on the eight pre-work videos, recorded as received and translated into safeguards. Each safeguard is carried into `module-animator/profiles/fde/qc-guidelines.md` (section 4) and, where a script can catch it, into `scripts/narrationrules.py` (`fde_internal`) or `qc-parameters.yaml`. Reviewers are not named in narration or in plans.
+Consolidated QC feedback on the eight pre-work videos, recorded as received and translated into safeguards. Each safeguard is carried into `.claude/skills/module-animator/profiles/fde/qc-guidelines.md` (section 4) and, where a script can catch it, into `scripts/narrationrules.py` (`fde_internal`) or `qc-parameters.yaml`. Reviewers are not named in narration or in plans.
 
 ## Observations by video
 

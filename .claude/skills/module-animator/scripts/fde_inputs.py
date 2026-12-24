@@ -50,10 +50,10 @@ class InputBlocked(Exception):
 
 
 def repo_root(start=None):
-    """The repository root: the nearest parent holding module-animator/ (or a .repo-root marker for a test fixture)."""
+    """The repository root: the nearest parent holding .claude/skills/module-animator/ (or module-animator/ in a test fixture, or a .repo-root marker)."""
     p = Path(start or Path.cwd()).resolve()
     for d in [p, *p.parents]:
-        if (d / "module-animator").is_dir() or (d / ".repo-root").is_file():
+        if (d / ".claude/skills/module-animator").is_dir() or (d / "module-animator").is_dir() or (d / ".repo-root").is_file():
             return d
     raise InputBlocked("NO_ROOT", f"no repository root found above {p}")
 

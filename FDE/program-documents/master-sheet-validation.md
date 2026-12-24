@@ -1,6 +1,6 @@
 # Master sheet intake mapping and validation report
 
-Generated for profile `fde` by `python module-animator/scripts/intake.py validate-sheet --profile fde --root . --out ...`, with this mapping section added by hand. The master sheet itself is never modified: `FDE/program-documents/FDE_Program_Structure.xlsx` is a byte-identical copy of the file supplied.
+Generated for profile `fde` by `python .claude/skills/module-animator/scripts/intake.py validate-sheet --profile fde --root . --out ...`, with this mapping section added by hand. The master sheet itself is never modified: `FDE/program-documents/FDE_Program_Structure.xlsx` is a byte-identical copy of the file supplied.
 
 ## Column mapping
 

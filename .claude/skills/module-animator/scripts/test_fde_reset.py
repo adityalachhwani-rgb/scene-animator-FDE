@@ -17,7 +17,7 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent.parent
+REPO = HERE.parents[3]      # repository root: .claude/skills/module-animator/scripts -> root
 sys.path.insert(0, str(HERE))
 import yaml  # noqa: E402
 import fde_inputs as FI  # noqa: E402
@@ -237,8 +237,8 @@ check("a historical plan is blocked from the writer", {b["code"] for b in EV.res
 # the pack writer reads the profile's writing documents; copy the pipeline into the fixture so they are inside its root
 MA = R / "module-animator"
 for sub in ("scripts", "profiles", "references"):
-    shutil.copytree(REPO / "module-animator" / sub, MA / sub, ignore=shutil.ignore_patterns("__pycache__"))
-shutil.copytree(REPO / "module-animator/assets/backgrounds", MA / "assets/backgrounds")
+    shutil.copytree(REPO / ".claude/skills/module-animator" / sub, MA / sub, ignore=shutil.ignore_patterns("__pycache__"))
+shutil.copytree(REPO / ".claude/skills/module-animator/assets/backgrounds", MA / "assets/backgrounds")
 ctx = json.loads(subprocess.run([sys.executable, "-I", str(MA / "scripts/profile.py"), "fde", "--context"], capture_output=True, text=True, cwd=R).stdout)
 ctx_rel = [Path(c["path"]).resolve().relative_to(R.resolve()).as_posix() for c in ctx["read_in_order"] if c.get("exists", True) and c["role"] != "research prompt template"]
 rewrite_manifest(R, lambda d: d["entries"].extend({"path": c, "role": "editorial", "status": "active", "allowed_stages": ["planning", "prompt", "worker", "audit"],

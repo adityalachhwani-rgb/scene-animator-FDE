@@ -18,7 +18,7 @@ import gate as G  # noqa: E402
 import academic_package as AP  # noqa: E402
 from profile import load  # noqa: E402
 
-REPO = HERE.parent.parent
+REPO = HERE.parents[3]      # repository root: .claude/skills/module-animator/scripts -> root
 UNIT = "FDE/week1"
 PKG = f"{UNIT}/academic-revision-04"
 OLD = f"{UNIT}/academic-revision-03"

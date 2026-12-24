@@ -86,42 +86,42 @@ entries:
   allowed_stages:
   - audit
   sha256: 1039215221264c8ce5a3e33d7e61792817a54109d4c952fc39d52512d6c47b7d
-- path: module-animator/references/writing.md
+- path: .claude/skills/module-animator/references/writing.md
   role: program_document
   status: active
   purpose: Shared narration rules
   provenance: Repository guidance; profile.py --context
   revision: e452b09
   allowed_stages: *id001
-- path: module-animator/references/script-design-principles.md
+- path: .claude/skills/module-animator/references/script-design-principles.md
   role: program_document
   status: active
   purpose: The single script design guide
   provenance: Repository guidance; profile.py --context
   revision: e452b09
   allowed_stages: *id001
-- path: module-animator/profiles/fde/writing.md
+- path: .claude/skills/module-animator/profiles/fde/writing.md
   role: program_document
   status: active
   purpose: FDE narration additions
   provenance: Repository guidance; profile.py --context
   revision: '3775307'
   allowed_stages: *id001
-- path: module-animator/profiles/fde/overrides.md
+- path: .claude/skills/module-animator/profiles/fde/overrides.md
   role: program_document
   status: active
   purpose: Scoped FDE overrides of shared guidance (proposed)
   provenance: Repository guidance; profile.py --context
   revision: untracked (working tree, 22 December 2026)
   allowed_stages: *id001
-- path: module-animator/profiles/fde/program-context.md
+- path: .claude/skills/module-animator/profiles/fde/program-context.md
   role: program_document
   status: active
   purpose: Audience and program context
   provenance: Repository guidance; profile.py --context
   revision: '3775307'
   allowed_stages: *id001
-- path: module-animator/profiles/fde/qc-guidelines.md
+- path: .claude/skills/module-animator/profiles/fde/qc-guidelines.md
   role: program_document
   status: active
   purpose: FDE QC criteria
