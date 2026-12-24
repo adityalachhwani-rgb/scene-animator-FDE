@@ -1,5 +1,19 @@
 # Changelog
 
+## Phase 9: edits from scene-animator PR 5 added to module-animator (24 December 2026)
+
+PR 5 moves the pipeline to `.claude/skills/module-animator/` and adds root files. That layout is not used here (CLAUDE.md fixes the pipeline at `module-animator/`, and `.claude/skills/` is a local, git-ignored junction), so only its content edits were applied, at the existing paths. NOT RUN: no Python on the machine where this was done; run `test_fde_profile.py` and `test_profile_checks.py`.
+
+### Added
+
+- `SKILL.md`: a "Context (load only this)" section (one unit at a time; never read other modules or profiles), with a profile exception so FDE still reads `profile.py fde --context`, `extra_reads` and the unit's `active-inputs.yaml`.
+- `build_content_page.py`: the reading page and PDF go into `<segment>/content/` for a split segment (`content_page/` otherwise); `SKILL.md` notes that `/content-page` writes them.
+
+### Not changed
+
+- `profiles/fde/` and everything under `FDE/`; the FDE workflow in `SKILL.md`, which stays as it was where PR 5 and FDE disagree.
+- Not brought in: the move to `.claude/skills/`, `.claude/settings.json`, `.gitignore`, `CLAUDE.md`, `PIPELINE.md` and `PIPELINE.pdf`, `README.md`, the `module1/` material, the separate `content-page` skill file, and the deleted `profiles/ainp_sample` (already removed here).
+
 ## Phase 8: module-animator brought in from scene-animator PR 2 (24 December 2026)
 
 Merged by hand, not by git, because both sides changed the same shared scripts. NOT RUN: no Python is installed on the machine where the merge was made, so `test_fde_profile.py`, `test_profile_checks.py` and `check_env.py` have not been run on it. Run them before accepting.

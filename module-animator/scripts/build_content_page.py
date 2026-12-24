@@ -5,7 +5,7 @@
 
 Reads  <segment>/content_page/content.json  (written by hand from the segment's narration; format below),
 captures one slide screenshot per listed scene from Segment{N}_video.html into content_page/slides/s{NN}.png
-(only when missing, or with --recapture), and writes content_page/<video title>.html and .pdf (for example \"The Agent Loop.pdf\").
+(only when missing, or with --recapture), and writes <video title>.html and .pdf (for example "The Agent Loop.pdf") into <segment>/content/ (content_page/ for an unsplit segment).
 The page never names a segment number: it is titled by the video's own title.
 
 content.json
@@ -15,13 +15,13 @@ content.json
   skipped_note  optional; which scenes are not repeated (agenda, roadmap)
   scenes        [{scene: 4, title, sub, caption, html, slide_width?}]  html is the takeaways below the slide
 
-Needs: pip install playwright pymupdf pillow && playwright install chromium. Style rules: SKILL.md at the repository root.
+Needs: pip install playwright pymupdf pillow && playwright install chromium. Style rules: the content-page skill in the scene-animator repository.
 """
 import argparse, asyncio, base64, json, re, sys
 from pathlib import Path
 from playwright.async_api import async_playwright
 from PIL import Image
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # shared segment-folder layout
 import layout  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
