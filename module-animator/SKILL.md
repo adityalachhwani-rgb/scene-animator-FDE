@@ -13,6 +13,16 @@ Turn one unit of a programme (a week, a module) into a planned, built and checke
 
 Invocation: `/module-animator ainp_sample module5` (`$1` is the profile, `$2` the unit folder). Everything runs from the repository root. `{SKILL}` is this skill's folder, `{UNIT}` the unit folder, `{OUT}` is `{UNIT}/{output_folder}` from the profile (AINP: `animated-video`, so the slide pipeline's `video-content` is never touched).
 
+## Context (load only this)
+
+Work on one unit at a time: the unit folder named in the invocation (`$2`, for example `module5/`).
+
+- **Read:** this skill's own folder (`SKILL.md`, `references/`, `assets/`, `scripts/`, `profiles/<chosen profile>/`) and the named unit folder (its `module-inputs.md`, research briefs, plan, segment specs and scenes).
+- **Never read:** any other module folder (`module1/`, `module2/`, ... other than the unit being built), because earlier modules are not context for a fresh module. Do not borrow their narration, examples, plans or wording. Reuse comes only from this skill's `references/` and `assets/`, or from a module the user names explicitly.
+- **Never read:** other profiles, `_archive-scene-animator/`, `PIPELINE.md`, `README.md`, `PIPELINE.pdf`, `__pycache__/`.
+- **Profile exception:** whatever the chosen profile names always counts as the unit's context: the files `profile.py <profile> --context` prints, its `extra_reads`, and for FDE the unit's `active-inputs.yaml` and the files it lists (for example `FDE/program-documents/`). This block never overrides them.
+- Subagents (transcript and animation workers) get only their own segment spec, the brief and the files that brief names.
+
 ## What is shared and what the profile sets
 
 Shared by every programme, never changed per programme: the narration style (`references/narration.md`: the style rules, the voice and how it teaches, and the six-beat segment arc), the segment frame (`references/segment-planning.md`), the scene kinds and scene design, the GL brand, the voice engine, the checkers' core rules, the three gates, and the prompt template every brief follows (`references/prompt-template.md`).
@@ -66,12 +76,12 @@ A unit built by a slide pipeline (for AINP, `ainp-module` in `video-content/`) a
 {OUT}/segment{M}/source/intro_outro/              Segment{M}_intro.txt and outro.yaml
 {OUT}/segment{M}/source/Segment{M}_video_script.md      generated: the narration, scene by scene, with the voice notes
 {OUT}/segment{M}/source/Segment{M}_video_provenance.md  generated: read this first when auditing
-{OUT}/segment{M}/source/content_page/             content.json and slide screenshots for the reading page
+{OUT}/segment{M}/source/content_page/             written later by /content-page: content.json and slide screenshots
 {OUT}/segment{M}/source/_build/sheets/            contact sheets from verify.py
 {OUT}/segment{M}/content/Segment{M}_video.html    generated: the player (preview, built-in voice, export)
 {OUT}/segment{M}/content/Segment{M}_video.srt     generated: subtitles, written by every voiced build
 {OUT}/segment{M}/content/Segment{M}_video.mp4     rendered after gate 2
-{OUT}/segment{M}/content/<video title>.html, .pdf  the reading page, built after gate 2
+{OUT}/segment{M}/content/<video title>.html, .pdf  the content page, built later by /content-page
 ```
 
 ## Scenes (`scenes.js` API)
