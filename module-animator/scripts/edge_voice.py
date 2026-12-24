@@ -27,6 +27,7 @@ sys.path.insert(0, str(SKILL_ROOT / "pipelines"))
 sys.path.insert(0, str(SKILL_ROOT / "scripts"))
 import generate_scene_video as G  # noqa: E402
 import captions as CAP  # noqa: E402
+import layout  # noqa: E402
 
 EDGE_VOICE = G.EDGE_VOICE
 LEAD = G.LEAD
@@ -41,7 +42,7 @@ def voice_project(folder, script, voice=None, rate=None, log=print):
         raise SystemExit("ffmpeg not found on PATH (needed to make the voice)")
     voice = voice or script.get("edge_voice") or EDGE_VOICE
     rate = rate or script.get("edge_rate") or G.EDGE_RATE
-    cache = folder / "_build" / "scenes" / "voice-edge"
+    cache = layout.build_dir(folder) / "scenes" / "voice-edge"
     cache.mkdir(parents=True, exist_ok=True)
     spoken = G.make_spoken(script.get("pronounce") or {})
     out = {"voice": voice, "rate": rate, "pad": [G.PAD_BEFORE, G.PAD_AFTER], "scenes": {}}
@@ -49,6 +50,9 @@ def voice_project(folder, script, voice=None, rate=None, log=print):
     for si, sc in enumerate(script["scenes"], 1):
         lines = [spoken(q["text"]) for q in sc["cues"]]
         text = " ".join(lines)
+        if not lines:                                   # the blank intro: silent, nothing to voice
+            out["scenes"][sc["id"]] = {"audio": "", "starts": [], "texts": [], "gaps": [], "seconds": 0}
+            continue
         key = hashlib.sha256(json.dumps(["edge", [voice, rate], text]).encode()).hexdigest()[:16]
         wav, wj = cache / f"scene{si:02d}-{key}.wav", cache / f"scene{si:02d}-{key}.words.json"
         if not (wav.is_file() and wj.is_file()):
@@ -79,7 +83,8 @@ def voice_project(folder, script, voice=None, rate=None, log=print):
     (proj / "voice.json").write_text(json.dumps(out), encoding="utf-8")
     if script.get("narration_schema"):
         (proj / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    secs = sum(v["seconds"] + sum(v["gaps"]) + G.PAD_BEFORE + G.PAD_AFTER for v in out["scenes"].values())
+    secs = sum(max(sc.get("minDuration", 0), v["seconds"] + sum(v["gaps"]) + G.PAD_BEFORE + G.PAD_AFTER)
+               for sc in script["scenes"] for v in [out["scenes"][sc["id"]]])
     log(f"voice: {voice}, {len(out['scenes'])} scenes, {secs / 60:.1f} min with pauses, rate {rate}"
         + (f" ({made} scene(s) voiced now, the rest from cache)" if made else " (all from cache)"))
     return out

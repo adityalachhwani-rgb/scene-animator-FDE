@@ -29,18 +29,19 @@ DEFAULTS = {
     "audience": "",
     "module_close_readers": [],
     "limits": {
-        "wpm": 150,
-        "segment_minutes": [3, 8],
-        "content_scene_seconds": [60, 150],
-        "short_scene_seconds": {"agenda": [20, 60], "summary": [20, 60], "landing": [0, 60]},
+        "wpm": 170,
+        "segment_minutes": [0, 8],          # ceilings only: no minimum length
+        "content_scene_seconds": [0, 90],
+        "short_scene_seconds": {"agenda": [0, 60], "summary": [0, 60], "landing": [0, 60], "list": [0, 60], "close": [0, 60]},
         "content_scenes_max": 6,
     },
-    "voice": {"edge_voice": "en-US-AndrewMultilingualNeural", "edge_rate": "-10%"},
+    "voice": {"edge_voice": "en-US-AndrewMultilingualNeural", "edge_rate": "+0%"},
     "rule_packs": [],
-    "writing_additions": None,            # file in the profile folder, read after references/writing.md
+    "writing_additions": None,            # file in the profile folder, read after references/narration.md
     "research_prompt": None,              # file in the profile folder: the program's research prompt template
     "seed_material": [],
     "intro_outro": False,
+    "intro_outro_in_video": False,   # True: build_scenes.py folds intro_outro/ into the segment video (maia); False: separate intro/outro videos (FDE)
     # Program files the pipeline loads (all inside the profile folder). Naming a file here makes it part of the
     # reading order printed by `profile.py <name> --context`, which SKILL.md tells every run and every worker to read.
     "program_context": None,              # who the program is for and what it teaches (read before planning)
@@ -61,7 +62,7 @@ DEFAULTS = {
     # Research settings read by scripts/research_prompt.py: how far back product facts and adoption evidence may reach.
     "research": {"product_window_months": 6, "evidence_window_months": 12, "required_briefs": [], "brief_exception": "research/brief-exception.md"},
 }
-KNOWN_PACKS = {"course_label", "dev_format", "fde_internal"}
+KNOWN_PACKS = {"course_label", "dev_format", "fde_internal", "evergreen"}
 FILE_KEYS = ("writing_additions", "overrides", "program_context", "qc_guidelines", "qc_tracker", "qc_parameters", "research_prompt")
 
 
