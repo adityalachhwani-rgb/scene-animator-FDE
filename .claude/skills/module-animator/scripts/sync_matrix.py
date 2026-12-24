@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Narration-to-animation synchronization matrix for one built, voiced segment.
 
-    python module-animator/scripts/sync_matrix.py <segment folder> [<out.md>]
+    python .claude/skills/module-animator/scripts/sync_matrix.py <segment folder> [<out.md>]
 
 Loads Segment{N}_video.html in headless Chromium and reads two things from the page itself:
   window.getTimeline()   the voiced timeline the viewer actually sees (scene and subtitle-line start and end times);
@@ -165,7 +165,7 @@ def main():
 
     big = sorted((r for r in rows if r[9] is not None), key=lambda r: -abs(r[9]))[:10]
     L = [f"# Narration-to-animation synchronization matrix: Segment {n}", "",
-         "Generated from the built page by `module-animator/scripts/sync_matrix.py`, not typed. For every animated element: the "
+         "Generated from the built page by `.claude/skills/module-animator/scripts/sync_matrix.py`, not typed. For every animated element: the "
          "subtitle line and the anchor word it is tied to, the moment the element starts to land (page time), the moment the "
          "voice actually speaks the anchor word (Edge word timestamps of the voice embedded in the page), and the difference. "
          f"Tolerance: {TOL} s. Elements land about 0.1 s before their word on purpose, so the eye arrives with the ear.", "",

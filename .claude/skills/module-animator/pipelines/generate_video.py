@@ -12,7 +12,7 @@ Approach:
     starts in the audio, so slides switch at the right moment.
 
 Usage:
-  python module-animator/pipelines/generate_video.py r1/segment1
+  python .claude/skills/module-animator/pipelines/generate_video.py r1/segment1
 
 Dependencies:
   pip install openai

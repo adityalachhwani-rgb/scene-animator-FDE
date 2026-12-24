@@ -28,7 +28,7 @@ Found while customizing the pipeline. Nothing here is resolved by the pipeline; 
 | R5 | `intake.py` kept only the first line of numbered topics, dropped `-` subtopics, comma-joined tools, and could not select a row without a week number. | Rewritten, backward compatible; `validate-sheet` proves no mapped line is lost. |
 | R6 | `visual-qa.md` mentions the logo top right. | FDE output is logo-free; the FDE QC rows cover it. The shared file is unchanged. |
 | R7 | `check_animate` required a 3 to 8 minute runtime and a fixed frame for every profile. | Limits come from the profile; FDE sets a 12-minute stop and a 10-minute advisory. The frame rule remains. |
-| R8 | Claude Code looks for skills in `.claude/skills/`; the repository keeps `module-animator/` at its root. | The Windows guide creates a junction or copy. Not tested here. |
+| R8 | Claude Code looks for skills in `.claude/skills/`. | The pipeline now lives at `.claude/skills/module-animator/` (moved from `module-animator/`, as in scene-animator PR 5), so no junction is needed. Not tested here. |
 
 ## Week 1 decisions (added 18 December 2026)
 

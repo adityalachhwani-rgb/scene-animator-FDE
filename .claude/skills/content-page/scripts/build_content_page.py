@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the key-takeaways content page (HTML + PDF) for one animated segment.
 
-    python module-animator/scripts/build_content_page.py module1/animated-video/segment1 [--recapture]
+    python .claude/skills/content-page/scripts/build_content_page.py module1/animated-video/segment1 [--recapture]
 
 Reads  <segment>/content_page/content.json  (written by hand from the segment's narration; format below),
 captures one slide screenshot per listed scene from Segment{N}_video.html into content_page/slides/s{NN}.png
@@ -15,18 +15,18 @@ content.json
   skipped_note  optional; which scenes are not repeated (agenda, roadmap)
   scenes        [{scene: 4, title, sub, caption, html, slide_width?}]  html is the takeaways below the slide
 
-Needs: pip install playwright pymupdf pillow && playwright install chromium. Style rules: the content-page skill in the scene-animator repository.
+Needs: pip install playwright pymupdf pillow && playwright install chromium. Style rules: .claude/skills/content-page/SKILL.md.
 """
 import argparse, asyncio, base64, json, re, sys
 from pathlib import Path
 from playwright.async_api import async_playwright
 from PIL import Image
-sys.path.insert(0, str(Path(__file__).resolve().parent))   # shared segment-folder layout
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / ".claude/skills/module-animator/scripts"))   # shared segment-folder layout
 import layout  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2]
-FONTS = ROOT / "module-animator/assets/fonts"
-BG = ROOT / "module-animator/assets/backgrounds/bg.png"
+ROOT = Path(__file__).resolve().parents[4]
+FONTS = ROOT / ".claude/skills/module-animator/assets/fonts"
+BG = ROOT / ".claude/skills/module-animator/assets/backgrounds/bg.png"
 
 def face(w):
     b = base64.b64encode((FONTS / f"montserrat-{w}.woff2").read_bytes()).decode()

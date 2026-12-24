@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build an A4 branded content-page PDF from a hand-built reading page (no video, so no slide screenshots).
 
-    python module-animator/scripts/build_reading_page.py "module1/content-pages/09 Tiers and Prices.html" [more.html ...]
+    python .claude/skills/content-page/scripts/build_reading_page.py "module1/content-pages/09 Tiers and Prices.html" [more.html ...]
 
 Reads the web-style page (header + <section> blocks), re-lays it out in the same A4 / Montserrat / banner / logo / footer
 style as build_content_page.py, packing sections onto pages by measured height, and writes <same name>.pdf beside it.

@@ -9,7 +9,7 @@
   // EMB = the voice was made at build time (Edge TTS) and travels inside the page (window.__VOICE__). Its lines are
   // cut from one continuous reading per scene; after each line comes the pause edge_voice.py chose for it (`gaps`: longer
   // at a sentence end), so the listener has time to read the line and watch what it built. A cue's own `gap` (set by
-  // module-animator/pipelines/generate_scene_video.py for its silent render) wins; otherwise GAP.
+  // .claude/skills/module-animator/pipelines/generate_scene_video.py for its silent render) wins; otherwise GAP.
   const EMB = !!(window.__VOICE__ && window.__VOICE__.scenes);
   const PAD_BEFORE = 0.8, PAD_AFTER = 1.5, GAP = 0.3, WPS = 2.4, MAXCH = 70, FPS = 60;
   const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
@@ -379,7 +379,7 @@
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
   /* Caption frames (fde-narration-1): a cue may carry frames [{text,f0,f1}] of at most MAXCH characters. The preview and
-     the SRT use the same arithmetic as module-animator/scripts/captions.py: start + f * (end - start). */
+     the SRT use the same arithmetic as .claude/skills/module-animator/scripts/captions.py: start + f * (end - start). */
   const hasFrames = q => !!(script && script.narration_schema && Array.isArray(q.frames) && q.frames.length);
   function frameAt(c, local) {
     const span = c.end - c.start, f = span > 0 ? (local - c.start) / span : 0;

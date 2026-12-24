@@ -11,7 +11,7 @@ the start of every subtitle line. The audio is levelled to -16 LUFS, encoded as 
 step with the animation and exports it into the MP4, with no helper, no key and no voice settings.
 
 A scene whose text has not changed is not voiced again (cache in `_build/scenes/voice-edge/`, shared with
-module-animator/pipelines/generate_scene_video.py). Needs: pip install edge-tts; ffmpeg on PATH; internet access to Microsoft's
+.claude/skills/module-animator/pipelines/generate_scene_video.py). Needs: pip install edge-tts; ffmpeg on PATH; internet access to Microsoft's
 speech service (the scene text is sent there).
 """
 import argparse
@@ -22,7 +22,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-SKILL_ROOT = Path(__file__).resolve().parents[1]  # module-animator/
+SKILL_ROOT = Path(__file__).resolve().parents[1]  # .claude/skills/module-animator/
 sys.path.insert(0, str(SKILL_ROOT / "pipelines"))
 sys.path.insert(0, str(SKILL_ROOT / "scripts"))
 import generate_scene_video as G  # noqa: E402

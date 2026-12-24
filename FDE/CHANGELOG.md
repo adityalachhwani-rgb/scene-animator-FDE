@@ -1,5 +1,25 @@
 # Changelog
 
+## Phase 10: pipeline moved to .claude/skills/, content-page skill added (24 December 2026)
+
+Follows scene-animator PR 5 exactly: the pipeline lives at `.claude/skills/module-animator/` and the reading-page builder is its own skill at `.claude/skills/content-page/`. NOT RUN: no Python on the machine where this was done; run `test_fde_profile.py`, `test_profile_checks.py`, `test_academic_gate.py`, `test_fde_reset.py` and `test_draft_path.py` before accepting.
+
+### Added
+
+- `.claude/skills/content-page/`: `SKILL.md` and `scripts/build_content_page.py`, `build_reading_page.py`, identical to PR 5 (`/content-page <segment folder>`).
+- `.claude/settings.json`: PR 5's shared permissions.
+
+### Changed
+
+- `module-animator/` moved to `.claude/skills/module-animator/` (git rename, content unchanged apart from path strings). The `profiles/fde/` folder is byte for byte the same (same git tree hash before and after).
+- `.gitignore` no longer ignores `.claude/skills/`; no junction is needed, so section 3 of `FDE/WINDOWS-CLAUDE-CODE.md`, the structure and commit rules in `CLAUDE.md`, `README.md`, `FDE/README.md`, `FDE/week1/active-inputs.yaml` and the living program documents now use the new path.
+- `fde_inputs.repo_root()` finds the repository root through `.claude/skills/module-animator/` (a fixture with `module-animator/` or `.repo-root` still works); the root-relative paths in `test_academic_gate.py`, `test_fde_reset.py` and `test_draft_path.py` follow the move.
+
+### Not changed
+
+- `profiles/fde/` contents, including its own mentions of `module-animator/` in `overrides.md` and `qc-guidelines.md`, which are now out of date by that path.
+- History: older changelog phases, worker briefs, `draft-1-review/`, `GENERALIZATION-PLAN.md`, `validation-report.md`, and the generated first-draft pages keep the old path.
+
 ## Phase 9: edits from scene-animator PR 5 added to module-animator (24 December 2026)
 
 PR 5 moves the pipeline to `.claude/skills/module-animator/` and adds root files. That layout is not used here (CLAUDE.md fixes the pipeline at `module-animator/`, and `.claude/skills/` is a local, git-ignored junction), so only its content edits were applied, at the existing paths. NOT RUN: no Python on the machine where this was done; run `test_fde_profile.py` and `test_profile_checks.py`.

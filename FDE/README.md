@@ -1,6 +1,6 @@
 # FDE: AI Forward Deployed Engineer Program
 
-The program's documents and the weekly unit folders for its animated learning videos. The pipeline is the shared `module-animator`; the program's settings are the profile `module-animator/profiles/fde/`. Nothing in this folder generates a video by itself.
+The program's documents and the weekly unit folders for its animated learning videos. The pipeline is the shared `module-animator`; the program's settings are the profile `.claude/skills/module-animator/profiles/fde/`. Nothing in this folder generates a video by itself.
 
 ## Status
 
@@ -18,7 +18,7 @@ FDE/week1/research/research-brief-gemini.md
 FDE/week1/research/research-brief-claude.md
 ```
 
-Then check them with `python module-animator/scripts/gate.py briefs --profile fde --unit FDE/week1`. Reconciliation and Gate 1 are refused until all three are present. Run the prompt unchanged, and in the same form, in all three tools. If you run it on a day other than 18 December 2026, regenerate it first with that date (command in `WINDOWS-CLAUDE-CODE.md`, section 6).
+Then check them with `python .claude/skills/module-animator/scripts/gate.py briefs --profile fde --unit FDE/week1`. Reconciliation and Gate 1 are refused until all three are present. Run the prompt unchanged, and in the same form, in all three tools. If you run it on a day other than 18 December 2026, regenerate it first with that date (command in `WINDOWS-CLAUDE-CODE.md`, section 6).
 
 ## Folder map
 
@@ -51,7 +51,7 @@ Each later week gets the same shape, made by running intake for that unit. Empty
 
 ## The program profile
 
-`module-animator/profiles/fde/`: `profile.yaml`, `writing.md`, `program-context.md`, `qc-guidelines.md`, `qc-parameters.yaml`, `qc-tracker-template.xlsx` and `research-prompt.md`. The profile refuses to load if any of them is missing, and `python module-animator/scripts/profile.py fde --context` prints the order in which a run and its workers read them.
+`.claude/skills/module-animator/profiles/fde/`: `profile.yaml`, `writing.md`, `program-context.md`, `qc-guidelines.md`, `qc-parameters.yaml`, `qc-tracker-template.xlsx` and `research-prompt.md`. The profile refuses to load if any of them is missing, and `python .claude/skills/module-animator/scripts/profile.py fde --context` prints the order in which a run and its workers read them.
 
 ## How a week runs
 

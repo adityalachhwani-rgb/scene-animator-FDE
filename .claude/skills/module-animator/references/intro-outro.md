@@ -114,7 +114,7 @@ them required: `check_animate.py` fails a segment without them).
    python <skill>/scripts/build_scenes.py   <segment>
    python <skill>/scripts/check_animate.py  <segment> --review
    python <skill>/scripts/verify.py check   <segment>/content/Segment{N}_video.html <segment>/scenes/script.json
-   python module-animator/pipelines/generate_scene_video.py <segment>          # narrated MP4 + SRT, intro and outro included
+   python .claude/skills/module-animator/pipelines/generate_scene_video.py <segment>          # narrated MP4 + SRT, intro and outro included
    ```
 
 3. **Look** at the intro and the outro's last frame:

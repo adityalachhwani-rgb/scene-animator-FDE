@@ -17,7 +17,7 @@ Design principles and the full method: references/intro-outro.md. Read it before
     segment{N}.yaml        the pipeline spec (one numbered_list scene, scene id "outro")
     scenes/scenes.js       the animation: principle cards left, known -> unknown top right, gray PIP box bottom right
 With --build it then runs build_scenes.py (Edge voice), check_animate.py and verify.py check, and copies the player
-to ../Segment{N}_outro_video.html. For the MP4: python module-animator/pipelines/generate_scene_video.py <folder> (needs ffmpeg).
+to ../Segment{N}_outro_video.html. For the MP4: python .claude/skills/module-animator/pipelines/generate_scene_video.py <folder> (needs ffmpeg).
 
 Exit code 1 on any ERROR. WARNs are printed and must be read.
 """

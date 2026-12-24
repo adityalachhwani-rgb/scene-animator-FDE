@@ -194,7 +194,7 @@ See "Converting a segment already built as slides" in `SKILL.md`.
 ## Folder map
 
 ```
-module-animator/
+.claude/skills/module-animator/
   README.md          this file
   SKILL.md           the full workflow Claude follows
   profiles/          one folder per program (+ _template to copy)
@@ -210,4 +210,4 @@ module-animator/
 
 ## The FDE program
 
-`FDE/` holds the AI Forward Deployed Engineer program's documents and each week's folder; the program's profile is `module-animator/profiles/fde/`. Start with `FDE/README.md`. Windows and Claude Code steps are in `FDE/WINDOWS-CLAUDE-CODE.md`. The AINP profile and the archived pipeline are unchanged.
+`FDE/` holds the AI Forward Deployed Engineer program's documents and each week's folder; the program's profile is `.claude/skills/module-animator/profiles/fde/`. Start with `FDE/README.md`. Windows and Claude Code steps are in `FDE/WINDOWS-CLAUDE-CODE.md`. The AINP profile and the archived pipeline are unchanged.
