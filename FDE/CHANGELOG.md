@@ -1,5 +1,26 @@
 # Changelog
 
+## Phase 8: module-animator brought in from scene-animator PR 2 (24 December 2026)
+
+Merged by hand, not by git, because both sides changed the same shared scripts. NOT RUN: no Python is installed on the machine where the merge was made, so `test_fde_profile.py`, `test_profile_checks.py` and `check_env.py` have not been run on it. Run them before accepting.
+
+### Added
+
+- From the PR: `references/narration.md`, `references/scene-kinds.md`, `assets/module-plan-template.md`, `assets/transcript-brief-template.md`, `assets/backgrounds/blank.png`, `scripts/layout.py` (split `source/`, `scenes/`, `content/` segment folders; a segment without `source/` keeps its old layout), `monologue.py`, `build_content_page.py`, `build_reading_page.py`, profiles `maia` and `excel_for_beginners`, the `evergreen` rule pack, scene kinds (`list`, `definition`, `comparison`, `process`, `number`, `excerpt`, `close`; the old slide layouts stay accepted), `check_animate.py --transcript` and `--approve`, and the PR's updates to the `_template` profile and the shared guides.
+- Profile key `intro_outro_in_video` (default false): only a profile that sets it true (maia) has `build_scenes.py` fold `intro_outro/` into the segment video and `check_animate.py` require those files.
+
+### Changed
+
+- Merged with FDE kept: `gate.py` enforcement in `build_scenes.py` and `generate_scene_video.py` (now through `layout.root`), `narration_schema` handling, the `fde_internal` rule pack, `FILE_KEYS` in `profile.py`, the unit-alias text in `intake.py`, the FDE frame rule and "Key Takeaways" outro title, the `--draft` flag, individual plans and the FDE workflow in `SKILL.md`.
+
+### Not changed
+
+- `profiles/fde/` and everything under `FDE/`.
+- Kept although the PR removes them: `references/writing.md`, `script-design-principles.md`, `narrative-arc.md`, `slide-elements.md`, `subtitle-writing.md` (CLAUDE.md and the FDE profile read them).
+- Kept FDE's 0.8 s and 1.5 s scene padding, the player's sound on/off button, and a missing `voice.json` as a warning (the PR changes these; CLAUDE.md section 7 and the silent export need them).
+- Not brought in: the PR's `.pyc` files, `Segment2_Slides.pptx`, and its edits to `profiles/ainp_sample` (deleted here).
+- New in the shared checks for every profile, so FDE narration may now report more: `scan_craft` and `segment_craft` in `check_animate.py`, and the dropped second-person and minimum-length warnings.
+
 ## Phase 7: Week 1 academic package corrected, Revision 03.1, and the fde-v2 Gate 1 preflight (23 December 2026)
 
 PROPOSED, reviewed by nobody. No gate is recorded, no gate log or tracker exists or was edited, no narration, presenter script, takeaways script, storyboard, animation, speech or export was produced, and `production_inputs` is still empty. Revision 02, Revision 03 and the three research briefs are unchanged.

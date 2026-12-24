@@ -28,7 +28,8 @@ Steps
   5. The scene audio is laid onto one track at each scene's start, normalised to -16 LUFS, and muxed (AAC 192k).
      The SRT is written from the same timings.
 
-Output, next to the spec: Segment{N}_video.mp4 and Segment{N}_video.srt. The working files are in _build/scenes/.
+Output: Segment{N}_video.mp4 and Segment{N}_video.srt, in the segment's content/ folder (next to the spec for a segment
+without a source/ folder; scripts/layout.py). The working files are in _build/scenes/, inside source/ when there is one.
 Rendering takes about 4 s of wall time per second of video: an 8-minute segment needs about half an hour.
 
 Dependencies: pip install edge-tts playwright && python -m playwright install chromium; ffmpeg on PATH.
@@ -51,13 +52,15 @@ REPO = Path(__file__).resolve().parents[1]  # module-animator/ (holds .env for -
 SKILL = REPO
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from generate_video import TONE_INSTRUCTIONS, TTS_MODEL, VOICE, find_tool  # noqa: E402
+sys.path.insert(0, str(SKILL / "scripts"))
+import layout  # noqa: E402
 
 PAD_BEFORE, PAD_AFTER, GAP = 0.8, 1.5, 0.3       # keep in sync with player/player.js
 # Voiced pacing (keep in sync with player.js pauseAfter): a breath after each subtitle line, longer at a sentence end,
 # so the listener has time to read the line and watch what it built.
-PAUSE_SENTENCE, PAUSE_CLAUSE, PAUSE_RUN_ON = 0.55, 0.25, 0.08
+PAUSE_SENTENCE, PAUSE_CLAUSE, PAUSE_RUN_ON = 0.35, 0.18, 0.06
 LEAD = 0.06          # cut each line this much before its first word, so the attack is not clipped
-EDGE_RATE = "-10%"    # Edge voices read about 175 words a minute; narration is written for about 150
+EDGE_RATE = "+0%"     # Edge's natural pace (about 200 words a minute spoken, about 170 with pauses and scene padding). A negative rate stretches the audio and sounds slowed down.
 SR = 44100
 MAX_INPUT = 4096
 WPS = 2.4
@@ -282,7 +285,7 @@ def main():
     ap.add_argument("segment", nargs="?", help="segment folder, e.g. module5/animated-video/segment2")
     ap.add_argument("--engine", choices=["edge", "openai"], default="edge", help="voice engine (default: edge, free)")
     ap.add_argument("--voice", help=f"Edge voice (default: the spec's edge_voice, else {EDGE_VOICE})")
-    ap.add_argument("--rate", help="Edge speaking rate, e.g. -5%% or +10%% (default: the spec's edge_rate, else %s)" % EDGE_RATE.replace("%", "%%"))
+    ap.add_argument("--rate", help="Edge speaking rate, e.g. -5%% or +10%% (default: the spec's edge_rate, else " + EDGE_RATE.replace("%", "%%") + ")")
     ap.add_argument("--list-voices", metavar="PREFIX", help="list Edge voices starting with PREFIX (e.g. en-) and exit")
     ap.add_argument("--clean", action="store_true", help="discard cached voice and renders")
     ap.add_argument("--fake-voice", action="store_true", help="stand-in voice, no API calls")
@@ -297,7 +300,7 @@ def main():
     if not a.segment:
         ap.error("the segment folder is required")
 
-    folder = Path(a.segment).resolve()
+    folder = layout.root(a.segment)
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
     from gate import enforce          # no MP4 or SRT before gate 2 for profiles that enforce gates
     enforce(folder, 2, ignore=a.ignore_gates, draft=a.draft)
@@ -310,7 +313,7 @@ def main():
     if not ffmpeg:
         sys.exit("ffmpeg not found on PATH")
 
-    build = folder / "_build" / "scenes"
+    build = layout.build_dir(folder) / "scenes"
     if a.clean and build.exists():
         shutil.rmtree(build)
     engine = "fake" if a.fake_voice else a.engine
@@ -333,6 +336,9 @@ def main():
     for si, sc in enumerate(script["scenes"], 1):
         lines = [spoken(q["text"]) for q in sc["cues"]]
         text = " ".join(lines)
+        if not lines:                                   # the blank intro: silent
+            scene_audio.append((None, []))
+            continue
         if engine == "openai" and len(text) > MAX_INPUT:          # edge-tts splits long text itself
             sys.exit(f"scene {si} is {len(text)} characters spoken; the TTS limit is {MAX_INPUT}. Split the slide.")
         vkey = [edge_voice, a.rate] if engine == "edge" else [TTS_MODEL, VOICE, instructions] if engine == "openai" else []
@@ -403,7 +409,8 @@ def main():
     norm_track = build / "voice_track_norm.wav"
     subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", str(raw_track), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
                     "-ar", str(SR), "-ac", "1", str(norm_track)], check=True)
-    srt = folder / f"Segment{n}_video.srt"
+    layout.content(folder).mkdir(exist_ok=True)
+    srt = layout.content(folder) / f"Segment{n}_video.srt"
     k, L = 0, []
     if script.get("narration_schema"):
         # fde-narration-1: subtitles are caption frames (70 characters at most) derived from the authored cues. Each frame sits at
@@ -441,6 +448,10 @@ def main():
     rproj.mkdir(parents=True, exist_ok=True)
     (rproj / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
     shutil.copy(proj / "scenes.js", rproj / "scenes.js")
+    if (proj / "intro_outro.js").is_file():
+        shutil.copy(proj / "intro_outro.js", rproj / "intro_outro.js")
+    else:
+        (rproj / "intro_outro.js").unlink(missing_ok=True)
     html = build / "render.html"
     subprocess.run([sys.executable, str(SKILL / "scripts" / "build_preview.py"), str(rproj), "--out", str(html)], check=True)
     out = build / "render"
@@ -454,7 +465,7 @@ def main():
         sys.exit("render produced no MP4; see the log above")
 
     # 5b: mux
-    final = folder / f"Segment{n}_video.mp4"
+    final = layout.content(folder) / f"Segment{n}_video.mp4"
     subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", str(silent), "-i", str(norm_track), "-map", "0:v:0",
                     "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(final)], check=True)
     log(f"wrote {final} ({final.stat().st_size / 1e6:.1f} MB). Watch it before it goes to the content team.")

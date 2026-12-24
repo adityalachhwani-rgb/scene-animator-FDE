@@ -4,6 +4,15 @@ check_animate.py: verify an animated segment before a human looks at it.
 
     python check_animate.py module5/animated-video/segment2            # JSON report, exit 1 on any error
     python check_animate.py module5/animated-video/segment2 --review   # also print the subtitle flow sheet
+    python check_animate.py module5/animated-video/segment2 --transcript   # before gate 1.5: the words only
+    python check_animate.py module5/animated-video/segment2 --approve      # after gate 1.5: lock the approved words
+
+`--transcript` runs families 1 to 3 below, and the intro and outro presence checks, on a segment that has no
+animation, voice or HTML yet (run build_scenes.py --no-bundle first). `--approve` runs the same checks and, when
+there is no error, saves the words to segment{N}/approved_transcript.json. From then on the full check fails if a
+title, tagline, narration, the intro or the outro differs from that file.
+
+Paths here are for a segment without a source/ folder; scripts/layout.py says where they are in a split one.
 
 Runs four families of checks on segment{N}/segment{N}.yaml and segment{N}/scenes/. Limits come from the spec's
 profile (profiles/<name>/profile.yaml, `limits`); the numbers below are the defaults.
@@ -15,15 +24,17 @@ profile (profiles/<name>/profile.yaml, `limits`); the numbers below are the defa
 2. Narration, per scene (references/writing.md, plus the profile's rule packs):
    ERROR  em/en dash, contrastive construction, evaluative filler, hands-on in narration, a production artefact,
           a generic source reference, arc vocabulary, a numbered segment, eye-direction, a rule-pack hit (also in
-          on-screen text), two scenes that open with the same five words, segment over the profile's cap
-   WARN   label-like opener, self-correction, digits, a content scene under 60 s or over 150 s (agenda and summary
-          20 to 60 s, landing up to 60 s), missing first-person plural, second person three times or more, segment
-          under the profile's floor
+          on-screen text), first person singular, machine or marketing words, generated-sounding phrases
+          (narration.md), two scenes that open with the same five words, segment over the profile's cap
+   WARN   passive voice, filler, sentence rhythm, marker overuse, no questions (narration.md), label-like opener,
+          self-correction, digits, a content scene over 90 s (agenda, list, summary, close and landing over
+          60 s; landing over 60 words), missing first-person plural. No minimum length: a short scene
+          or segment is fine when it is taught fully
    (The slide pipeline's "no digit in the first eight words" rule existed for audio alignment; the animated pipeline
    needs no alignment, so it is not checked.)
 3. Subtitles (scripts/check_script.py over scenes/script.json): line length, timing, straight quotes,
    dashes, contrast, filler, logic flow of answers and questions. Its ERRORs are errors here. Its connector-variety
-   WARNs stay warnings: narration opens scenes per references/writing.md, "Narration: openers".
+   WARNs stay warnings: narration opens scenes per references/narration.md, "One talk: openers and joins".
 4. The build: script.json in step with the yaml (rerun build_scenes.py if not), every line has a beat, scenes.js
    defines every scene and no stub is left, Segment{N}_video.html newer than scenes.js and script.json.
 
@@ -38,11 +49,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import build_scenes as B  # noqa: E402
+import layout as L_  # noqa: E402
 from narrationrules import (ARC, GENERIC_SOURCE, HANDS_ON, PRODUCTION, SEGMENT_NUMBER, label_opener,  # noqa: E402
-                            scan_packs, snippet)
+                            scan_craft, scan_packs, segment_craft, snippet)
 from textrules import CONTRASTIVE, EVALUATIVE, scan_deixis, scan_self_correction, voice_counts  # noqa: E402
 
-SHORT = ("agenda", "summary", "landing")
+SHORT = ("agenda", "summary", "landing", "list", "close")
+CLOSES = ("close", "three_column")      # three_column: the module close of a segment converted from slides
 
 
 def frame_checks(spec, errors):
@@ -81,9 +94,9 @@ def frame_checks(spec, errors):
     want = len(lays) - 3 if final else len(lays) - 1
     if want < 0 or lays[want] != "summary":
         errors.append("frame: the last scene must be the `summary`" if not final else
-                      "frame: a final segment ends `summary`, the module close (`three_column`), then `landing`")
-    elif final and lays[-2] != "three_column":
-        errors.append("frame: the module close before the `landing` is a `three_column`, one column per reader")
+                      "frame: a final segment ends `summary`, the module close (`close`), then `landing`")
+    elif final and lays[-2] not in CLOSES:
+        errors.append("frame: the module close before the `landing` is a `close` scene, one takeaway per reader")
     for k, lay in enumerate(lays, 1):
         if lay == "agenda" and k != 2:
             errors.append(f"frame: scene {k} is an `agenda`; the agenda is scene 2 only")
@@ -129,24 +142,30 @@ def narration_checks(spec, errors, warnings):
             errors.append(f"scene {i} narration: {name}: \"{hit}\"")
         for name, hit in scan_packs(B.slide_text(spec["slides"][i - 1]), packs):
             errors.append(f"scene {i} on-screen text: {name}: \"{hit}\"")
+        for level, msg in scan_craft(nar):
+            (errors if level == "error" else warnings).append(f"scene {i} narration: {msg}")
         for name, hit in scan_self_correction(nar):
             warnings.append(f"scene {i} narration: self-correction or filler ({name}): \"{hit}\"")
+        cap = 8 if spec["slides"][i - 1]["layout"] in ("agenda", "list", "summary", "close") else 4
+        for lab in spec["slides"][i - 1].get("labels") or []:
+            if len(lab.split()) > cap:
+                warnings.append(f"scene {i} label \"{lab}\" has {len(lab.split())} words; on-screen labels are {'phrases of up to eight words' if cap == 8 else 'one to four words'} that reuse the narration's own")
         op = label_opener(nar)
         if op:
             warnings.append(f"scene {i}: opener reads as a label ({op[1]}): \"{op[0]}\"")
         lay = spec["slides"][i - 1]["layout"]
         lo, hi = lim["short_scene_seconds"].get(lay, lim["content_scene_seconds"]) if lay in SHORT else lim["content_scene_seconds"]
         secs = len(nar.split()) / WPM * 60
-        if secs < lo:
-            warnings.append(f"scene {i} ({lay}): {len(nar.split())} words, {secs:.0f}s, under the {lo}s floor")
         if secs > hi:
             warnings.append(f"scene {i} ({lay}): {len(nar.split())} words, {secs:.0f}s, over the {hi}s ceiling")
+        if lay == "landing" and len(nar.split()) > 60:
+            warnings.append(f"scene {i} (landing): {len(nar.split())} words, over the 60-word ceiling")
         if re.search(r"\d", nar):
             warnings.append(f"scene {i}: digits in narration; spell numbers out (the subtitle shows what the voice says)")
-        we, you = voice_counts(nar)
+        we, _ = voice_counts(nar)
         no_we += we == 0
-        if you >= 3:
-            warnings.append(f"scene {i}: second person {you} times; the narration speaks as we")
+    for msg in segment_craft(nars, [s["layout"] for s in spec["slides"]]):
+        warnings.append(msg)
     if nars and no_we * 2 >= len(nars):
         warnings.append(f"first-person plural absent from {no_we} of {len(nars)} scenes")
     seen = {}
@@ -163,8 +182,7 @@ def narration_checks(spec, errors, warnings):
                         f"teaches something the topic needs, otherwise propose a split in the plan")
     if words / WPM > mx:
         errors.append(f"segment runs {words / WPM:.1f} min at {WPM} wpm, cap is {mx}")
-    elif words / WPM < mn:
-        warnings.append(f"segment runs {words / WPM:.1f} min at {WPM} wpm, under the {mn}-minute floor")
+    # no minimum length: a short segment is fine when every point is taught (intro, explanation, example, follow-up)
     return words
 
 
@@ -189,6 +207,24 @@ def subtitle_checks(proj, errors, warnings, review):
     return sheet
 
 
+def intro_outro_checks(spec, folder, proj, script, errors):
+    """One video = blank intro + segment + outro (build_scenes.add_intro_outro). Required when the profile says so."""
+    if not spec["_profile"].get("intro_outro_in_video"):
+        return                       # separate intro and outro videos (FDE): no in-video intro or outro to check
+    d, n = folder / "intro_outro", spec["segment"]
+    ids = [s["id"] for s in script["scenes"]]
+    for f, sid, what in ((d / f"Segment{n}_intro.txt", "intro", "intro"), (d / "outro.yaml", "outro", "outro")):
+        if f.is_file() and sid not in ids:
+            errors.append(f"{f.name} exists but the video has no {what}: rerun build_scenes.py")
+        elif not f.is_file() and spec["_profile"].get("intro_outro"):
+            errors.append(f"intro_outro/{f.name} missing: the profile puts the {what} in the video "
+                          f"({'assets/intro-template.txt' if sid == 'intro' else 'assets/outro-example.yaml'}; references/intro-outro.md)")
+    if ids and "intro" in ids and ids[0] != "intro":
+        errors.append("the intro must be the first scene")
+    if ids and "outro" in ids and ids[-1] != "outro":
+        errors.append("the outro must be the last scene")
+
+
 def build_checks(spec, folder, proj, errors, warnings):
     sj, js = proj / "script.json", proj / "scenes.js"
     if not sj.is_file():
@@ -196,6 +232,9 @@ def build_checks(spec, folder, proj, errors, warnings):
         return None
     script = json.loads(sj.read_text(encoding="utf-8-sig"))
     want = B.to_script(spec)
+    full = script
+    script = {**script, "scenes": [s for s in script["scenes"] if s["id"] not in ("intro", "outro")]}
+    intro_outro_checks(spec, L_.source(folder), proj, full, errors)
     have_ids = [s["id"] for s in script["scenes"]]
     if have_ids != [s["id"] for s in want["scenes"]] or \
             [[q["text"] for q in s["cues"]] for s in script["scenes"]] != [[q["text"] for q in s["cues"]] for s in want["scenes"]] or \
@@ -222,20 +261,69 @@ def build_checks(spec, folder, proj, errors, warnings):
         warnings.append("scenes/voice.json missing: the page has no voice. Run build_scenes.py without --no-voice before the gate")
     else:
         v = json.loads(vf.read_text(encoding="utf-8"))
-        stale = [s["id"] for s in script["scenes"] if (v.get("scenes", {}).get(s["id"], {}).get("texts") != [q["text"] for q in s["cues"]])]
+        stale = [s["id"] for s in full["scenes"] if (v.get("scenes", {}).get(s["id"], {}).get("texts") != [q["text"] for q in s["cues"]])]
         if stale:
             errors.append(f"the voice is out of date for scene(s) {', '.join(stale)}: rerun build_scenes.py")
-    html = folder / f"Segment{spec['segment']}_video.html"
+    html = L_.content(folder) / f"Segment{spec['segment']}_video.html"
+    srt = html.with_suffix(".srt")
     if not html.is_file():
         errors.append(f"{html.name} missing: run build_scenes.py")
-    elif html.stat().st_mtime + 1 < max(js.stat().st_mtime, sj.stat().st_mtime):
+    elif vf.is_file() and "window.__VOICE__=" not in html.read_text(encoding="utf-8"):
+        errors.append(f"{html.name} has no voice built in: rerun build_scenes.py without --no-voice")
+    elif html.stat().st_mtime + 1 < max(f.stat().st_mtime for f in (js, sj, *((L_.source(folder) / "intro_outro").glob("*") if spec["_profile"].get("intro_outro_in_video") else ())) if f.is_file()):
         errors.append(f"{html.name} is older than scenes.js or script.json: rerun build_scenes.py")
+    if L_.is_split(folder) and vf.is_file() and not srt.is_file():
+        errors.append(f"content/{srt.name} missing: rerun build_scenes.py")
     return script
+
+
+APPROVED = "approved_transcript.json"
+
+
+def transcript_checks(spec, folder, proj, errors):
+    """The words-only counterpart of build_checks: script.json is current and the intro and outro are in it."""
+    sj = proj / "script.json"
+    if not sj.is_file():
+        errors.append(f"{sj} missing: run build_scenes.py --no-bundle")
+        return None
+    full = json.loads(sj.read_text(encoding="utf-8-sig"))
+    script = {**full, "scenes": [s for s in full["scenes"] if s["id"] not in ("intro", "outro")]}
+    want = B.to_script(spec)
+
+    def words_of(sc):
+        return [(s["id"], s["title"], s["tagline"], [q["text"] for q in s["cues"]]) for s in sc["scenes"]]
+
+    if words_of(script) != words_of(want):
+        errors.append("scenes/script.json is out of step with the yaml: rerun build_scenes.py --no-bundle")
+    intro_outro_checks(spec, folder, proj, full, errors)
+    return script
+
+
+def approved_checks(spec, folder, errors):
+    """Compare the words with the ones approved at gate 1.5. Returns 'locked', or 'not approved' when there is no file."""
+    f = folder / APPROVED
+    if not f.is_file():
+        return "not approved"
+    old = json.loads(f.read_text(encoding="utf-8"))
+    new = json.loads(json.dumps(B.spoken_words(spec, folder)))
+    changed = []
+    if len(old["scenes"]) != len(new["scenes"]):
+        changed.append(f"the number of scenes ({len(old['scenes'])} approved, {len(new['scenes'])} now)")
+    else:
+        for i, (a, b) in enumerate(zip(old["scenes"], new["scenes"]), 1):
+            changed += [f"scene {i} {k}" for k in ("title", "tagline", "narration") if a[k] != b[k]]
+    changed += [f"the {k}" for k in ("intro", "outro") if old[k] != new[k]]
+    if changed:
+        errors.append(f"words differ from the transcript approved at gate 1.5: {', '.join(changed)}. Restore them; "
+                      "only a change the user has agreed to is locked again with --approve")
+    return "locked"
 
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     review = "--review" in sys.argv[1:]
+    approve = "--approve" in sys.argv[1:]
+    words_only = approve or "--transcript" in sys.argv[1:]
     if len(args) != 1:
         sys.exit(__doc__)
     try:
@@ -244,16 +332,26 @@ def main():
     except B.SpecError as e:
         print(json.dumps({"errors": [f"SPEC ERROR: {e}"], "warnings": [], "info": {}}, indent=2))
         sys.exit(1)
-    folder = path.parent
-    proj = folder / "scenes"
+    folder = path.parent                                # where the yaml, the intro and outro and the approval are
+    proj = L_.root(folder) / "scenes"
     errors, warnings = [], []
     frame_checks(spec, errors)
     words = narration_checks(spec, errors, warnings)
-    script = build_checks(spec, folder, proj, errors, warnings)
+    if words_only:
+        script = transcript_checks(spec, folder, proj, errors)
+    else:
+        script = build_checks(spec, folder, proj, errors, warnings)
+        transcript = approved_checks(spec, folder, errors)
     sheet = subtitle_checks(proj, errors, warnings, review) if script else []
     wpm = spec["_profile"]["limits"]["wpm"]
     info = {"profile": spec["profile"], "scenes": len(spec["slides"]), "narration_words": words,
             f"runtime_minutes_at_{wpm}wpm": round(words / wpm, 2)}
+    if not words_only:
+        info["transcript"] = transcript
+    elif approve and not errors:
+        (folder / APPROVED).write_text(json.dumps(B.spoken_words(spec, folder), ensure_ascii=False, indent=2) + "\n",
+                                       encoding="utf-8")
+        info["transcript"] = "locked"
     if script:
         info["subtitle_lines"] = sum(len(s["cues"]) for s in script["scenes"])
         info["longest_line"] = max((len(q["text"]) for s in script["scenes"] for q in s["cues"]), default=0)
